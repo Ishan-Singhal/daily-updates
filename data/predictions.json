@@ -5053,5 +5053,57 @@
       }
     ],
     "date": "2026-11-27"
+  },
+  "2026-11-28": {
+    "trade_ideas": [
+      {
+        "ticker": "TGT",
+        "direction": "Short",
+        "raw": "1. TGT - Short at market open (~$135.00) - Black Friday transaction data confirms consumer volume was driven by heavy margin-compressing promotional discounting, exposing traditional discretionary retailers to negative Q4 revisions. Take profit at $127.50; cut loss at $139.00."
+      },
+      {
+        "ticker": "AMZN",
+        "direction": "Buy",
+        "raw": "2. AMZN - Buy at market open ($254.12) - Amazon is systematically blocking third-party AI agents like Meta's Muse from executing automated checkouts today, successfully defending its high-margin $40B+ ad revenue moat. Take profit at $265.00; cut loss at $248.00."
+      },
+      {
+        "ticker": "FXI",
+        "direction": "Short",
+        "raw": "3. FXI - Short at market open (~$28.50) - October profit data confirms China's worsening K-shaped economy, where persistent domestic consumer deflation and real estate weakness outweigh upstream tech hardware export gains. Take profit at $26.80; cut loss at $29.40."
+      },
+      {
+        "ticker": "NVDA",
+        "direction": "Watch",
+        "raw": "4. NVDA - Watch at $180.00 - Semiconductor hardware faces violent intraday whipsaws as single-stock 2x leveraged ETF flows disrupt fundamental price discovery despite secular AI demand. Calibrating for our recent missed calls in Tech, we downgrade to Watch until VIX closes below 20; key levels are $170 support and $188 resistance."
+      },
+      {
+        "ticker": "XLE",
+        "direction": "Watch",
+        "raw": "5. XLE - Watch at market open (~$90.00) - Crude futures crashed 20% on 2027 oversupply forecasts, yet ongoing military friction in the Strait of Hormuz introduces explosive asymmetric gap-up risks for upstream equities. Adjusting for past losses in Energy calls, we stand aside until physical crack spreads normalize; key levels to monitor are $86 support and $94 resistance."
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Consumer Staples",
+        "etf": "XLP",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "direction": "Bearish"
+      },
+      {
+        "sector": "Consumer Disc",
+        "etf": "XLY",
+        "direction": "Bearish"
+      },
+      {
+        "sector": "Consumer Discretionary",
+        "etf": "XLY",
+        "direction": "Bearish"
+      }
+    ],
+    "date": "2026-11-28"
   }
 }
