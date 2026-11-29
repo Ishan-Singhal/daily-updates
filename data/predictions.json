@@ -5105,5 +5105,57 @@
       }
     ],
     "date": "2026-11-28"
+  },
+  "2026-11-29": {
+    "trade_ideas": [
+      {
+        "ticker": "AMZN",
+        "direction": "Buy",
+        "raw": "1. AMZN - Buy at market open ($254.12) - Morning Black Friday spending data showing resilient consumer sales despite macro affordability concerns provides an immediate operational catalyst for e-commerce. Take profit at $262.00 and cut loss at $249.50."
+      },
+      {
+        "ticker": "PLTR",
+        "direction": "Short",
+        "raw": "2. PLTR - Short at $173.00 - With the 10-Year Treasury yield spiking 8.8 bps to 4.936% today, PLTR\u2019s +20.0% 5-day run leaves its hyper-extended multiple vulnerable to immediate yield-driven mean reversion. Take profit at $161.50 and cut loss at $178.00."
+      },
+      {
+        "ticker": "XLK",
+        "direction": "Watch",
+        "raw": "3. XLK - Watch at market open - Calibrating for my 3 recent incorrect calls on Tech, I am downgrading the sector ETF to Watch despite Nasdaq futures popping +1.42%, as 10-Year yields pushing toward 5.0% threaten morning gains. Watch support at $222.00 and resistance at $228.00 before committing capital."
+      },
+      {
+        "ticker": "XLE",
+        "direction": "Short",
+        "raw": "4. XLE - Short at market open ($92.50) - Saudi Arabia\u2019s overnight announcement shifting Vision 2030 spending pushed Crude Oil down -1.59% to $83.08, creating an actionable entry to fade overnight sector equity strength. Take profit at $90.20 and cut loss at $93.80."
+      },
+      {
+        "ticker": "V",
+        "direction": "Buy",
+        "raw": "5. V - Buy at market open ($429.56) - Strong Black Friday payment volume paired with a surging 10-Year yield (4.936%) provides dual operational and net-interest tailwinds near 52-week highs. Take profit at $438.00 and cut loss at $424.50."
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Consumer Disc",
+        "etf": "XLY",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Consumer Discretionary",
+        "etf": "XLY",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "direction": "Bearish"
+      }
+    ],
+    "date": "2026-11-29"
   }
 }
