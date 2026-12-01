@@ -4995,7 +4995,8 @@
         "direction": "Bearish"
       }
     ],
-    "date": "2026-11-26"
+    "date": "2026-11-26",
+    "graded": true
   },
   "2026-11-27": {
     "trade_ideas": [
@@ -5157,5 +5158,57 @@
       }
     ],
     "date": "2026-11-29"
+  },
+  "2026-12-01": {
+    "trade_ideas": [
+      {
+        "ticker": "UNG",
+        "direction": "Short",
+        "raw": "1. UNG - Short at market open (~$14.80) - El Ni\u00f1o mild winter forecasts released today pushed January natural gas contracts down 4.6% to $3.491/MMBtu, severely undermining seasonal storage withdrawal expectations. Take profit at $13.90 (-6.1%) and cut loss at $15.20 (+2.7%)."
+      },
+      {
+        "ticker": "NVDA",
+        "direction": "Short",
+        "raw": "2. NVDA - Short at $152.55 - CEO Jensen Huang faces a closed-door House Intel Committee interview today alongside joint Cabinet warnings that threaten NVDA's compliant Chinese data center revenue. Leaning into our 100% bearish call accuracy to manage Tech sector risks, take profit at $141.00 (-7.6%) and cut loss at $157.00 (+2.9%)."
+      },
+      {
+        "ticker": "TLT",
+        "direction": "Short",
+        "raw": "3. TLT - Short at market open (~$88.50) - The Federal Reserve's 25 bps rate hike to 3.75-4.00% in response to a >20% YoY energy price surge directly pressures long-duration fixed income. Take profit at $85.50 (-3.4%) and cut loss at $89.80 (+1.5%)."
+      },
+      {
+        "ticker": "INDA",
+        "direction": "Buy",
+        "raw": "4. INDA - Buy at market open (~$51.50) - India's blowout Q2 GDP growth of 7.9% YoY driven by industrial EV manufacturing provides fundamental tailwinds for domestic equities ahead of expected RBI tightening. Take profit at $53.60 (+4.1%) and cut loss at $50.60 (-1.7%)."
+      },
+      {
+        "ticker": "FXY",
+        "direction": "Watch",
+        "raw": "5. FXY - Watch at market open (~$58.00) - Adjusting for our 11/20 trade loss, BOJ Governor Ueda's hawkish 3%+ CPI remarks are already priced in, leaving upside capped by wide US-Japan yield differentials. Stand down and monitor for a structural breakout above the 50-day moving average before committing capital."
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "direction": "Bearish"
+      },
+      {
+        "sector": "Consumer Staples",
+        "etf": "XLP",
+        "direction": "Bearish"
+      },
+      {
+        "sector": "Real Estate",
+        "etf": "XLRE",
+        "direction": "Bearish"
+      }
+    ],
+    "date": "2026-12-01"
   }
 }
