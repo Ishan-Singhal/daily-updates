@@ -28,6 +28,8 @@ from fetchers.events import format_events_section
 from fetchers.watchlist import format_watchlist_section
 from fetchers.analyzer import analyze_news, generate_ai_watchlist
 from fetchers.quotes import build_price_table, tickers_from_analysis
+from fetchers.sentiment import score_sentiment
+from fetchers.quant import run_quant
 from fetchers.memory import format_grading_section
 from fetchers.sender import send_daily_brief
 from fetchers.dashboard import build_dashboard
@@ -122,22 +124,30 @@ def build_full_report():
         context_parts.append(ai_analysis)
     # Real prices for the universe + every ticker the analysis flagged, so
     # entry/target/stop levels come from data rather than the model's memory.
-    prices = {}
+    price_features = {}
     try:
-        price_table, prices = build_price_table(tickers_from_analysis(ai_analysis))
+        price_table, price_features = build_price_table(tickers_from_analysis(ai_analysis))
         context_parts.append(price_table)
-        print(f"  Price table built for {len(prices)} tickers")
+        print(f"  Price table built for {len(price_features)} tickers")
     except Exception as e:
         print(f"  Price table failed ({e}); AI will work without it")
     full_context = "\n\n".join(context_parts)
 
-    ai_watchlist = generate_ai_watchlist(full_context, prices)
+    ai_watchlist = generate_ai_watchlist(
+        full_context, {t: f["last"] for t, f in price_features.items()})
     if ai_watchlist:
         sections.append("")
         sections.append(f"{'='*50}")
         sections.append("  \U0001F3AF AI ACTION PLAN (Gemini 3.8 Flash)")
         sections.append(f"{'='*50}")
         sections.append(ai_watchlist)
+
+    # === SECTION 4b: Quant model (LLM as sentiment sensor + learned model) ===
+    if price_features:
+        print("  Scoring news sentiment & running quant model...")
+        sentiment = score_sentiment(unique_articles[:30], ai_analysis, list(price_features))
+        sections.append("")
+        sections.append(run_quant(datetime.now().date(), price_features, sentiment))
 
     # === SECTION 5: Events & Weather ===
     print("  Fetching earnings & events...")

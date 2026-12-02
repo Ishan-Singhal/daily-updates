@@ -50,7 +50,7 @@ jobs:
         run: |
           git config user.name "Daily Update Bot"
           git config user.email "bot@daily-updates.local"
-          git add briefs data/predictions.json data/track_record.json data/generation_failures.log dashboard/index.html
+          git add briefs data/quant data/predictions.json data/track_record.json data/generation_failures.log dashboard/index.html
           git diff --staged --quiet && exit 0
           git commit -m "Daily brief, predictions & track record $(date +%Y-%m-%d)"
           for i in 1 2 3; do

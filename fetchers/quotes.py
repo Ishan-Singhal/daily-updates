@@ -44,8 +44,10 @@ def _fmt_price(x):
 
 
 def build_price_table(extra_tickers=()):
-    """Return (table_text, prices) where prices maps ticker -> latest price.
-    Tickers yfinance can't resolve are silently dropped."""
+    """Return (table_text, features) where features maps ticker -> dict of
+    numeric price features (last, gap, r1, r5, r20, ma20, atr, pos52, vol),
+    reused as inputs to the quant model. Tickers yfinance can't resolve are
+    silently dropped."""
     tickers = list(dict.fromkeys(list(extra_tickers) + SCAN_STOCKS + SECTOR_ETFS))[:MAX_TICKERS]
 
     daily = yf.download(tickers, period="1y", interval="1d", group_by="ticker",
@@ -57,7 +59,7 @@ def build_price_table(extra_tickers=()):
     except Exception:
         intraday = None
 
-    rows, prices = [], {}
+    rows, features = [], {}
     for t in tickers:
         try:
             h = daily[t].dropna(subset=["Close"])
@@ -92,11 +94,22 @@ def build_price_table(extra_tickers=()):
         pos_52w = (prev_close - lo) / (hi - lo) * 100 if hi > lo else 50
         vol_ratio = float(h["Volume"].iloc[-1]) / float(h["Volume"].tail(20).mean() or 1)
 
-        prices[t] = last
+        f = {
+            "last": round(last, 4),
+            "gap": round((last / prev_close - 1) * 100, 3),
+            "r1": round(chg(1), 3),
+            "r5": round(chg(5), 3),
+            "r20": round(chg(20), 3),
+            "ma20": round((prev_close / sma20 - 1) * 100, 3),
+            "atr": round(atr_pct, 3),
+            "pos52": round(pos_52w, 1),
+            "vol": round(vol_ratio, 3),
+        }
+        features[t] = f
         rows.append(
-            f"{t:<5} {_fmt_price(last):>9} {(last / prev_close - 1) * 100:+6.1f}% "
-            f"{chg(1):+6.1f}% {chg(5):+6.1f}% {chg(20):+6.1f}% "
-            f"{(prev_close / sma20 - 1) * 100:+6.1f}% {atr_pct:5.1f}% {pos_52w:5.0f}% {vol_ratio:4.1f}x"
+            f"{t:<5} {_fmt_price(last):>9} {f['gap']:+6.1f}% "
+            f"{f['r1']:+6.1f}% {f['r5']:+6.1f}% {f['r20']:+6.1f}% "
+            f"{f['ma20']:+6.1f}% {f['atr']:5.1f}% {f['pos52']:5.0f}% {f['vol']:4.1f}x"
         )
 
     header = (
@@ -105,4 +118,4 @@ def build_price_table(extra_tickers=()):
         "  gap = last vs yesterday's close; ATR% = typical daily range;\n"
         "  52wPos = 0% at 52-week low, 100% at high; vol = yesterday vs 20-day avg volume"
     )
-    return header + "\n" + "\n".join(rows), prices
+    return header + "\n" + "\n".join(rows), features
