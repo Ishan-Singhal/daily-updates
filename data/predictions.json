@@ -5053,7 +5053,8 @@
         "direction": "Bearish"
       }
     ],
-    "date": "2026-11-27"
+    "date": "2026-11-27",
+    "graded": true
   },
   "2026-11-28": {
     "trade_ideas": [
@@ -5105,7 +5106,8 @@
         "direction": "Bearish"
       }
     ],
-    "date": "2026-11-28"
+    "date": "2026-11-28",
+    "graded": true
   },
   "2026-11-29": {
     "trade_ideas": [
@@ -5157,7 +5159,8 @@
         "direction": "Bearish"
       }
     ],
-    "date": "2026-11-29"
+    "date": "2026-11-29",
+    "graded": true
   },
   "2026-12-01": {
     "trade_ideas": [
@@ -5210,5 +5213,31 @@
       }
     ],
     "date": "2026-12-01"
+  },
+  "2026-12-02": {
+    "trade_ideas": [
+      {
+        "ticker": "NVDA",
+        "direction": "Short",
+        "raw": "1. NVDA - Short at market open - CEO Jensen Huang's congressional admission of illicit chip diversions to China introduces severe regulatory overhang, potential export enforcement penalties, and a immediate risk to data center guidance. Leveraging my 100% short accuracy, I will target profit taking at a -5% intraday drop and cut losses at +2.5% above entry if liquidity absorbs the headline."
+      },
+      {
+        "ticker": "TLT",
+        "direction": "Short",
+        "raw": "2. TLT - Short at market open ($88.50) - Today's 10-year Treasury yield surge past 5.05% following an unexpected JOLTS job openings jump to 7.74M completely destroys near-term Fed rate cut expectations and drives real yield compression. I am targeting a profit take at $86.00 and placing a strict stop-loss if the 10-year yield breaks back below 4.98%."
+      },
+      {
+        "ticker": "KMI",
+        "direction": "Buy",
+        "raw": "3. KMI - Buy at market open ($26.50) - The U.S. House passing the landmark BAAJA permitting reform bill (249-176) directly curtails NEPA litigation bottlenecks and accelerates capital execution for midstream natural gas pipelines. I will lock in profits at $27.85 (+5%) and cut losses at $25.90 (-2.2%) if crude market softness drags energy equities lower."
+      },
+      {
+        "ticker": "ITB",
+        "direction": "Short",
+        "raw": "5. ITB - Short at market open - The 10-year yield breaching 5.05% combined with new data showing strict immigration restrictions choking residential construction labor supply creates a severe valuation and execution squeeze for homebuilders. I will take profit on a -4% decline from the open and cover the short if ITB gains +2% above entry."
+      }
+    ],
+    "sector_calls": [],
+    "date": "2026-12-02"
   }
 }

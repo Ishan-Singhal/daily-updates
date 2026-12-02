@@ -6744,5 +6744,219 @@
     "total_correct": 2,
     "total_calls": 8,
     "accuracy": 25.0
+  },
+  "2026-11-27": {
+    "prediction_date": "2026-11-27",
+    "graded_date": "2026-12-02",
+    "trade_grades": [
+      {
+        "ticker": "AAPL",
+        "predicted": "short",
+        "actual_move": "-1.27%",
+        "correct": "True",
+        "graded_against": "2026-11-30"
+      },
+      {
+        "ticker": "JETS",
+        "predicted": "short",
+        "actual_move": "-0.45%",
+        "correct": "True",
+        "graded_against": "2026-11-30"
+      },
+      {
+        "ticker": "ARKK",
+        "predicted": "short",
+        "actual_move": "+2.83%",
+        "correct": "False",
+        "graded_against": "2026-11-30"
+      },
+      {
+        "ticker": "XPEV",
+        "predicted": "short",
+        "actual_move": "-4.20%",
+        "correct": "True",
+        "graded_against": "2026-11-30"
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Consumer Staples",
+        "etf": "XLP",
+        "predicted": "bullish",
+        "actual_move": "-1.59%",
+        "correct": false,
+        "graded_against": "2026-11-30"
+      },
+      {
+        "sector": "Tech",
+        "etf": "XLK",
+        "predicted": "bearish",
+        "actual_move": "+1.06%",
+        "correct": "False",
+        "graded_against": "2026-11-30"
+      },
+      {
+        "sector": "Technology",
+        "etf": "XLK",
+        "predicted": "bearish",
+        "actual_move": "+1.06%",
+        "correct": "False",
+        "graded_against": "2026-11-30"
+      },
+      {
+        "sector": "Consumer Disc",
+        "etf": "XLY",
+        "predicted": "bearish",
+        "actual_move": "+0.27%",
+        "correct": "False",
+        "graded_against": "2026-11-30"
+      },
+      {
+        "sector": "Consumer Discretionary",
+        "etf": "XLY",
+        "predicted": "bearish",
+        "actual_move": "+0.27%",
+        "correct": "False",
+        "graded_against": "2026-11-30"
+      }
+    ],
+    "total_correct": 3,
+    "total_calls": 9,
+    "accuracy": 33.3
+  },
+  "2026-11-28": {
+    "prediction_date": "2026-11-28",
+    "graded_date": "2026-12-02",
+    "trade_grades": [
+      {
+        "ticker": "TGT",
+        "predicted": "short",
+        "actual_move": "+0.17%",
+        "correct": "False",
+        "graded_against": "2026-12-01"
+      },
+      {
+        "ticker": "AMZN",
+        "predicted": "buy",
+        "actual_move": "+1.45%",
+        "correct": "True",
+        "graded_against": "2026-12-01"
+      },
+      {
+        "ticker": "FXI",
+        "predicted": "short",
+        "actual_move": "-0.09%",
+        "correct": "False",
+        "graded_against": "2026-12-01"
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Consumer Staples",
+        "etf": "XLP",
+        "predicted": "bullish",
+        "actual_move": "-0.76%",
+        "correct": false,
+        "graded_against": "2026-12-01"
+      },
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "predicted": "bearish",
+        "actual_move": "-0.05%",
+        "correct": "False",
+        "graded_against": "2026-12-01"
+      },
+      {
+        "sector": "Consumer Disc",
+        "etf": "XLY",
+        "predicted": "bearish",
+        "actual_move": "+0.93%",
+        "correct": "False",
+        "graded_against": "2026-12-01"
+      },
+      {
+        "sector": "Consumer Discretionary",
+        "etf": "XLY",
+        "predicted": "bearish",
+        "actual_move": "+0.93%",
+        "correct": "False",
+        "graded_against": "2026-12-01"
+      }
+    ],
+    "total_correct": 1,
+    "total_calls": 7,
+    "accuracy": 14.3
+  },
+  "2026-11-29": {
+    "prediction_date": "2026-11-29",
+    "graded_date": "2026-12-02",
+    "trade_grades": [
+      {
+        "ticker": "AMZN",
+        "predicted": "buy",
+        "actual_move": "+1.45%",
+        "correct": "True",
+        "graded_against": "2026-12-01"
+      },
+      {
+        "ticker": "PLTR",
+        "predicted": "short",
+        "actual_move": "+7.22%",
+        "correct": "False",
+        "graded_against": "2026-12-01"
+      },
+      {
+        "ticker": "XLE",
+        "predicted": "short",
+        "actual_move": "+1.40%",
+        "correct": "False",
+        "graded_against": "2026-12-01"
+      },
+      {
+        "ticker": "V",
+        "predicted": "buy",
+        "actual_move": "-0.88%",
+        "correct": false,
+        "graded_against": "2026-12-01"
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "predicted": "bullish",
+        "actual_move": "-0.05%",
+        "correct": false,
+        "graded_against": "2026-12-01"
+      },
+      {
+        "sector": "Consumer Disc",
+        "etf": "XLY",
+        "predicted": "bullish",
+        "actual_move": "+0.93%",
+        "correct": "True",
+        "graded_against": "2026-12-01"
+      },
+      {
+        "sector": "Consumer Discretionary",
+        "etf": "XLY",
+        "predicted": "bullish",
+        "actual_move": "+0.93%",
+        "correct": "True",
+        "graded_against": "2026-12-01"
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "predicted": "bearish",
+        "actual_move": "+1.40%",
+        "correct": "False",
+        "graded_against": "2026-12-01"
+      }
+    ],
+    "total_correct": 3,
+    "total_calls": 8,
+    "accuracy": 37.5
   }
 }
