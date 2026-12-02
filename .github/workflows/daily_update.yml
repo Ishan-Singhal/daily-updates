@@ -6,11 +6,14 @@ on:
   # family on Android) via EXTRA_EMAIL_RECIPIENTS. The Mac's own local
   # launchd run (see scripts/) handles iMessage delivery separately.
   schedule:
-    - cron: '0 12 * * *'  # 7:00 AM Central (CDT); adjust for CST if needed
+    # 11:30 UTC = 5:30 AM CST / 6:30 AM CDT. Runs early because GitHub often
+    # starts scheduled jobs late; the Mac relay polls from 7:00 AM until it lands.
+    - cron: '30 11 * * *'
   workflow_dispatch:  # Allow manual trigger from GitHub UI
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  TZ: America/Chicago  # so dates/timestamps match the Mac's
 
 permissions:
   contents: write  # Needed to commit updated predictions/track_record
@@ -41,10 +44,17 @@ jobs:
           EXTRA_EMAIL_RECIPIENTS: ${{ secrets.EXTRA_EMAIL_RECIPIENTS }}
         run: python daily_update.py
 
-      - name: Commit updated predictions & track record
+      - name: Commit brief, predictions, track record & dashboard
+        # The Mac's relay (scripts/relay_brief.py) pulls briefs/latest.json
+        # from here and iMessages it, so this push must actually land.
         run: |
           git config user.name "Daily Update Bot"
           git config user.email "bot@daily-updates.local"
-          git add data/predictions.json data/track_record.json || true
-          git diff --staged --quiet || git commit -m "Update predictions & track record $(date +%Y-%m-%d)"
-          git push || true
+          git add briefs data/predictions.json data/track_record.json data/generation_failures.log dashboard/index.html
+          git diff --staged --quiet && exit 0
+          git commit -m "Daily brief, predictions & track record $(date +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase --quiet && git push && exit 0
+            sleep 10
+          done
+          exit 1

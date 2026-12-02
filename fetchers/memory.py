@@ -15,6 +15,13 @@ PREDICTIONS_FILE = os.path.join(DATA_DIR, "predictions.json")
 TRACK_RECORD_FILE = os.path.join(DATA_DIR, "track_record.json")
 
 
+def as_bool(value):
+    """Older track_record entries stored `correct` as the strings "True"/"False"
+    (numpy bools serialized via default=str). "False" is truthy in Python, so
+    always read it through this."""
+    return value is True or value == "True" or value == "true"
+
+
 def _ensure_data_dir():
     os.makedirs(DATA_DIR, exist_ok=True)
 
@@ -72,13 +79,13 @@ MAX_DAYS_TO_WAIT_FOR_GRADING = 10  # give up grading an idea (skip, don't block)
 
 
 def _price_move_since(ticker, pred_date_str):
-    """Return the close-to-close move from the first trading day on/after
-    pred_date_str to the NEXT trading day after that (i.e. the actual
-    one-day move the call was making a bet on, anchored to when the call
-    was made rather than to whenever the grading code happens to run).
+    """Return the open-to-close move of the trading session the call was made
+    for: the first trading day on/after pred_date_str. The brief goes out
+    before the open with "catalyst TODAY" ideas entered "at market open", so
+    that session is what the call is actually betting on (not the next day).
 
-    Returns (entry_close, entry_date, exit_close, exit_date, actual_pct) or
-    None if there isn't yet a second trading day of data available.
+    Returns (entry_open, session_date, exit_close, session_date, actual_pct)
+    or None if that session hasn't closed yet.
     """
     import math
 
@@ -89,19 +96,23 @@ def _price_move_since(ticker, pred_date_str):
         return None
 
     hist.index = hist.index.date
-    trading_days = sorted(d for d in hist.index if d >= pred_date)
-    if len(trading_days) < 2:
+    # Exclude today: its daily bar may be a partial, still-trading session.
+    trading_days = sorted(d for d in hist.index if pred_date <= d < date.today())
+    if not trading_days:
         return None
 
-    entry_date, exit_date = trading_days[0], trading_days[1]
-    entry_close = hist.loc[entry_date]["Close"]
-    exit_close = hist.loc[exit_date]["Close"]
+    session = trading_days[0]
+    entry_open = float(hist.loc[session]["Open"])
+    exit_close = float(hist.loc[session]["Close"])
 
-    if math.isnan(entry_close) or math.isnan(exit_close) or entry_close == 0:
+    if math.isnan(entry_open) or math.isnan(exit_close) or entry_open == 0:
         return None
 
-    actual_pct = ((exit_close - entry_close) / entry_close) * 100
-    return entry_close, entry_date, exit_close, exit_date, actual_pct
+    actual_pct = ((exit_close - entry_open) / entry_open) * 100
+    return entry_open, session, exit_close, session, actual_pct
+
+
+FLAT_THRESHOLD_PCT = 0.1  # moves this small are a push: neither right nor wrong
 
 
 def grade_pending_predictions():
@@ -141,73 +152,81 @@ def grade_pending_predictions():
             "sector_grades": [],
             "total_correct": 0,
             "total_calls": 0,
+            "pushes": 0,
+            # Calls the supervisor model vetoed (downgraded to Watch). Graded
+            # with their ORIGINAL direction but NOT counted in the totals, so
+            # we can measure whether the supervisor's vetoes actually help.
+            "vetoed_grades": [],
         }
+
+        def grade(symbol, direction):
+            """Returns a (correct, actual_pct, session) tuple, "push", or None
+            when the session hasn't resolved yet (flags still_pending)."""
+            nonlocal still_pending
+            try:
+                move = _price_move_since(symbol, pred_date_str)
+            except Exception:
+                move = None
+            if move is None:
+                if not give_up:
+                    still_pending = True
+                return None
+            _, _, _, session, actual_pct = move
+            if abs(actual_pct) <= FLAT_THRESHOLD_PCT:
+                return "push"
+            predicted_up = direction in ["buy", "bullish", "long", "favor"]
+            predicted_down = direction in ["sell", "short", "bearish", "avoid"]
+            correct = bool((predicted_up and actual_pct > 0) or (predicted_down and actual_pct < 0))
+            return correct, actual_pct, session
+
+        def record(bucket, g, fields):
+            if g is None:
+                return
+            if g == "push":
+                if bucket != "vetoed_grades":
+                    result["pushes"] += 1
+                return
+            correct, actual_pct, session = g
+            if bucket != "vetoed_grades":
+                result["total_calls"] += 1
+                result["total_correct"] += correct
+            result[bucket].append({
+                **fields,
+                "actual_move": f"{actual_pct:+.2f}%",
+                "correct": correct,
+                "graded_against": session.isoformat(),
+            })
 
         for idea in pred.get("trade_ideas", []):
             ticker = idea.get("ticker", "")
             direction = idea.get("direction", "").lower()
-            if not ticker or direction == "watch":
+            original = (idea.get("original_direction") or "").lower()
+            if not ticker:
                 continue
-            try:
-                move = _price_move_since(ticker, pred_date_str)
-            except Exception:
-                move = None
-            if move is None:
-                if not give_up:
-                    still_pending = True
-                continue
+            if direction != "watch":
+                record("trade_grades", grade(ticker, direction),
+                       {"ticker": ticker, "predicted": direction})
+            elif original and original != "watch":
+                record("vetoed_grades", grade(ticker, original),
+                       {"ticker": ticker, "predicted": original,
+                        "veto_reason": idea.get("review_note", "")})
 
-            _, _, _, exit_date, actual_pct = move
-            predicted_up = direction in ["buy", "bullish", "long"]
-            predicted_down = direction in ["sell", "short", "bearish"]
-            actual_up = actual_pct > 0.1
-            actual_down = actual_pct < -0.1
-            correct = (predicted_up and actual_up) or (predicted_down and actual_down)
-
-            result["total_calls"] += 1
-            if correct:
-                result["total_correct"] += 1
-            result["trade_grades"].append({
-                "ticker": ticker,
-                "predicted": direction,
-                "actual_move": f"{actual_pct:+.2f}%",
-                "correct": correct,
-                "graded_against": exit_date.isoformat(),
-            })
-
-        for call in pred.get("sector_calls", []):
-            sector = call.get("sector", "").lower()
-            direction = call.get("direction", "").lower()
-            etf = SECTOR_ETFS.get(sector, call.get("etf", ""))
-            if not etf:
-                continue
-            try:
-                move = _price_move_since(etf, pred_date_str)
-            except Exception:
-                move = None
-            if move is None:
-                if not give_up:
-                    still_pending = True
-                continue
-
-            _, _, _, exit_date, actual_pct = move
-            predicted_up = direction in ["bullish", "favor", "buy"]
-            predicted_down = direction in ["bearish", "avoid", "sell"]
-            actual_up = actual_pct > 0.1
-            actual_down = actual_pct < -0.1
-            correct = (predicted_up and actual_up) or (predicted_down and actual_down)
-
-            result["total_calls"] += 1
-            if correct:
-                result["total_correct"] += 1
-            result["sector_grades"].append({
-                "sector": call.get("sector", sector),
-                "etf": etf,
-                "predicted": direction,
-                "actual_move": f"{actual_pct:+.2f}%",
-                "correct": correct,
-                "graded_against": exit_date.isoformat(),
-            })
+        graded_etfs = set()
+        for bucket, calls in (("sector_grades", pred.get("sector_calls", [])),
+                              ("vetoed_grades", pred.get("vetoed_sector_calls", []))):
+            for call in calls:
+                sector = call.get("sector", "").lower()
+                direction = call.get("direction", "").lower()
+                etf = SECTOR_ETFS.get(sector, call.get("etf", ""))
+                # Old parser recorded e.g. "Consumer Disc" AND "Consumer
+                # Discretionary" for one call — grade each ETF once.
+                if not etf or etf in graded_etfs:
+                    continue
+                graded_etfs.add(etf)
+                fields = {"sector": call.get("sector", sector), "etf": etf, "predicted": direction}
+                if bucket == "vetoed_grades":
+                    fields["veto_reason"] = call.get("review_note", "")
+                record(bucket, grade(etf, direction), fields)
 
         if still_pending:
             continue  # not enough trading days have elapsed yet; try again next run
@@ -257,34 +276,31 @@ def get_learning_context(lookback_days=14):
         total_correct += result.get("total_correct", 0)
         total_calls += result.get("total_calls", 0)
 
-        for grade in result.get("trade_grades", []):
+        for grade in result.get("trade_grades", []) + result.get("sector_grades", []):
             direction = grade.get("predicted", "").lower()
-            is_bull = direction in ["buy", "bullish", "long"]
-            is_bear = direction in ["sell", "short", "bearish"]
+            correct = as_bool(grade.get("correct"))
 
-            if is_bull:
+            if direction in ["buy", "bullish", "long"]:
                 direction_bias["bullish_total"] += 1
-                if grade.get("correct"):
-                    direction_bias["bullish_correct"] += 1
-            elif is_bear:
+                direction_bias["bullish_correct"] += correct
+            elif direction in ["sell", "short", "bearish"]:
                 direction_bias["bearish_total"] += 1
-                if grade.get("correct"):
-                    direction_bias["bearish_correct"] += 1
+                direction_bias["bearish_correct"] += correct
 
-            if not grade.get("correct"):
+            if correct:
+                continue
+            if "ticker" in grade:
                 ticker = grade.get("ticker", "")
                 ticker_misses[ticker] = ticker_misses.get(ticker, 0) + 1
                 wrong_calls.append(
                     f"  - {date_key}: Called {direction.upper()} on {ticker}, "
                     f"actual was {grade.get('actual_move', '?')}"
                 )
-
-        for grade in result.get("sector_grades", []):
-            if not grade.get("correct"):
+            else:
                 sector = grade.get("sector", "")
                 sector_misses[sector] = sector_misses.get(sector, 0) + 1
                 wrong_calls.append(
-                    f"  - {date_key}: Called {grade.get('predicted', '?').upper()} on "
+                    f"  - {date_key}: Called {direction.upper()} on "
                     f"{sector} ({grade.get('etf', '')}), actual was {grade.get('actual_move', '?')}"
                 )
 
@@ -302,10 +318,10 @@ def get_learning_context(lookback_days=14):
     # Directional bias check
     if direction_bias["bullish_total"] > 0:
         bull_acc = round(direction_bias["bullish_correct"] / direction_bias["bullish_total"] * 100, 1)
-        lines.append(f"Bullish call accuracy: {bull_acc}% ({direction_bias['bullish_correct']}/{direction_bias['bullish_total']})")
+        lines.append(f"Bullish call accuracy (trades + sectors): {bull_acc}% ({direction_bias['bullish_correct']}/{direction_bias['bullish_total']})")
     if direction_bias["bearish_total"] > 0:
         bear_acc = round(direction_bias["bearish_correct"] / direction_bias["bearish_total"] * 100, 1)
-        lines.append(f"Bearish call accuracy: {bear_acc}% ({direction_bias['bearish_correct']}/{direction_bias['bearish_total']})")
+        lines.append(f"Bearish call accuracy (trades + sectors): {bear_acc}% ({direction_bias['bearish_correct']}/{direction_bias['bearish_total']})")
 
     # Sectors we keep getting wrong
     if sector_misses:
@@ -328,6 +344,40 @@ def get_learning_context(lookback_days=14):
     lines.append("=== END TRACK RECORD ===\n")
 
     return "\n".join(lines)
+
+
+def supervisor_stats(lookback_days=30):
+    """Compare graded calls the supervisor KEPT against the calls it VETOED
+    (shadow-graded with their original direction). If vetoed calls score
+    worse than kept ones, the supervisor is earning its keep.
+
+    Only counts days where a review actually ran. Returns None if there's
+    no reviewed day in the window yet.
+    """
+    track = _load_json(TRACK_RECORD_FILE)
+    preds = _load_json(PREDICTIONS_FILE)
+    cutoff = (date.today() - timedelta(days=lookback_days)).isoformat()
+    kept = [0, 0]
+    vetoed = [0, 0]
+    days = 0
+    for d, r in track.items():
+        if d < cutoff or not preds.get(d, {}).get("reviewed_by"):
+            continue
+        days += 1
+        for g in r.get("trade_grades", []) + r.get("sector_grades", []):
+            kept[0] += as_bool(g.get("correct"))
+            kept[1] += 1
+        for g in r.get("vetoed_grades", []):
+            vetoed[0] += as_bool(g.get("correct"))
+            vetoed[1] += 1
+    if not days:
+        return None
+    pct = lambda c, n: round(c / n * 100, 1) if n else None
+    return {
+        "days": days,
+        "kept_correct": kept[0], "kept_total": kept[1], "kept_accuracy": pct(*kept),
+        "vetoed_correct": vetoed[0], "vetoed_total": vetoed[1], "vetoed_accuracy": pct(*vetoed),
+    }
 
 
 def format_grading_section():
@@ -366,5 +416,21 @@ def format_grading_section():
                 f"  {icon} {grade['sector']} ({grade['etf']}): called {grade['predicted'].upper()}, "
                 f"moved {grade['actual_move']}"
             )
+
+        for grade in results.get("vetoed_grades", []):
+            # From the supervisor's point of view: a vetoed call that would
+            # have LOST is a good veto.
+            icon = "\U0001F6E1\uFE0F good veto" if not grade["correct"] else "\U0001F4B8 missed winner"
+            name = grade.get("ticker") or f"{grade.get('sector')} ({grade.get('etf')})"
+            lines.append(
+                f"  {icon}: {name} {grade['predicted'].upper()} (vetoed), moved {grade['actual_move']}"
+            )
+
+    stats = supervisor_stats()
+    if stats:
+        kept = f"{stats['kept_accuracy']}% ({stats['kept_correct']}/{stats['kept_total']})" if stats["kept_total"] else "n/a"
+        vetoed = f"{stats['vetoed_accuracy']}% ({stats['vetoed_correct']}/{stats['vetoed_total']})" if stats["vetoed_total"] else "n/a"
+        lines.append(f"\n  Supervisor, last {stats['days']} reviewed days: kept calls {kept} vs vetoed calls {vetoed}")
+        lines.append("  (the supervisor is helping if vetoed calls score LOWER than kept calls)")
 
     return "\n".join(lines)

@@ -1,5 +1,6 @@
-"""AI-powered market insight analyzer using Gemini 3.6 Flash (free tier)."""
+"""AI-powered market insight analyzer using Gemini 3.8 Flash (free tier)."""
 
+import json
 import os
 import re
 import time
@@ -9,9 +10,18 @@ from openai import OpenAI
 from config import GEMINI_API_KEY
 from fetchers.memory import DATA_DIR, get_learning_context, save_predictions
 
-MODEL = "gemini-3.6-flash"
+MODEL = "gemini-3.8-flash"
+# Tried once more if MODEL still fails after all retries (e.g. 503 "high
+# demand" or a free-tier 429 quota, which are per-model).
+FALLBACK_MODEL = "gemini-3.6-flash"
+# A second, different model checks MODEL's trade ideas before they're saved
+# and can veto (downgrade to Watch) weak ones. Vetoed calls are still
+# shadow-graded so the scorecard shows whether the vetoes actually help.
+# Splitting the work across two models also splits the free-tier quota
+# (each model has its own 5/min, 20/day).
+REVIEWER_MODEL = "gemini-3.6-flash"
 RETRY_ATTEMPTS = 3
-RETRY_BACKOFF_SECONDS = 5
+RETRY_BACKOFF_SECONDS = 15  # doubles each attempt: 15s, 30s — 503 "high demand" spikes outlast a 5s wait
 FAILURE_LOG = os.path.join(DATA_DIR, "generation_failures.log")
 
 _client = None
@@ -35,9 +45,19 @@ def _log_failure(step, error):
         f.write(f"{datetime.now().isoformat()}  [{step}]  {error}\n")
 
 
-def _call_with_retries(step, **kwargs):
-    """Call the AI with retries on transient failures. Raises the last
-    exception if every attempt fails."""
+def _call_with_retries(step, fallback=FALLBACK_MODEL, **kwargs):
+    """Call the AI with retries on transient failures, then once on the
+    fallback model. Raises the last exception if every attempt fails."""
+    try:
+        return _call_model_with_retries(step, **kwargs)
+    except Exception as e:
+        if not fallback or kwargs.get("model") == fallback:
+            raise
+        print(f"  [{step}] {kwargs.get('model')} failed ({e}); falling back to {fallback}")
+        return _call_model_with_retries(f"{step}:fallback", **{**kwargs, "model": fallback})
+
+
+def _call_model_with_retries(step, **kwargs):
     client = _get_client()
     last_error = None
     for attempt in range(1, RETRY_ATTEMPTS + 1):
@@ -55,8 +75,10 @@ def _call_with_retries(step, **kwargs):
         except Exception as e:
             last_error = e
             print(f"  [{step}] attempt {attempt}/{RETRY_ATTEMPTS} failed: {e}")
+            if "PerDay" in str(e):
+                break  # daily quota is gone; retrying just burns time
             if attempt < RETRY_ATTEMPTS:
-                time.sleep(RETRY_BACKOFF_SECONDS)
+                time.sleep(RETRY_BACKOFF_SECONDS * 2 ** (attempt - 1))
     _log_failure(step, last_error)
     raise last_error
 
@@ -116,13 +138,47 @@ Rules:
 - If your track record shows you've been wrong on a sector/ticker, acknowledge it and adjust
 - Don't just chase momentum — identify where the market is mispricing the news
 
+How you are graded (calibrate to this):
+- Each Buy/Short and each OVERWEIGHT/UNDERWEIGHT sector is scored on TODAY's regular session: open price to close price. Moves within ±0.1% are ignored.
+- Stocks close above their open on slightly more than half of sessions, so a Short needs a stronger, more specific catalyst than a Buy. Do not lean bearish just because headlines sound negative — bad news that is already known before the open is usually priced in at the open.
+- "Watch" is never scored. When you have no real edge on a name, mark it Watch rather than forcing a direction. Fewer, higher-conviction directional calls beat five coin flips.
+- Only list a sector under OVERWEIGHT/UNDERWEIGHT if you'd actually bet on its ETF today.
+
 Here is today's complete market intelligence:
 {context}
 """
 
 
+REVIEW_PROMPT = """You are the risk manager supervising a junior trader's morning plan. You did not write this plan. Your job is to VETO calls that are likely to lose, not to rubber-stamp them.
+
+{learning_context}
+
+Each directional call is scored on TODAY's session only: open price to close price, moves within ±0.1% ignored. Stocks close above their open on slightly more than half of sessions.
+
+VETO a call if ANY of these is true:
+- Its catalyst does not actually appear in today's market intelligence below (invented or stale news).
+- The catalyst was already public before the open, so it is likely priced in by the opening price.
+- It repeats a ticker/sector/direction the track record shows has been losing, without a new reason.
+- It is a Short/Bearish call without a specific, fresh negative catalyst (vague macro worry is not enough).
+- The stated entry price is clearly inconsistent with the prices in the intelligence.
+Otherwise KEEP it. Do not veto just to be cautious; an all-veto plan is useless.
+
+THE PLAN:
+{plan}
+
+THE DIRECTIONAL CALLS TO JUDGE:
+{calls}
+
+TODAY'S MARKET INTELLIGENCE:
+{context}
+
+Respond with ONLY a JSON object, no other text:
+{{"verdicts": [{{"id": "<id from the list>", "verdict": "keep" or "veto", "reason": "<one short sentence>"}}], "summary": "<one or two sentences on the plan's biggest weakness>"}}
+"""
+
+
 def analyze_news(articles):
-    """Send articles to Gemini 3.6 Flash for deep market impact analysis."""
+    """Send articles to Gemini 3.8 Flash for deep market impact analysis."""
     if not GEMINI_API_KEY:
         return _fallback_analysis(articles)
 
@@ -175,10 +231,14 @@ def generate_ai_watchlist(news_context):
         )
         watchlist_text = response.choices[0].message.content
 
-        # Extract and save predictions for tomorrow's grading
-        _extract_and_save_predictions(watchlist_text)
+        # Extract predictions, let the supervisor model veto weak ones, and
+        # save them for grading.
+        predictions = _extract_predictions(watchlist_text)
+        review_text = _review_predictions(predictions, watchlist_text, news_context, learning)
+        if predictions["trade_ideas"] or predictions["sector_calls"] or predictions.get("vetoed_sector_calls"):
+            save_predictions(predictions)
 
-        return watchlist_text
+        return watchlist_text + review_text
     except Exception as e:
         print(f"  AI watchlist generation failed after retries: {e}")
         return (
@@ -188,8 +248,74 @@ def generate_ai_watchlist(news_context):
         )
 
 
-def _extract_and_save_predictions(watchlist_text):
-    """Parse the AI's watchlist output and save structured predictions."""
+def _review_predictions(predictions, watchlist_text, news_context, learning):
+    """Have REVIEWER_MODEL veto weak directional calls in place: vetoed
+    trades become Watch (keeping original_direction), vetoed sector calls
+    move to vetoed_sector_calls. Fails open — if the review can't run, every
+    call is kept. Returns a text section for the brief."""
+    calls = {}
+    for i, idea in enumerate(predictions["trade_ideas"], 1):
+        if idea["direction"].lower() != "watch":
+            calls[f"T{i}"] = ("trade", idea, f"{idea['ticker']} {idea['direction']}: {idea['raw']}")
+    for i, call in enumerate(predictions["sector_calls"], 1):
+        calls[f"S{i}"] = ("sector", call, f"{call['sector']} ({call['etf']}) {call['direction']}")
+    if not calls:
+        return ""
+
+    call_list = "\n".join(f"{cid}. {desc}" for cid, (_, _, desc) in calls.items())
+    try:
+        response = _call_with_retries(
+            "review_watchlist",
+            fallback=MODEL,
+            model=REVIEWER_MODEL,
+            reasoning_effort="high",
+            messages=[{"role": "user", "content": REVIEW_PROMPT.format(
+                learning_context=learning,
+                plan=watchlist_text,
+                calls=call_list,
+                context=news_context,
+            )}],
+            max_tokens=20000,
+        )
+        raw = response.choices[0].message.content or ""
+        match = re.search(r"\{.*\}", raw, re.DOTALL)
+        review = json.loads(match.group(0)) if match else None
+        if not isinstance(review, dict):
+            raise ValueError(f"reviewer returned no JSON: {raw[:200]!r}")
+    except Exception as e:
+        print(f"  Supervisor review failed, keeping all calls: {e}")
+        _log_failure("review_watchlist", e)
+        return f"\n\n\U0001F6E1\uFE0F SUPERVISOR REVIEW: unavailable today ({type(e).__name__}); all calls kept."
+
+    predictions["reviewed_by"] = response.model or REVIEWER_MODEL
+    lines = [f"\n\n\U0001F6E1\uFE0F SUPERVISOR REVIEW ({predictions['reviewed_by']})"]
+    vetoed_sectors = []
+    for v in review.get("verdicts", []):
+        entry = calls.get(str(v.get("id", "")).strip())
+        if not entry or str(v.get("verdict", "")).lower() != "veto":
+            continue
+        kind, item, desc = entry
+        reason = str(v.get("reason", "")).strip()
+        item["review_note"] = reason
+        if kind == "trade":
+            item["original_direction"] = item["direction"]
+            item["direction"] = "Watch"
+            lines.append(f"  \u274C VETOED {item['ticker']} {item['original_direction']}: {reason}")
+        else:
+            vetoed_sectors.append(item)
+            lines.append(f"  \u274C VETOED {item['sector']} {item['direction']}: {reason}")
+    predictions["sector_calls"] = [c for c in predictions["sector_calls"] if c not in vetoed_sectors]
+    predictions["vetoed_sector_calls"] = vetoed_sectors
+    print(f"  Supervisor vetoed {len(lines) - 1} of {len(calls)} call(s)")
+    if len(lines) == 1:
+        lines.append("  All calls approved.")
+    if review.get("summary"):
+        lines.append(f"  Note: {review['summary']}")
+    return "\n".join(lines)
+
+
+def _extract_predictions(watchlist_text):
+    """Parse the AI's watchlist output into structured predictions."""
     predictions = {
         "trade_ideas": [],
         "sector_calls": [],
@@ -206,6 +332,13 @@ def _extract_and_save_predictions(watchlist_text):
 
     lines = watchlist_text.split("\n")
     current_sector_direction = None  # Track OVERWEIGHT vs UNDERWEIGHT context
+    # Longest names first so "consumer discretionary" wins over "consumer disc";
+    # word boundaries so "tech" doesn't match "fintech"/"biotech".
+    sector_patterns = [
+        (sector, etf, re.compile(rf"\b{re.escape(sector)}\b"))
+        for sector, etf in sorted(sector_etf_map.items(), key=lambda kv: -len(kv[0]))
+    ]
+    seen_etfs = set()
 
     for line in lines:
         line = line.strip()
@@ -234,22 +367,22 @@ def _extract_and_save_predictions(watchlist_text):
 
         # Parse sector mentions within OVERWEIGHT/UNDERWEIGHT context
         if current_sector_direction:
-            for sector, etf in sector_etf_map.items():
-                if sector in line.lower():
-                    # Avoid duplicates
-                    already = any(
-                        s["sector"].lower() == sector and s["direction"] == current_sector_direction
-                        for s in predictions["sector_calls"]
-                    )
-                    if not already:
-                        predictions["sector_calls"].append({
-                            "sector": sector.title(),
-                            "etf": etf,
-                            "direction": current_sector_direction,
-                        })
+            # Only look at the sector list, not the reasoning after it —
+            # otherwise "OVERWEIGHT: Utilities - surging energy demand"
+            # also records a bogus Energy call.
+            head = re.sub(r"^[\s*#•\-]*(OVER|UNDER)WEIGHT\**\s*:?\**", "", line, flags=re.IGNORECASE)
+            head = re.split(r"\s[-–—]\s|:", head.lstrip(" *•-"), maxsplit=1)[0].lower()
+            for sector, etf, pattern in sector_patterns:
+                if etf in seen_etfs or not pattern.search(head):
+                    continue
+                seen_etfs.add(etf)
+                predictions["sector_calls"].append({
+                    "sector": sector.title(),
+                    "etf": etf,
+                    "direction": current_sector_direction,
+                })
 
-    if predictions["trade_ideas"] or predictions["sector_calls"]:
-        save_predictions(predictions)
+    return predictions
 
 
 def _fallback_analysis(articles):

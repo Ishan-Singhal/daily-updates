@@ -1,6 +1,6 @@
 """
 Daily Updates Agent (v2 - Learning Edition)
-Powered by Gemini 3.6 Flash (free tier)
+Powered by Gemini 3.8 Flash (free tier)
 
 Features:
 - AI-analyzed news with deep market impact analysis
@@ -11,6 +11,8 @@ Features:
 
 import sys
 import io
+import json
+import os
 from datetime import datetime
 
 # Fix Windows console encoding for emoji/unicode
@@ -45,7 +47,7 @@ def build_full_report():
     sections = [
         f"{'='*50}",
         f"  DAILY MARKET BRIEF - {now.strftime('%A, %B %d, %Y %I:%M %p')}",
-        f"  Powered by Gemini 3.6 Flash",
+        f"  Powered by Gemini 3.8 Flash",
         f"{'='*50}",
     ]
 
@@ -101,14 +103,14 @@ def build_full_report():
             seen.add(title)
             unique_articles.append(a)
 
-    # === SECTION 3: AI Deep Analysis (Gemini 3.6 Flash) ===
+    # === SECTION 3: AI Deep Analysis (Gemini 3.8 Flash) ===
     ai_analysis = ""
     print(f"  Gemini analyzing {len(unique_articles)} articles...")
     if unique_articles:
         ai_analysis = analyze_news(unique_articles[:15])
         sections.append("")
         sections.append(f"{'='*50}")
-        sections.append("  \U0001F9E0 AI MARKET ANALYSIS (Gemini 3.6 Flash)")
+        sections.append("  \U0001F9E0 AI MARKET ANALYSIS (Gemini 3.8 Flash)")
         sections.append(f"{'='*50}")
         sections.append(ai_analysis)
 
@@ -123,7 +125,7 @@ def build_full_report():
     if ai_watchlist:
         sections.append("")
         sections.append(f"{'='*50}")
-        sections.append("  \U0001F3AF AI ACTION PLAN (Gemini 3.6 Flash)")
+        sections.append("  \U0001F3AF AI ACTION PLAN (Gemini 3.8 Flash)")
         sections.append(f"{'='*50}")
         sections.append(ai_watchlist)
 
@@ -176,7 +178,7 @@ def build_sms_message(full_report):
 
 
 def main():
-    print(f"[{datetime.now()}] Building daily market brief (Gemini 3.6 Flash)...\n")
+    print(f"[{datetime.now()}] Building daily market brief (Gemini 3.8 Flash)...\n")
 
     full_report = build_full_report()
 
@@ -198,8 +200,29 @@ def main():
     # Send via iMessage (condensed), falling back to email (full report) if that fails
     print("\nSending daily brief...")
     sms_message = build_sms_message(full_report)
+    save_brief(sms_message, full_report)
     send_daily_brief(sms_message, full_report)
     print("Done.")
+
+
+BRIEFS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "briefs")
+
+
+def save_brief(sms_message, full_report):
+    """Write today's brief into the repo. The GitHub Actions run commits it,
+    and the Mac's relay (scripts/relay_brief.py) pulls it and iMessages it —
+    so all processing happens in the cloud and the Mac only delivers."""
+    os.makedirs(BRIEFS_DIR, exist_ok=True)
+    today = datetime.now().strftime("%Y-%m-%d")
+    with open(os.path.join(BRIEFS_DIR, f"{today}.txt"), "w") as f:
+        f.write(full_report)
+    with open(os.path.join(BRIEFS_DIR, "latest.json"), "w") as f:
+        json.dump({
+            "date": today,
+            "generated_at": datetime.now().isoformat(timespec="seconds"),
+            "sms": sms_message,
+            "full": full_report,
+        }, f, indent=2)
 
 
 if __name__ == "__main__":

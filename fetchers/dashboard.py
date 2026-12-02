@@ -12,6 +12,7 @@ from fetchers.memory import (
     DATA_DIR,
     PREDICTIONS_FILE,
     TRACK_RECORD_FILE,
+    as_bool as _as_bool,
     get_learning_context,
 )
 
@@ -36,10 +37,6 @@ def _load_json(path):
         with open(path, "r") as f:
             return json.load(f)
     return {}
-
-
-def _as_bool(value):
-    return value is True or value == "True" or value == "true"
 
 
 def _pct(actual_move):
