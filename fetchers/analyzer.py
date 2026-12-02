@@ -117,11 +117,11 @@ WATCHLIST_PROMPT = """You are the head of trading at a top fund. Based on ALL of
 Format your response EXACTLY like this:
 
 TOP PLAYS TODAY:
-1. [TICKER] - [Buy/Sell/Short/Watch] at [approximate entry price or "market open"] - [2 sentences: the specific catalyst driving this trade today, and where you'd take profit or cut loss]
-2. [TICKER] - [action] at [price] - [reasoning]
-3. [TICKER] - [action] at [price] - [reasoning]
-4. [TICKER] - [action] at [price] - [reasoning]
-5. [TICKER] - [action] at [price] - [reasoning]
+1. [TICKER] - [Buy/Sell/Short/Watch] at $[entry] - expected move [+/-X.X]% by close (target $[price], stop $[price]) - [2 sentences: the specific catalyst driving this trade today and why it isn't already priced in]
+2. [TICKER] - [action] at $[entry] - expected move [+/-X.X]% by close (target $[price], stop $[price]) - [reasoning]
+3. [TICKER] - [action] at $[entry] - expected move [+/-X.X]% by close (target $[price], stop $[price]) - [reasoning]
+4. [TICKER] - [action] at $[entry] - expected move [+/-X.X]% by close (target $[price], stop $[price]) - [reasoning]
+5. [TICKER] - [action] at $[entry] - expected move [+/-X.X]% by close (target $[price], stop $[price]) - [reasoning]
 
 SECTOR ROTATION PLAYS:
   OVERWEIGHT: [2-3 sectors] - [specific reason tied to today's news/data]
@@ -134,7 +134,9 @@ CONTRARIAN TAKE: [One non-consensus view worth considering — what is the marke
 
 Rules:
 - Every trade idea needs a SPECIFIC CATALYST happening TODAY, not "long-term growth story"
-- Include approximate entry levels, not just "buy"
+- Use REAL prices: only pick tickers that appear in the LIVE PRICE TABLE, and use its "last" price as the entry. Never quote a price from memory.
+- Size the expected move to the stock: the table's ATR% is its typical full-day range. An expected move bigger than about half its ATR% needs an exceptional catalyst. Put the stop roughly half an ATR% against you, and the target at entry x (1 + expected move).
+- Use the table's context: a big pre-market gap means the news is already partly priced in; a stock far above its 20-day average or at its 52-week high has less room on good news.
 - If your track record shows you've been wrong on a sector/ticker, acknowledge it and adjust
 - Don't just chase momentum — identify where the market is mispricing the news
 
@@ -209,7 +211,7 @@ def analyze_news(articles):
         return _fallback_analysis(articles)
 
 
-def generate_ai_watchlist(news_context):
+def generate_ai_watchlist(news_context, prices=None):
     """Generate AI-powered actionable watchlist and save predictions for grading."""
     if not GEMINI_API_KEY:
         return ""
@@ -233,7 +235,7 @@ def generate_ai_watchlist(news_context):
 
         # Extract predictions, let the supervisor model veto weak ones, and
         # save them for grading.
-        predictions = _extract_predictions(watchlist_text)
+        predictions = _extract_predictions(watchlist_text, prices or {})
         review_text = _review_predictions(predictions, watchlist_text, news_context, learning)
         if predictions["trade_ideas"] or predictions["sector_calls"] or predictions.get("vetoed_sector_calls"):
             save_predictions(predictions)
@@ -314,8 +316,9 @@ def _review_predictions(predictions, watchlist_text, news_context, learning):
     return "\n".join(lines)
 
 
-def _extract_predictions(watchlist_text):
+def _extract_predictions(watchlist_text, prices=None):
     """Parse the AI's watchlist output into structured predictions."""
+    prices = prices or {}
     predictions = {
         "trade_ideas": [],
         "sector_calls": [],
@@ -351,11 +354,18 @@ def _extract_predictions(watchlist_text):
         if trade_match:
             ticker = trade_match.group(1)
             direction = trade_match.group(2)
-            predictions["trade_ideas"].append({
-                "ticker": ticker,
-                "direction": direction,
-                "raw": line,
-            })
+            idea = {"ticker": ticker, "direction": direction, "raw": line}
+            move = re.search(r"expected move\D{0,5}?([+\-−]?\d+(?:\.\d+)?)\s*%", line, re.IGNORECASE)
+            if move:
+                idea["expected_move_pct"] = float(move.group(1).replace("−", "-"))
+            entry = re.search(r"\bat\s*~?\$\s?([\d,]+(?:\.\d+)?)", line)
+            if entry:
+                idea["stated_entry"] = float(entry.group(1).replace(",", ""))
+            if ticker in prices:
+                # The real price when the call was made — lets us check the
+                # model isn't inventing entry levels.
+                idea["price_at_call"] = round(prices[ticker], 2)
+            predictions["trade_ideas"].append(idea)
 
         # Track which section we're in (OVERWEIGHT or UNDERWEIGHT)
         if "OVERWEIGHT" in line.upper() and "UNDER" not in line.upper():

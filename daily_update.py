@@ -27,6 +27,7 @@ from fetchers.tech_news import get_all_market_news
 from fetchers.events import format_events_section
 from fetchers.watchlist import format_watchlist_section
 from fetchers.analyzer import analyze_news, generate_ai_watchlist
+from fetchers.quotes import build_price_table, tickers_from_analysis
 from fetchers.memory import format_grading_section
 from fetchers.sender import send_daily_brief
 from fetchers.dashboard import build_dashboard
@@ -119,9 +120,18 @@ def build_full_report():
     context_parts = [premarket, market, quant_watchlist]
     if ai_analysis:
         context_parts.append(ai_analysis)
+    # Real prices for the universe + every ticker the analysis flagged, so
+    # entry/target/stop levels come from data rather than the model's memory.
+    prices = {}
+    try:
+        price_table, prices = build_price_table(tickers_from_analysis(ai_analysis))
+        context_parts.append(price_table)
+        print(f"  Price table built for {len(prices)} tickers")
+    except Exception as e:
+        print(f"  Price table failed ({e}); AI will work without it")
     full_context = "\n\n".join(context_parts)
 
-    ai_watchlist = generate_ai_watchlist(full_context)
+    ai_watchlist = generate_ai_watchlist(full_context, prices)
     if ai_watchlist:
         sections.append("")
         sections.append(f"{'='*50}")

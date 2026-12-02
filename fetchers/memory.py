@@ -204,8 +204,10 @@ def grade_pending_predictions():
             if not ticker:
                 continue
             if direction != "watch":
-                record("trade_grades", grade(ticker, direction),
-                       {"ticker": ticker, "predicted": direction})
+                fields = {"ticker": ticker, "predicted": direction}
+                if idea.get("expected_move_pct") is not None:
+                    fields["expected_move"] = f"{idea['expected_move_pct']:+.2f}%"
+                record("trade_grades", grade(ticker, direction), fields)
             elif original and original != "watch":
                 record("vetoed_grades", grade(ticker, original),
                        {"ticker": ticker, "predicted": original,
