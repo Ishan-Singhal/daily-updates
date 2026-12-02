@@ -27,9 +27,10 @@ from fetchers.tech_news import get_all_market_news
 from fetchers.events import format_events_section
 from fetchers.watchlist import format_watchlist_section
 from fetchers.analyzer import analyze_news, generate_ai_watchlist
-from fetchers.quotes import build_price_table, tickers_from_analysis
-from fetchers.sentiment import score_sentiment
-from fetchers.quant import run_quant
+from fetchers.quotes import load_market_data, tickers_from_analysis
+from fetchers.factors import UNIVERSE
+from fetchers.sentiment import fetch_ticker_news, last_close_utc, score_sentiment
+from fetchers.quant import format_ranking_for_llm, run_quant
 from fetchers.memory import format_grading_section
 from fetchers.sender import send_daily_brief
 from fetchers.dashboard import build_dashboard
@@ -117,24 +118,44 @@ def build_full_report():
         sections.append(f"{'='*50}")
         sections.append(ai_analysis)
 
-    # === SECTION 4: AI Action Plan (with learning context) ===
+    # === SECTION 4: Market data -> news sentiment -> quant model ===
+    # One price download feeds the LLM's price table AND the quant model, so
+    # both see identical numbers.
+    today = datetime.now().date()
+    market_data = None
+    try:
+        market_data = load_market_data(today, extra_tickers=tickers_from_analysis(ai_analysis))
+        print(f"  Market data loaded for {len(market_data['today'])} tickers")
+    except Exception as e:
+        print(f"  Market data failed ({e}); AI will work without prices, quant model skipped")
+
+    quant_text, quant_ranking = "", None
+    if market_data:
+        print("  Fetching per-company news & scoring sentiment...")
+        ticker_news = {}
+        try:
+            ticker_news = fetch_ticker_news(UNIVERSE, last_close_utc(market_data["last_session"]))
+            print(f"  Fresh company news for {len(ticker_news)} tickers")
+        except Exception as e:
+            print(f"  Company news failed: {e}")
+        sentiment = score_sentiment(unique_articles[:30], ticker_news)
+        print("  Running quant model...")
+        quant_text, quant_ranking = run_quant(today, market_data["frame"], sentiment)
+
+    # === SECTION 5: AI Action Plan (with learning context) ===
     print("  Gemini generating trade ideas (learning from past calls)...")
     context_parts = [premarket, market, quant_watchlist]
     if ai_analysis:
         context_parts.append(ai_analysis)
-    # Real prices for the universe + every ticker the analysis flagged, so
-    # entry/target/stop levels come from data rather than the model's memory.
-    price_features = {}
-    try:
-        price_table, price_features = build_price_table(tickers_from_analysis(ai_analysis))
-        context_parts.append(price_table)
-        print(f"  Price table built for {len(price_features)} tickers")
-    except Exception as e:
-        print(f"  Price table failed ({e}); AI will work without it")
+    if market_data:
+        context_parts.append(market_data["table"])
+    if quant_ranking:
+        # Only once the model has earned it (see PROMOTION in fetchers/quant.py)
+        context_parts.append(format_ranking_for_llm(quant_ranking))
     full_context = "\n\n".join(context_parts)
 
     ai_watchlist = generate_ai_watchlist(
-        full_context, {t: f["last"] for t, f in price_features.items()})
+        full_context, market_data["today"]["last"].to_dict() if market_data else {})
     if ai_watchlist:
         sections.append("")
         sections.append(f"{'='*50}")
@@ -142,14 +163,11 @@ def build_full_report():
         sections.append(f"{'='*50}")
         sections.append(ai_watchlist)
 
-    # === SECTION 4b: Quant model (LLM as sentiment sensor + learned model) ===
-    if price_features:
-        print("  Scoring news sentiment & running quant model...")
-        sentiment = score_sentiment(unique_articles[:30], ai_analysis, list(price_features))
+    if quant_text:
         sections.append("")
-        sections.append(run_quant(datetime.now().date(), price_features, sentiment))
+        sections.append(quant_text)
 
-    # === SECTION 5: Events & Weather ===
+    # === SECTION 6: Events & Weather ===
     print("  Fetching earnings & events...")
     sections.append("")
     sections.append(fetch_section(format_events_section, "EARNINGS & EVENTS"))

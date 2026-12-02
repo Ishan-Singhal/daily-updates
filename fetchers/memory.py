@@ -159,6 +159,17 @@ def grade_pending_predictions():
             "vetoed_grades": [],
         }
 
+        spy_cache = []
+
+        def spy_move():
+            if not spy_cache:
+                try:
+                    m = _price_move_since("SPY", pred_date_str)
+                except Exception:
+                    m = None
+                spy_cache.append(m[4] if m else None)
+            return spy_cache[0]
+
         def grade(symbol, direction):
             """Returns a (correct, actual_pct, session) tuple, "push", or None
             when the session hasn't resolved yet (flags still_pending)."""
@@ -190,12 +201,21 @@ def grade_pending_predictions():
             if bucket != "vetoed_grades":
                 result["total_calls"] += 1
                 result["total_correct"] += correct
-            result[bucket].append({
+            entry = {
                 **fields,
                 "actual_move": f"{actual_pct:+.2f}%",
                 "correct": correct,
                 "graded_against": session.isoformat(),
-            })
+            }
+            # Relative to the market: did the call add anything beyond
+            # riding the day's overall move? (Informational; doesn't change
+            # `correct`, which stays plain direction.)
+            spy = spy_move()
+            if spy is not None:
+                sign = 1 if fields.get("predicted") in ("buy", "bullish", "long", "favor") else -1
+                entry["vs_spy"] = f"{actual_pct - spy:+.2f}%"
+                entry["beat_spy"] = bool(sign * (actual_pct - spy) > 0)
+            result[bucket].append(entry)
 
         for idea in pred.get("trade_ideas", []):
             ticker = idea.get("ticker", "")
@@ -310,12 +330,19 @@ def get_learning_context(lookback_days=14):
         return ""
 
     accuracy = round(total_correct / total_calls * 100, 1)
+    rel = [as_bool(g["beat_spy"]) for r in recent.values()
+           for g in r.get("trade_grades", []) + r.get("sector_grades", []) if "beat_spy" in g]
 
     # Build learning summary
     lines = [
         f"\n=== YOUR TRACK RECORD (last {lookback_days} days) ===",
         f"Overall accuracy: {accuracy}% ({total_correct}/{total_calls} correct)",
     ]
+    if rel:
+        lines.append(
+            f"Beat the market (SPY) in the called direction: {round(sum(rel) / len(rel) * 100, 1)}% "
+            f"({sum(rel)}/{len(rel)}). This is the real test of skill: a Buy that rose less than "
+            "the market added nothing.")
 
     # Directional bias check
     if direction_bias["bullish_total"] > 0:
@@ -407,9 +434,10 @@ def format_grading_section():
 
         for grade in results.get("trade_grades", []):
             icon = "\u2705" if grade["correct"] else "\u274C"
+            vs = f" (vs SPY {grade['vs_spy']})" if grade.get("vs_spy") else ""
             lines.append(
                 f"  {icon} {grade['ticker']}: called {grade['predicted'].upper()}, "
-                f"moved {grade['actual_move']}"
+                f"moved {grade['actual_move']}{vs}"
             )
 
         for grade in results.get("sector_grades", []):

@@ -1,334 +1,432 @@
-"""Self-correcting quant model: LLM sentiment + price features -> P(up today).
+"""Cross-sectional, market-neutral quant model.
 
-Each trading morning:
-  1. Save today's features for every ticker in the price table: price data
-     (gap, recent returns, distance from 20d MA, ATR, 52w position, volume)
-     plus the LLM's sentiment scores (fresh/stale, confidence, sector,
-     market).
-  2. Label past days with what actually happened (open -> close of that
-     session, the same window the LLM's calls are graded on).
-  3. Retrain a small L2-regularised logistic regression on all labelled
-     days, with older days down-weighted (half-life HALF_LIFE_DAYS), so the
-     model keeps adapting as market regimes change — that's the
-     self-correction: it re-learns every morning which signals have been
-     working lately.
-  4. Walk-forward test: for every past day, refit using ONLY earlier days and
-     predict that day. That's an honest out-of-sample record, and it is
-     computed for a price-only variant too, so you can see whether the LLM's
-     sentiment adds anything at all.
+What it predicts
+  Not "will NVDA go up" — market direction is close to unpredictable day to
+  day. It predicts each stock's open->close return RELATIVE to the market
+  (beta-adjusted residual), scaled by the stock's own volatility, and ranks
+  the universe on it. That's where short-horizon signals actually live.
 
-Runs in SHADOW MODE: its picks appear in the brief but are not counted in
-the main scorecard until the walk-forward record shows a real edge.
-Pure numpy — no ML dependencies.
+How it's built (two stages)
+  Stage 1 — price factors (fetchers/factors.py). Trained on ~3 years of
+    history recomputed from yfinance every morning, so it starts with tens of
+    thousands of examples instead of zero. Each factor is ranked across
+    stocks per day (robust to outliers and to the overall market level).
+    Weighted ridge regression, recent days weighted more (half-life
+    HALF_LIFE_DAYS): it re-learns every morning which factors have been
+    paying lately — the self-correcting part.
+  Stage 2 — news sentiment overlay. Only exists from the day we started
+    recording sentiment, so it is fit separately on what stage 1 couldn't
+    explain (its residual), with heavy shrinkage, and only switches on after
+    MIN_LIVE_DAYS of data. Features: fresh vs stale sentiment (freshness from
+    article timestamps, not the LLM's opinion), news volume, and the
+    gap x fresh-news interaction (news-driven gaps continue, no-news gaps
+    revert).
+
+How it's judged
+  Walk-forward: every past day is predicted by a model fit ONLY on earlier
+  days. Reported as a quant desk would: daily rank IC (+ t-stat), and the
+  return of a dollar-neutral portfolio long the top 20% / short the bottom
+  20%, before and after trading costs, with Sharpe. Compared against a
+  plain 1-day-reversal baseline and (once live) stage 1 without sentiment.
+
+Promotion
+  Shadow mode until the walk-forward record clears PROMOTION thresholds;
+  only then is its ranking handed to the LLM's trade plan.
+Pure numpy/pandas.
 """
 
 import json
 import math
 import os
-from datetime import date, timedelta
 
 import numpy as np
-import yfinance as yf
+import pandas as pd
 
+from fetchers.factors import FACTORS, UNIVERSE
 from fetchers.memory import DATA_DIR
 
 QUANT_DIR = os.path.join(DATA_DIR, "quant")
-FEATURES_DIR = os.path.join(QUANT_DIR, "features")
-LABELS_FILE = os.path.join(QUANT_DIR, "labels.json")
+LIVE_DIR = os.path.join(QUANT_DIR, "live")
 
-MIN_TRAIN_DAYS = 15     # labelled trading days before the model makes calls
-HALF_LIFE_DAYS = 40     # a day's weight halves every 40 trading days
-L2 = 3.0                # regularisation: keeps weights small on little data
-EVAL_WINDOW = 60        # walk-forward report covers the last N predicted days
-TOP_K = 5               # picks per side
-MIN_EDGE = 0.03         # only call it if |P(up) - 0.5| >= this
-FLAT_PCT = 0.1          # same push threshold as the main scorecard
+HORIZON = 1              # holding period in sessions: buy at today's open, exit at the
+                         # close HORIZON sessions later. Walk-forward on 3y of data:
+                         # same-day IC +0.015 (t 1.8) vs 5-day IC -0.012, so 1.
+HALF_LIFE_DAYS = 180     # stage-1 recency weighting
+PRIOR_STRENGTH = 1.0     # how hard weights are pulled toward the literature prior
+WARMUP_DAYS = 200        # first walk-forward prediction needs this much history
+REFIT_EVERY = 5          # walk-forward refits weekly (as you would in production)
+QUANTILE = 0.2           # long top 20%, short bottom 20%
+COST_PCT = 0.12          # per round trip of the L/S spread: 3bp/trade x 2 trades x 2 legs
+TARGET_CLIP = 4.0        # winsorise vol-scaled residual returns at +/-4
 
-# Sector ETF for each stock in the scan universe, for the sector-sentiment
-# feature. Sector ETFs map to themselves; unknown tickers get 0.
-SECTOR_OF = {
-    **{t: "XLK" for t in "AAPL MSFT NVDA AVGO ORCL CRM AMD SMCI PLTR SNOW NET CRWD PANW DDOG SHOP".split()},
-    **{t: "XLC" for t in "GOOGL META ROKU RBLX DIS".split()},
-    **{t: "XLY" for t in "AMZN TSLA RIVN LCID NIO HD TGT NKE".split()},
-    **{t: "XLF" for t in "JPM GS MS BAC WFC C V MA AXP SCHW AFRM SOFI HOOD COIN MSTR MARA".split()},
-    **{t: "XLV" for t in "UNH LLY NVO JNJ MRK PFE ABBV BMY MRNA BNTX".split()},
-    **{t: "XLE" for t in "XOM CVX COP OXY SLB".split()},
-    **{t: "XLP" for t in "WMT COST".split()},
-    **{t: "XLI" for t in "BA CAT GE UPS".split()},
+# Expected sign of each factor, fixed IN ADVANCE from published research —
+# not fitted to this data. The model starts from an equal-weighted blend of
+# these and the data can only move it away gradually (PRIOR_STRENGTH), which
+# is far more robust than letting 14 noisy weights float freely.
+PRIOR_SIGNS = {
+    "gap_z": -1,   # gaps without news partially reverse (Chan 2003; Berkman et al. 2012)
+    "r1_z": -1,    # short-term reversal (Lehmann 1990)
+    "r5_z": -1,    # weekly reversal (Lehmann 1990)
+    "r20_z": -1,   # 1-month reversal (Jegadeesh 1990)
+    "r60_z": +1,   # intermediate momentum (Jegadeesh & Titman 1993)
+    "id1_z": +1,   # intraday returns persist intraday (Heston, Korajczyk & Sadka 2010)
+    "id20": +1,    # "tug of war": intraday persistence (Lou, Polk & Skouras 2019)
+    "on20": -1,    # "tug of war": past overnight returns -> weaker intraday (same)
+    "ma20_z": 0,   # overlaps r20; left to the data
+    "pos52": +1,   # 52-week-high effect (George & Hwang 2004)
+    "clv": 0,      # no strong prior; left to the data
+    "volr": 0,     # evidence mixed (Gervais et al. 2001 vs. attention reversal)
+    "atr": -1,     # low-volatility anomaly (Ang, Hodrick, Xing & Zhang 2006)
+    "beta": -1,    # betting against beta (Frazzini & Pedersen 2014)
 }
 
-FEATURE_NAMES = [
-    # sentiment (from the LLM)
-    "sentiment x confidence", "fresh-news sentiment", "has news",
-    "sector sentiment", "market sentiment",
-    # price (from yfinance)
-    "pre-market gap", "1d return", "5d return", "20d return",
-    "vs 20d average", "ATR (volatility)", "52w position", "volume surge",
-    "SPY pre-market gap",
-]
-N_SENTIMENT = 5  # first N features are sentiment; price-only variant drops them
+STAGE2_FEATURES = ["fresh sentiment", "stale sentiment", "news volume",
+                   "gap x fresh news", "sector sentiment"]
+STAGE2_RIDGE = 0.5
+STAGE2_HALF_LIFE = 60
+MIN_LIVE_DAYS = 20
+
+PROMOTION = {"ic_t": 2.5, "recent_ic": 0.0, "net_ls": 0.0}
+RECENT_DAYS = 60
+
+FACTOR_LABELS = {
+    "gap_z": "overnight gap", "r1_z": "1-day return", "r5_z": "1-week return",
+    "r20_z": "1-month return", "r60_z": "3-month return", "id1_z": "yesterday intraday",
+    "id20": "intraday trend (20d)", "on20": "overnight trend (20d)", "ma20_z": "vs 20d average",
+    "pos52": "52w range position", "clv": "close location", "volr": "volume surge",
+    "atr": "volatility", "beta": "beta",
+}
 
 
-# ---------------------------------------------------------------- storage
+# ------------------------------------------------------------------ data prep
 
-def _load(path, default):
-    try:
-        with open(path) as f:
-            return json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError):
-        return default
-
-
-def _save(path, data):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w") as f:
-        json.dump(data, f, separators=(",", ":"))
+def _rank_standardise(df, cols):
+    """Per-day cross-sectional rank -> uniform scaled to unit variance.
+    Missing values become 0 (neutral)."""
+    g = df[cols].groupby(level="date")
+    u = (g.rank() - 0.5).div(g.transform("count")) - 0.5
+    return (u * math.sqrt(12)).fillna(0.0)
 
 
-def save_features(day, price_features, sentiment):
-    """Store one morning's inputs. Weekends are skipped (Monday's run has
-    fresher data for the same session)."""
-    if day.weekday() >= 5:
-        return False
-    sentiment = sentiment or {}
-    tick_sent = sentiment.get("tickers", {})
-    record = {
-        "date": day.isoformat(),
-        "sentiment_ok": bool(sentiment),
-        "market": sentiment.get("market", {"score": 0, "confidence": 0}),
-        "sectors": sentiment.get("sectors", {}),
-        "tickers": {},
+def prepare(frame):
+    """-> (X DataFrame of ranked factors, y Series target or NaN, meta)
+    restricted to the stock universe (ETFs/SPY excluded)."""
+    f = frame[frame.index.get_level_values("ticker").isin(UNIVERSE)].copy()
+    X = _rank_standardise(f, FACTORS)
+    resid = f["fwd"] - f["beta"].fillna(1.0) * f["mkt_fwd"]
+    # Scale by expected volatility over the holding period (ATR x sqrt(h))
+    y = (resid / (f["atr"] * 100 * math.sqrt(HORIZON))).clip(-TARGET_CLIP, TARGET_CLIP)
+    y = y - y.groupby(level="date").transform("mean")
+    meta = f[["fwd", "atr", "gap_z"]].assign(resid=resid)
+    return X, y, meta
+
+
+def _time_weights(dates, all_dates, half_life):
+    pos = pd.Index(all_dates).get_indexer(dates)
+    return 0.5 ** ((pos.max() - pos) / half_life)
+
+
+def _ridge(X, y, w, lam, prior=None):
+    """Weighted ridge, shrinking toward `prior` (default zero)."""
+    k = X.shape[1]
+    prior = np.zeros(k) if prior is None else prior
+    pen = lam * w.sum()
+    A = X.T @ (X * w[:, None]) + pen * np.eye(k)
+    return np.linalg.solve(A, X.T @ (w * y) + pen * prior)
+
+
+_SIGNS = np.array([PRIOR_SIGNS[f] for f in FACTORS], dtype=float)
+
+
+def _fit_stage1(X, y, w):
+    """Prior-anchored fit: scale the literature composite to the data, then
+    let individual weights deviate from it under PRIOR_STRENGTH shrinkage."""
+    comp = X @ _SIGNS
+    scale = float((w * comp * y).sum() / max((w * comp * comp).sum(), 1e-12))
+    return _ridge(X, y, w, PRIOR_STRENGTH, prior=scale * _SIGNS)
+
+
+# ------------------------------------------------------------------ metrics
+
+def _spearman(a, b):
+    ra, rb = pd.Series(a).rank().values, pd.Series(b).rank().values
+    if ra.std() == 0 or rb.std() == 0:
+        return np.nan
+    return float(np.corrcoef(ra, rb)[0, 1])
+
+
+def _day_stats(pred, meta_day):
+    ic = _spearman(pred, meta_day["resid"].values)
+    n = len(pred)
+    k = max(1, int(n * QUANTILE))
+    order = np.argsort(pred)
+    # Beta-hedged (market-neutral) returns: what a long/short book that
+    # hedges its market exposure actually earns.
+    ret = meta_day["resid"].values
+    spread = ret[order[-k:]].mean() - ret[order[:k]].mean()
+    return ic, spread
+
+
+def _summarise(rows):
+    """rows: list of (ic, spread). -> dict of desk-style stats."""
+    if not rows:
+        return None
+    # Each row is one day's portfolio held HORIZON sessions; consecutive
+    # rows overlap, so t-stats/Sharpe are deflated by sqrt(HORIZON) and
+    # returns/costs are expressed per day of holding.
+    h = HORIZON
+    ic = np.array([r[0] for r in rows], dtype=float)
+    ic = ic[~np.isnan(ic)]
+    sp = np.array([r[1] for r in rows], dtype=float)
+    net = sp - COST_PCT
+    ann = lambda x: x.mean() / x.std() * math.sqrt(252 / h) if x.std() > 0 else 0.0
+    return {
+        "days": len(rows),
+        "ic": float(ic.mean()) if len(ic) else 0.0,
+        "ic_t": float(ic.mean() / ic.std() * math.sqrt(len(ic) / h)) if len(ic) > 1 and ic.std() > 0 else 0.0,
+        "ic_pos": float((ic > 0).mean()) if len(ic) else 0.0,
+        "gross": float(sp.mean() / h), "net": float(net.mean() / h),
+        "sharpe_gross": float(ann(sp)), "sharpe_net": float(ann(net)),
+        "ls_hit": float((sp > 0).mean()),
     }
-    for t, f in price_features.items():
-        s = tick_sent.get(t)
-        record["tickers"][t] = {
-            **{k: f[k] for k in ("gap", "r1", "r5", "r20", "ma20", "atr", "pos52", "vol")},
-            "sent": s["score"] if s else 0.0,
-            "conf": s["confidence"] if s else 0.0,
-            "fresh": int(bool(s and s.get("fresh"))),
-            "news": int(s is not None),
-        }
-    _save(os.path.join(FEATURES_DIR, f"{day.isoformat()}.json"), record)
-    return True
 
 
-def _feature_days():
-    if not os.path.isdir(FEATURES_DIR):
-        return []
-    return sorted(f[:-5] for f in os.listdir(FEATURES_DIR) if f.endswith(".json"))
+# ------------------------------------------------------------------ stage 1
+
+def walk_forward_stage1(X, y, meta):
+    """Out-of-sample predictions for every labelled day after warm-up.
+    Returns (oos_pred Series, stats rows for model and reversal baseline)."""
+    labelled = y.dropna()
+    dates = sorted(labelled.index.get_level_values("date").unique())
+    oos, model_rows, rev_rows = [], [], []
+    beta = None
+    for i in range(WARMUP_DAYS, len(dates)):
+        d = dates[i]
+        if beta is None or (i - WARMUP_DAYS) % REFIT_EVERY == 0:
+            # Embargo: a day's label needs HORIZON sessions of future prices,
+            # so only days whose label was fully known before day i are used.
+            last_train = i - HORIZON
+            train = labelled.loc[dates[0]:dates[last_train]]
+            Xt = X.loc[train.index].values
+            w = _time_weights(train.index.get_level_values("date"), dates[:last_train + 1], HALF_LIFE_DAYS)
+            beta = _fit_stage1(Xt, train.values, w)
+        day_idx = labelled.loc[[d]].index
+        p = X.loc[day_idx].values @ beta
+        oos.append(pd.Series(p, index=day_idx))
+        m = meta.loc[day_idx]
+        model_rows.append(_day_stats(p, m))
+        rev_rows.append(_day_stats(-X.loc[day_idx, "r1_z"].values, m))
+    oos = pd.concat(oos) if oos else pd.Series(dtype=float)
+    return oos, model_rows, rev_rows
 
 
-def update_labels(today):
-    """Label every unlabelled feature day before today with that session's
-    open->close % return per ticker. Days that weren't trading days (e.g.
-    holidays) are marked skip."""
-    labels = _load(LABELS_FILE, {})
-    pending = [d for d in _feature_days() if d not in labels and d < today.isoformat()]
-    if not pending:
-        return labels
-
-    tickers = sorted({t for d in pending
-                      for t in _load(os.path.join(FEATURES_DIR, f"{d}.json"), {}).get("tickers", {})})
-    hist = yf.download(tickers, start=pending[0], end=today.isoformat(),
-                       group_by="ticker", progress=False, auto_adjust=False, threads=True)
-    if hist.empty:
-        return labels
-    sessions = {ts.date().isoformat() for ts in hist.index}
-
-    for d in pending:
-        if d not in sessions:
-            labels[d] = {"skip": True}  # market holiday
-            continue
-        rets = {}
-        for t in tickers:
-            try:
-                o, c = hist[t].loc[d, "Open"], hist[t].loc[d, "Close"]
-            except KeyError:
-                continue
-            o, c = float(np.ravel(o)[0]), float(np.ravel(c)[0])
-            if o and not (math.isnan(o) or math.isnan(c)):
-                rets[t] = round((c / o - 1) * 100, 4)
-        labels[d] = {"ret": rets}
-    _save(LABELS_FILE, labels)
-    return labels
+def fit_stage1(X, y):
+    labelled = y.dropna()
+    dates = sorted(labelled.index.get_level_values("date").unique())
+    w = _time_weights(labelled.index.get_level_values("date"), dates, HALF_LIFE_DAYS)
+    return _fit_stage1(X.loc[labelled.index].values, labelled.values, w)
 
 
-# ---------------------------------------------------------------- features
+# ------------------------------------------------------------------ stage 2 (sentiment)
 
-def _rows(day_record):
-    """-> (tickers, X) for one day's stored features."""
-    mkt = day_record.get("market", {})
-    mkt_sent = mkt.get("score", 0) * mkt.get("confidence", 0)
-    sectors = day_record.get("sectors", {})
-    spy_gap = day_record["tickers"].get("SPY", {}).get("gap", 0.0)
-    tickers, X = [], []
-    for t, f in day_record["tickers"].items():
-        sec = sectors.get(SECTOR_OF.get(t, t), {})
-        tickers.append(t)
-        X.append([
-            f["sent"] * f["conf"],
-            f["sent"] * f["conf"] * f["fresh"],
-            f["news"],
-            sec.get("score", 0) * sec.get("confidence", 0),
-            mkt_sent,
-            f["gap"], f["r1"], f["r5"], f["r20"], f["ma20"], f["atr"],
-            f["pos52"] / 100 - 0.5,
-            math.log(max(f["vol"], 0.05)),
-            spy_gap,
+def _load_live_records():
+    if not os.path.isdir(LIVE_DIR):
+        return {}
+    out = {}
+    for fn in sorted(os.listdir(LIVE_DIR)):
+        if fn.endswith(".json"):
+            with open(os.path.join(LIVE_DIR, fn)) as f:
+                out[fn[:-5]] = json.load(f)
+    return out
+
+
+def _stage2_matrix(rec, tickers):
+    """Stage-2 features for one day's tickers from its live record."""
+    sec = rec.get("sectors", {})
+    rows = []
+    for t in tickers:
+        s = rec.get("tickers", {}).get(t, {})
+        score = s.get("s", 0.0)
+        n = s.get("n", 0)
+        g = rec.get("pre_gap_z", {}).get(t, 0.0) or 0.0
+        sect = sec.get(UNIVERSE.get(t, ("", ""))[1], {})
+        rows.append([
+            score if n > 0 else 0.0,
+            score if n == 0 else 0.0,
+            math.log1p(n),
+            max(-4.0, min(4.0, g)) * (1.0 if n > 0 else 0.0),
+            sect.get("score", 0.0) * sect.get("confidence", 0.0),
         ])
-    return tickers, np.array(X, dtype=float)
+    return np.array(rows, dtype=float)
 
 
-def _dataset(days, labels):
-    """Stack labelled days -> (X, y, day_index). Flat moves are dropped."""
-    Xs, ys, idx = [], [], []
-    for i, d in enumerate(days):
-        rec = _load(os.path.join(FEATURES_DIR, f"{d}.json"), None)
-        rets = labels.get(d, {}).get("ret")
-        if not rec or not rets:
+def stage2(y, oos1, live_records):
+    """Fit sentiment overlay on stage-1 residuals over live days. Returns
+    (coef or None, stats comparing stage1 vs stage1+2 out of sample)."""
+    days = [d for d in sorted(live_records) if live_records[d].get("sentiment_ok")]
+    usable = []
+    for d in days:
+        ts = pd.Timestamp(d)
+        if ts not in oos1.index.get_level_values("date"):
             continue
-        tickers, X = _rows(rec)
-        for t, x in zip(tickers, X):
-            r = rets.get(t)
-            if r is None or abs(r) <= FLAT_PCT:
-                continue
-            Xs.append(x)
-            ys.append(1.0 if r > 0 else 0.0)
-            idx.append(i)
-    if not Xs:
-        return np.zeros((0, len(FEATURE_NAMES))), np.zeros(0), np.zeros(0, dtype=int)
-    return np.array(Xs), np.array(ys), np.array(idx)
+        idx = oos1.loc[[ts]].index
+        tickers = idx.get_level_values("ticker")
+        Z = _stage2_matrix(live_records[d], tickers)
+        resid = (y.loc[idx] - oos1.loc[idx]).values
+        usable.append((d, idx, Z, resid))
+    if len(usable) < MIN_LIVE_DAYS:
+        return None, len(usable), None, None
+
+    def fit(chunk):
+        Z = np.vstack([u[2] for u in chunk])
+        r = np.concatenate([u[3] for u in chunk])
+        pos = np.concatenate([[i] * len(u[3]) for i, u in enumerate(chunk)])
+        w = 0.5 ** ((pos.max() - pos) / STAGE2_HALF_LIFE)
+        return _ridge(Z, r, w, STAGE2_RIDGE)
+
+    base_rows, combo_rows = [], []
+    for k in range(MIN_LIVE_DAYS + HORIZON - 1, len(usable)):
+        coef = fit(usable[:k - HORIZON + 1])  # embargo: labels must be complete
+        d, idx, Z, _ = usable[k]
+        p1 = oos1.loc[idx].values
+        meta_day = _META.loc[idx]
+        base_rows.append(_day_stats(p1, meta_day))
+        combo_rows.append(_day_stats(p1 + Z @ coef, meta_day))
+    base, combo = _summarise(base_rows), _summarise(combo_rows)
+    if combo:
+        # Paired test on the daily IC improvement: is sentiment's lift real?
+        diff = np.array([c[0] - b[0] for b, c in zip(base_rows, combo_rows)], dtype=float)
+        diff = diff[~np.isnan(diff)]
+        combo["lift_t"] = (float(diff.mean() / diff.std() * math.sqrt(len(diff) / HORIZON))
+                           if len(diff) > 1 and diff.std() > 0 else 0.0)
+    return fit(usable), len(usable), base, combo
 
 
-# ---------------------------------------------------------------- model
-
-class Model:
-    """Weighted, L2-regularised logistic regression fit by Newton's method."""
-
-    def fit(self, X, y, w):
-        wn = w / w.sum()
-        self.mu = wn @ X
-        self.sd = np.sqrt(wn @ (X - self.mu) ** 2) + 1e-9
-        Z = self._z(X)
-        n, k = Z.shape
-        beta = np.zeros(k)
-        reg = np.full(k, L2 / n * w.sum())
-        reg[0] = 0.0  # don't shrink the intercept (the base rate of up days)
-        for _ in range(30):
-            p = 1 / (1 + np.exp(-Z @ beta))
-            grad = Z.T @ (w * (y - p)) - reg * beta
-            H = (Z * (w * p * (1 - p))[:, None]).T @ Z + np.diag(reg)
-            step = np.linalg.solve(H, grad)
-            beta += step
-            if np.abs(step).max() < 1e-6:
-                break
-        self.beta = beta
-        return self
-
-    def _z(self, X):
-        Z = np.clip((X - self.mu) / self.sd, -4, 4)
-        return np.hstack([np.ones((len(Z), 1)), Z])
-
-    def predict(self, X):
-        return 1 / (1 + np.exp(-self._z(X) @ self.beta))
+_META = None  # set in run_quant; stage2 needs realised returns
 
 
-def _weights(day_idx, newest):
-    return 0.5 ** ((newest - day_idx) / HALF_LIFE_DAYS)
+# ------------------------------------------------------------------ daily entry point
+
+def format_ranking_for_llm(ranking):
+    hold = "today, open to close" if HORIZON == 1 else f"over {HORIZON} sessions"
+    fmt = lambda xs: ", ".join(f"{t} ({v:+.2f}%)" for t, v in xs)
+    return (
+        "QUANT MODEL RANKING (validated out of sample; expected return vs the market, "
+        f"{hold}):\n"
+        f"  Strongest: {fmt(ranking['long'])}\n"
+        f"  Weakest:   {fmt(ranking['short'])}\n"
+        "  Prefer Buys from the strongest list and Shorts from the weakest. If you go against "
+        "the model on a name, say why in the reasoning."
+    )
 
 
-def _fit(X, y, idx, cols):
-    return Model().fit(X[:, cols], y, _weights(idx, idx.max()))
-
-
-# ---------------------------------------------------------------- evaluation
-
-def walk_forward(days, labels):
-    """For each recent labelled day, train only on days before it and score
-    its predictions. Returns per-variant stats."""
-    X, y, idx = _dataset(days, labels)
-    variants = {
-        "with news sentiment": list(range(len(FEATURE_NAMES))),
-        "price data only": list(range(N_SENTIMENT, len(FEATURE_NAMES))),
+def save_live_record(today, frame_today, sentiment, ranking):
+    os.makedirs(LIVE_DIR, exist_ok=True)
+    sentiment = sentiment or {}
+    rec = {
+        "date": today.isoformat(),
+        "sentiment_ok": bool(sentiment),
+        "market": sentiment.get("market", {}),
+        "sectors": sentiment.get("sectors", {}),
+        "tickers": {
+            t: {"s": round(v["score"] * v["confidence"], 4), "n": int(v.get("fresh_n", 0))}
+            for t, v in sentiment.get("tickers", {}).items()
+        },
+        "pre_gap_z": {t: round(float(g), 4) for t, g in frame_today["gap_z"].items()
+                      if t in UNIVERSE and not pd.isna(g)},
+        "ranking": ranking,
     }
-    stats = {name: {"pick_hits": 0, "picks": 0, "all_hits": 0, "all": 0} for name in variants}
-    stats["always long"] = {"all_hits": 0, "all": 0}
-
-    labelled = sorted(set(idx.tolist()))
-    test_days = [i for n, i in enumerate(labelled) if n >= MIN_TRAIN_DAYS][-EVAL_WINDOW:]
-    for i in test_days:
-        train, test = idx < i, idx == i
-        if test.sum() == 0:
-            continue
-        stats["always long"]["all_hits"] += int(y[test].sum())
-        stats["always long"]["all"] += int(test.sum())
-        for name, cols in variants.items():
-            m = _fit(X[train], y[train], idx[train], cols)
-            p = m.predict(X[test][:, cols])
-            yt = y[test]
-            hit = (p > 0.5) == (yt == 1)
-            s = stats[name]
-            s["all_hits"] += int(hit.sum())
-            s["all"] += len(p)
-            edge = np.abs(p - 0.5)
-            for side in (p > 0.5, p < 0.5):
-                cand = np.where(side & (edge >= MIN_EDGE))[0]
-                top = cand[np.argsort(-edge[cand])][:TOP_K]
-                s["pick_hits"] += int(hit[top].sum())
-                s["picks"] += len(top)
-    stats["_days"] = len(test_days)
-    return stats
+    with open(os.path.join(LIVE_DIR, f"{today.isoformat()}.json"), "w") as f:
+        json.dump(rec, f, separators=(",", ":"))
 
 
-# ---------------------------------------------------------------- daily entry point
-
-def run_quant(today, price_features, sentiment):
-    """Save today's features, relabel, retrain, predict. Returns the brief
-    section text. Never raises into the brief."""
+def run_quant(today, frame, sentiment):
+    """frame: factors.compute_features() output incl. today's live row.
+    Returns (brief_text, ranking_for_llm_or_None). Never raises."""
+    global _META
     try:
-        saved = save_features(today, price_features, sentiment)
-        labels = update_labels(today)
-        days = [d for d in _feature_days() if "ret" in labels.get(d, {})]
-        lines = ["\U0001F4D0 QUANT MODEL (shadow mode: not counted in the scorecard yet)"]
-        if not sentiment:
-            lines.append("  Sentiment scoring failed today; using price features only.")
+        X, y, meta = prepare(frame)
+        _META = meta
+        live_ts = pd.Timestamp(today)
+        have_live = live_ts in X.index.get_level_values("date")
 
-        if len(days) < MIN_TRAIN_DAYS:
-            lines.append(f"  Collecting data: {len(days)} of {MIN_TRAIN_DAYS} labelled trading days "
-                         f"before it starts making calls.")
-            return "\n".join(lines)
+        oos1, model_rows, rev_rows = walk_forward_stage1(X, y, meta)
+        coef1 = fit_stage1(X, y)
 
-        X, y, idx = _dataset(days, labels)
-        model = _fit(X, y, idx, list(range(len(FEATURE_NAMES))))
+        # Sentiment overlay — today's record is saved first so it counts from today.
+        live_records = _load_live_records()
+        if have_live and today.weekday() < 5:
+            live_records[today.isoformat()] = {}  # placeholder until saved below
+        coef2, n_live, base2, combo2 = stage2(y, oos1, {k: v for k, v in live_records.items() if v})
 
-        if saved:
-            rec = _load(os.path.join(FEATURES_DIR, f"{today.isoformat()}.json"), None)
-            tickers, Xt = _rows(rec)
-            p = model.predict(Xt)
-            order = np.argsort(-np.abs(p - 0.5))
-            longs = [(tickers[i], p[i]) for i in order if p[i] >= 0.5 + MIN_EDGE][:TOP_K]
-            shorts = [(tickers[i], p[i]) for i in order if p[i] <= 0.5 - MIN_EDGE][:TOP_K]
-            fmt = lambda xs: ", ".join(f"{t} {pr * 100:.0f}%" for t, pr in xs) or "none with enough edge"
-            lines.append(f"  Likely UP today (P up):   {fmt(longs)}")
-            lines.append(f"  Likely DOWN today (P up): {fmt(shorts)}")
+        lines = ["\U0001F4D0 QUANT MODEL: market-neutral ranking of ~110 large caps"]
+        ranking = None
+        if have_live:
+            day = X.loc[[live_ts]]
+            tickers = day.index.get_level_values("ticker")
+            pred = day.values @ coef1
+            if coef2 is not None and sentiment:
+                tmp = {"tickers": {t: {"s": v["score"] * v["confidence"], "n": v.get("fresh_n", 0)}
+                                   for t, v in sentiment.get("tickers", {}).items()},
+                       "sectors": sentiment.get("sectors", {}),
+                       "pre_gap_z": frame.loc[live_ts]["gap_z"].to_dict()}
+                pred = pred + _stage2_matrix(tmp, tickers) @ coef2
+            atr_pct = frame.loc[live_ts].loc[tickers, "atr"].values * 100
+            exp_pct = pred * atr_pct * math.sqrt(HORIZON)  # expected return vs market over the hold, %
+            order = np.argsort(exp_pct)
+            fmt = lambda i: f"{tickers[i]} {exp_pct[i]:+.2f}%"
+            longs = [fmt(i) for i in order[::-1][:6]]
+            shorts = [fmt(i) for i in order[:6]]
+            ranking = {"long": [[tickers[i], round(float(exp_pct[i]), 3)] for i in order[::-1][:8]],
+                       "short": [[tickers[i], round(float(exp_pct[i]), 3)] for i in order[:8]]}
+            hold = "today (open to close)" if HORIZON == 1 else f"buying at today's open, holding {HORIZON} sessions"
+            lines.append(f"  Expected return vs the market, {hold}:")
+            lines.append(f"    Strongest: {', '.join(longs)}")
+            lines.append(f"    Weakest:   {', '.join(shorts)}")
+            if today.weekday() < 5:
+                save_live_record(today, frame.loc[live_ts], sentiment, ranking)
 
-        wf = walk_forward(days, labels)
-        if wf["_days"]:
-            pct = lambda h, n: f"{h / n * 100:.1f}% ({h}/{n})" if n else "n/a"
-            lines.append(f"\n  Out-of-sample record, last {wf['_days']} trading days "
-                         f"(each day predicted using only earlier data):")
-            for name in ("with news sentiment", "price data only"):
-                s = wf[name]
-                lines.append(f"    {name:<20} top picks {pct(s['pick_hits'], s['picks'])}"
-                             f" | every ticker {pct(s['all_hits'], s['all'])}")
-            s = wf["always long"]
-            lines.append(f"    {'always long':<20} every ticker {pct(s['all_hits'], s['all'])}")
-            lines.append("  Sentiment is earning its keep only if the first row beats the second.")
+        full = _summarise(model_rows)
+        recent = _summarise(model_rows[-RECENT_DAYS:])
+        rev = _summarise(rev_rows)
+        price_ok = bool(full and recent and full["ic_t"] >= PROMOTION["ic_t"]
+                        and recent["ic"] > PROMOTION["recent_ic"] and full["net"] > PROMOTION["net_ls"])
+        # Or: sentiment overlay has proven a significant lift AND the combined
+        # model is significant on its own live record.
+        sentiment_ok = bool(combo2 and combo2.get("lift_t", 0) >= 2
+                            and combo2["ic_t"] >= 2 and combo2["net"] > 0)
+        promoted = price_ok or sentiment_ok
 
-        strongest = np.argsort(-np.abs(model.beta[1:]))[:4]
-        lines.append("  Strongest signals it has learned: " + ", ".join(
-            f"{FEATURE_NAMES[i]} {'+' if model.beta[i + 1] > 0 else '-'}" for i in strongest))
-        return "\n".join(lines)
+        if full:
+            lines.append(f"\n  Track record, out of sample (each day predicted only from earlier data):")
+            for name, s in ((f"all {full['days']} days", full), (f"last {recent['days']} days", recent),
+                            ("1-day reversal only", rev)):
+                lines.append(
+                    f"    {name:<20} IC {s['ic']:+.3f} (t={s['ic_t']:+.1f}, >0 on {s['ic_pos'] * 100:.0f}% of days)"
+                    f" | top-vs-bottom 20%: {s['gross']:+.3f}%/day gross, {s['net']:+.3f}%/day after costs,"
+                    f" Sharpe {s['sharpe_net']:+.1f}")
+            lines.append("    (IC = how well the ranking matches reality; around +0.02 with t > 2.5 is"
+                         " a real, tradable edge. Costs assume 3bp per trade.)")
+
+        if coef2 is None:
+            lines.append(f"  News-sentiment add-on: collecting data ({n_live}/{MIN_LIVE_DAYS} trading days).")
+        elif base2 and combo2:
+            t = combo2.get("lift_t", 0.0)
+            verdict = ("adds a real edge" if t >= 2 else "makes it worse" if t <= -2
+                       else "no significant difference yet")
+            lines.append(f"  News-sentiment add-on ({base2['days']} live days): IC {combo2['ic']:+.3f} with"
+                         f" sentiment vs {base2['ic']:+.3f} without (lift t={t:+.1f}): {verdict}.")
+            lines.append("    Sentiment weights: " + ", ".join(
+                f"{n} {c:+.2f}" for n, c in zip(STAGE2_FEATURES, coef2)))
+
+        top = np.argsort(-np.abs(coef1))[:5]
+        lines.append("  What's driving it now: " + ", ".join(
+            f"{FACTOR_LABELS[FACTORS[i]]} {'+' if coef1[i] > 0 else '-'}" for i in top))
+        lines.append("  Status: " + ("PROMOTED: ranking is fed into the AI trade plan." if promoted else
+                     f"SHADOW: not used by the AI plan until IC t-stat >= {PROMOTION['ic_t']},"
+                     " recent IC > 0 and positive after-cost returns."))
+        return "\n".join(lines), (ranking if promoted else None)
     except Exception as e:
-        print(f"  Quant model failed: {e}")
-        return f"\U0001F4D0 QUANT MODEL: failed today ({type(e).__name__}: {e})"
+        import traceback
+        traceback.print_exc()
+        return f"\U0001F4D0 QUANT MODEL: failed today ({type(e).__name__}: {e})", None
