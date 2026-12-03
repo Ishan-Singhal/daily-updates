@@ -5212,7 +5212,8 @@
         "direction": "Bearish"
       }
     ],
-    "date": "2026-12-01"
+    "date": "2026-12-01",
+    "graded": true
   },
   "2026-12-02": {
     "trade_ideas": [

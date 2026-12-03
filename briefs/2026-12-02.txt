@@ -1,0 +1,183 @@
+==================================================
+  DAILY MARKET BRIEF - Wednesday, December 02, 2026 07:44 PM
+  Powered by Gemini 3.8 Flash
+==================================================
+
+📊 SCORECARD
+
+  Grading 2026-12-01's calls:
+  ✅ Accuracy: 71.4% (5/7 correct)
+  ✅ UNG: called SHORT, moved -0.90% (vs SPY -1.38%)
+  ✅ NVDA: called SHORT, moved -0.24% (vs SPY -0.72%)
+  ✅ TLT: called SHORT, moved -0.77% (vs SPY -1.25%)
+  ❌ INDA: called BUY, moved -0.30% (vs SPY -0.78%)
+  ❌ Energy (XLE): called BULLISH, moved -0.39%
+  ✅ Consumer Staples (XLP): called BEARISH, moved -0.48%
+  ✅ Real Estate (XLRE): called BEARISH, moved -0.54%
+
+🌍 FUTURES & OVERNIGHT
+  S&P Futures: 7,404 (+0.17%)
+  Nasdaq Futures: 27,436 (+0.42%)
+  Dow Futures: 51,102 (+0.19%)
+  Crude Oil: 87.27 (+0.68%)
+  Gold: 3,669 (+1.18%)
+  Bitcoin: 59,429 (+0.04%)
+  10Y Treasury: 5.076% (+0.022)
+
+🔄 SECTOR ROTATION
+  ⬆ Utilities: +1.27%
+  ⬆ Healthcare: +1.27%
+  ⬆ Consumer Staples: +1.17%
+  ⬇ Industrials: +0.51%
+  ⬇ Consumer Disc: +0.13%
+  ⬇ Tech: -0.34%
+
+🔥 BIGGEST MOVERS
+  ⬇ NVDA: $151.72 (-2.81%)
+  ⬇ GOOGL: $291.63 (-1.81%)
+  ⬆ PLTR: $183.84 (+1.52%)
+  ⬆ SMCI: $25.58 (+0.99%)
+  ⬆ TSLA: $424.59 (+0.63%)
+
+📈 MARKETS
+  S&P 500: 7,401.26 (-0.06%)
+  Dow: 51,257.32 (+0.61%)
+  Nasdaq: 24,689.01 (-0.44%)
+  VIX: 18.38 (-4.52%)
+
+Market Headlines:
+  - Nvidia lawyer Teter testified suspected Chinese spy asked CEO Jensen Huang for job: Meeks - CNBC
+  - What made Warren Buffett, the "Oracle of Omaha," a once-in-a-lifetime investor? - CBS News
+  - California lawsuit claims Kalshi 'aggressively' markets to users as young as 18 - ESPN
+
+🎯 TODAY'S STOCK WATCHLIST
+  No unusual stock signals
+
+🪙 CRYPTO
+  BTC: $59,459 (+0.09%)
+  ETH: $1,666 (-0.05%)
+  SOL: $71.3200 (-1.16%)
+  XRP: $0.9328 (-0.47%)
+  DOGE: $0.0581 (-1.04%)
+
+Crypto Movers:
+  *** SHIB $0.0000 - -9.2% down
+  ** ARB $0.0006 - 4.0x avg vol
+
+==================================================
+  🧠 AI MARKET ANALYSIS (Gemini 3.8 Flash)
+==================================================
+**[Nvidia Espionage Allegations & Jensen Huang Public Reappearance]**
+WHAT: General Counsel Tim Teter testified before Congress regarding Chinese intelligence targeting CEO Jensen Huang, while Huang made a surprise appearance at GTC DC in Washington to project operational continuity.
+WHY IT MATTERS: High-level congressional focus elevates NVDA from a general tariff/trade-war risk to a direct national security focal point. This increases the probability of stricter Bureau of Industry and Security (BIS) export enforcement and mandatory supply-chain audits, adding compliance overhead and headline risk to NVDA’s high-margin data center business (85%+ gross margin) despite solid Hopper/Blackwell demand.
+TRADE SIGNAL: Neutral for Semiconductor Stocks (NVDA, AMD, SMH)
+CONFIDENCE: Medium - Regulatory and political overhangs are rising, but immediate fundamental demand for Blackwell chips remains supply-constrained rather than demand-constrained.
+WATCH: NVDA, AMD, SMH
+
+---
+
+**[Salesforce Sinks 10% as Soft Revenue Outlook Trumps Q3 Earnings Beat]**
+WHAT: Salesforce reported Q3 adjusted EPS of $4.14 on revenue of $11.63 billion (beating $3.44 and $11.47B expected), but shares dropped 10% after-hours due to Q4 revenue guidance missing consensus expectations.
+WHY IT MATTERS: Enterprise IT buyers are prioritizing infrastructure raw compute (GPUs, cloud capacity) over application-layer software seats, capping ARR expansion across enterprise SaaS. CRM’s top-line slowdown demonstrates that monetization from new AI products like Agentforce is not yet material enough to offset core seat-growth deceleration, driving valuation multiple compression across cloud software.
+TRADE SIGNAL: Bearish for Enterprise Software (CRM, IGV, NOW)
+CONFIDENCE: High - The 10% after-hours drawdown reflects immediate institutional repricing of forward software growth multiples following explicit guidance cuts.
+WATCH: CRM, IGV, NOW
+
+---
+
+**[Warren Buffett Passes Away at Age 96: Berkshire Transition Executed]**
+WHAT: Berkshire Hathaway announced the death of founder and CEO Warren Buffett at age 96, triggering the formal execution of its long-established succession plan with Greg Abel taking over as CEO.
+WHY IT MATTERS: Operationally, Greg Abel has managed Berkshire’s non-insurance businesses for years, but the loss of Buffett removes the unique "personnel moat" that permitted Berkshire to sit on ~$325 billion in idle cash without activist challenge. The market will demand clearer capital deployment metrics, potentially forcing management to accelerate share buybacks or initiate a dividend to defend against a conglomerate valuation discount.
+TRADE SIGNAL: Neutral for Berkshire Hathaway (BRK.B); Bullish for Capital Return Restructuring
+CONFIDENCE: Medium - Long-term operational continuity is secure, but short-term sentiment volatility and potential retail redemptions create temporary price dislocation.
+WATCH: BRK.B, BRK.A, SPY
+
+---
+
+**[HHS Proposes First Federal Definition for Ultra-Processed Foods Under RFK Jr.]**
+WHAT: The Trump administration issued the federal government's first formal definition of "ultraprocessed foods" (UPFs), targeting artificial dyes, non-nutritive sweeteners, and synthetic preservatives for restriction in public nutrition programs.
+WHY IT MATTERS: Formal administrative definitions are the necessary precursor to regulatory reformations, school lunch bans, and potential labeling requirements. This hits legacy consumer packaged goods (CPG) through higher reformulation CapEx, lower institutional procurement volumes, and brand equity erosion in favor of clean-label alternatives.
+TRADE SIGNAL: Bearish for Legacy Packaged Foods & CPG (KHC, GIS, MDLZ)
+CONFIDENCE: High - Regulatory signaling directly impacts institutional procurement and accelerates structural volume declines in legacy packaged food lines.
+WATCH: KHC, GIS, MDLZ
+
+---
+
+**[ADP Payrolls (+76k) & Immigration Crackdown Highlight Structural Labor Supply Constraints]**
+WHAT: Private sector ADP payrolls expanded by 76,000 in November (led by healthcare at +40k), while economic reports indicate tighter border policies will shave ~0.2 percentage points off U.S. annual GDP growth via labor supply contraction.
+WHY IT MATTERS: The labor market is non-inflationary but structurally constrained. Restrictive immigration policies reduce potential GDP output while establishing a higher nominal wage floor in labor-intensive industries (construction, hospitality, agriculture), limiting how aggressively the Fed can cut rates even as overall economic growth slows.
+TRADE SIGNAL: Neutral for Broad Equities (SPY); Bearish for Long-Duration Treasuries (TLT)
+CONFIDENCE: Medium - Sluggish job gains fit the Fed's soft-landing narrative, but sticky wage floors from labor supply friction limit long-end Treasury rallies.
+WATCH: SPY, TLT, IWM
+
+---
+
+**[China Restricts Humanoid Robotics & Critical Component Exports]**
+WHAT: Beijing instituted new export restrictions on high-performance humanoid robots, precision actuators, and motion-control software to prevent critical automation IP from transferring overseas.
+WHY IT MATTERS: Chinese suppliers dominate the mid-tier supply chain for high-torque actuators, harmonic reducers, and rare-earth motor components essential for robotics assembly. Restricting these components increases hardware procurement costs and extends commercialization timelines for Western robotics initiatives dependent on Asian supply chains.
+TRADE SIGNAL: Bearish for Western Robotics Developers (TSLA, SYM); Bullish for Domestic Component Suppliers
+CONFIDENCE: High - Immediate hardware component restrictions directly bottleneck Western prototype scaling and supply chain integration.
+WATCH: TSLA, SYM, BOTZ
+
+---
+
+**[Paper Oil Surplus Predictions Conflict with Tight Physical Inventory Realities]**
+WHAT: Major energy research firms (Rystad, IEA) are forecasting a massive 2027 paper oil surplus of 3.8 to 5.0 million bpd, despite Brent remaining supported near $80 due to tight physical prompt barrels.
+WHY IT MATTERS: Financial derivatives markets are pricing long-term oversupply based on prospective non-OPEC deepwater capacity, while physical prompt markets remain constrained by active OPEC+ supply management and transit risks. This structural gap keeps cash-flow generation strong for integrated producers, even as derivative shorting caps long-dated futures contracts.
+TRADE SIGNAL: Neutral for Integrated Energy (XOM, CVX, XLE)
+CONFIDENCE: Low - High divergence between paper derivative shorts and tight physical spot markets increases whipsaw risk across energy equities.
+WATCH: XOM, CVX, XLE
+
+---
+
+**[Australia Q3 GDP Decelerates to 1.9% YoY on Falling Consumer Demand]**
+WHAT: Australia’s Q3 economic growth slowed to 1.9% year-over-year (missing 2.1% consensus), marking the weakest quarterly growth pace in over a year.
+WHY IT MATTERS: High restrictive rates are curtailing domestic household spending in Australia, completely removing room for further Reserve Bank of Australia (RBA) tightening. The transmission channel compresses short-term interest rate differentials against the US dollar, placing direct downward pressure on the Australian dollar and domestic banking margins.
+TRADE SIGNAL: Bearish for Australian Dollar (AUD/USD) and Aussie Equities (EWA)
+CONFIDENCE: High - Soft GDP growth removes hawkish central bank optionality and forces FX rate-differential repricing.
+WATCH: FXA, EWA, AUDUSD=X
+
+---
+
+**[India IT Sector Rebound Gains Traction as Generative AI Disruption Fears Fade]**
+WHAT: Fundamental enterprise data indicates Indian IT service giants are capturing substantial integration work for enterprise AI rollouts, mitigating earlier market fears that generative AI would displace IT outsourcing.
+WHY IT MATTERS: Initial fears of generative AI eliminating legacy IT services led to an overdone valuation derating across Indian tech ADRs. Complex corporate AI deployment requires substantial backend data architecture migration, infrastructure integration, and custom maintenance—areas where Indian IT services maintain cost and labor scale advantages.
+TRADE SIGNAL: Bullish for Indian IT ADRs and Country Funds (INFY, WIT, INDA)
+CONFIDENCE: Medium - Fundamental integration tailwinds are strong, but broad Emerging Market performance remains constrained by US dollar strength.
+WATCH: INFY, WIT, INDA
+
+==================================================
+  🎯 AI ACTION PLAN (Gemini 3.8 Flash)
+==================================================
+⚠️ AI ACTION PLAN GENERATION FAILED — no new trade ideas were recorded today.
+Error: Error code: 503
+Check GEMINI_API_KEY and Gemini API status; see /home/runner/work/daily-updates/daily-updates/data/generation_failures.log for the full history.
+
+📐 QUANT MODEL: market-neutral ranking of ~110 large caps
+  Expected return vs the market, today (open to close):
+    Strongest: QCOM +0.12%, LCID +0.10%, SHOP +0.09%, WMT +0.08%, ADBE +0.07%, HD +0.07%
+    Weakest:   SMCI -0.13%, HOOD -0.12%, FCX -0.12%, LRCX -0.11%, SOFI -0.09%, GS -0.09%
+
+  Track record, out of sample (each day predicted only from earlier data):
+    all 540 days         IC +0.015 (t=+1.8, >0 on 52% of days) | top-vs-bottom 20%: +0.006%/day gross, -0.114%/day after costs, Sharpe -1.6
+    last 60 days         IC +0.024 (t=+1.0, >0 on 52% of days) | top-vs-bottom 20%: +0.095%/day gross, -0.025%/day after costs, Sharpe -0.4
+    1-day reversal only  IC -0.008 (t=-1.0, >0 on 49% of days) | top-vs-bottom 20%: -0.023%/day gross, -0.143%/day after costs, Sharpe -2.1
+    (IC = how well the ranking matches reality; around +0.02 with t > 2.5 is a real, tradable edge. Costs assume 3bp per trade.)
+  News-sentiment add-on: collecting data (0/20 trading days).
+  What's driving it now: intraday trend (20d) +, overnight trend (20d) -, beta -, 1-week return -, overnight gap -
+  Status: SHADOW: not used by the AI plan until IC t-stat >= 2.5, recent IC > 0 and positive after-cost returns.
+
+📅 EARNINGS & EVENTS
+  No major earnings today
+
+Economic Calendar:
+  - Steady US Job Growth Set to Keep the Fed’s Focus on Inflation
+  - AUD/USD Bears Tighten Their Grip Into AU Jobs, RBA Minutes
+  - US jobs suffer sharp setback, but it is all about inflation – Forex Friday
+  - Week ahead: US inflation and retail sales lead a busy economic calendar. Be aware.
+
+☀️ WEATHER - Round Rock
+  Clear sky, 68F (feels 68F)
+  High 70F / Low 67F | Humidity 77%
+
+==================================================

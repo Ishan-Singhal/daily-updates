@@ -6958,5 +6958,84 @@
     "total_correct": 3,
     "total_calls": 8,
     "accuracy": 37.5
+  },
+  "2026-12-01": {
+    "prediction_date": "2026-12-01",
+    "graded_date": "2026-12-02",
+    "trade_grades": [
+      {
+        "ticker": "UNG",
+        "predicted": "short",
+        "actual_move": "-0.90%",
+        "correct": true,
+        "graded_against": "2026-12-01",
+        "vs_spy": "-1.38%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "NVDA",
+        "predicted": "short",
+        "actual_move": "-0.24%",
+        "correct": true,
+        "graded_against": "2026-12-01",
+        "vs_spy": "-0.72%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "TLT",
+        "predicted": "short",
+        "actual_move": "-0.77%",
+        "correct": true,
+        "graded_against": "2026-12-01",
+        "vs_spy": "-1.25%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "INDA",
+        "predicted": "buy",
+        "actual_move": "-0.30%",
+        "correct": false,
+        "graded_against": "2026-12-01",
+        "vs_spy": "-0.78%",
+        "beat_spy": false
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "predicted": "bullish",
+        "actual_move": "-0.39%",
+        "correct": false,
+        "graded_against": "2026-12-01",
+        "vs_spy": "-0.87%",
+        "beat_spy": false
+      },
+      {
+        "sector": "Consumer Staples",
+        "etf": "XLP",
+        "predicted": "bearish",
+        "actual_move": "-0.48%",
+        "correct": true,
+        "graded_against": "2026-12-01",
+        "vs_spy": "-0.96%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Real Estate",
+        "etf": "XLRE",
+        "predicted": "bearish",
+        "actual_move": "-0.54%",
+        "correct": true,
+        "graded_against": "2026-12-01",
+        "vs_spy": "-1.02%",
+        "beat_spy": true
+      }
+    ],
+    "total_correct": 5,
+    "total_calls": 7,
+    "pushes": 0,
+    "vetoed_grades": [],
+    "accuracy": 71.4
   }
 }
