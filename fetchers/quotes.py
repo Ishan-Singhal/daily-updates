@@ -30,7 +30,8 @@ def tickers_from_analysis(analysis_text):
         if "WATCH" not in line.upper():
             continue
         _, _, rest = line.partition(":")
-        for tok in re.findall(r"\$?\b([A-Z]{1,5})\b", rest):
+        for tok in re.findall(r"\$?\b([A-Z]{1,5}(?:\.[A-Z])?)\b", rest):
+            tok = tok.replace(".", "-")  # BRK.B -> BRK-B (Yahoo's spelling)
             if tok not in _NOT_TICKERS and tok not in found:
                 found.append(tok)
     return found
