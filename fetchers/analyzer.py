@@ -33,6 +33,10 @@ def _get_client():
         _client = OpenAI(
             base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
             api_key=GEMINI_API_KEY,
+            # Without these a hung call waits 600s and the SDK silently
+            # retries twice more on top of our own retry loop.
+            timeout=180,
+            max_retries=0,
         )
     return _client
 
