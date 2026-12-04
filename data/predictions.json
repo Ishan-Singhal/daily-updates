@@ -5239,6 +5239,71 @@
       }
     ],
     "sector_calls": [],
-    "date": "2026-12-02"
+    "date": "2026-12-02",
+    "graded": true
+  },
+  "2026-12-04": {
+    "trade_ideas": [
+      {
+        "ticker": "INDA",
+        "direction": "Short",
+        "raw": "1. INDA - Short at $52.41 - expected move -0.8% by close (target $51.99, stop $52.72) - The Reserve Bank of India unexpectedly delivered an aggressive 50 bps repo rate hike to 6.00%, breaking our prior bullish thesis and forcing an immediate directional flip to reflect severe domestic multiple compression. With the ETF gapping down a mere -0.2% pre-market, US trading has not yet absorbed the impending foreign institutional capital flight and tightening bank liquidity.",
+        "expected_move_pct": -0.8,
+        "stated_entry": 52.41,
+        "price_at_call": 52.41
+      },
+      {
+        "ticker": "GLD",
+        "direction": "Buy",
+        "raw": "2. GLD - Buy at $342.77 - expected move +1.2% by close (target $346.88, stop $338.66) - Systemic cryptographic vulnerability disclosures are triggering institutional panic out of synthetic digital assets and back into zero-counterparty physical sovereign reserve bullion. GLD is flat pre-market at $342.77, leaving substantial room to run as institutional risk desks execute wholesale flight-to-safety reallocations throughout the session.",
+        "expected_move_pct": 1.2,
+        "stated_entry": 342.77,
+        "price_at_call": 342.77
+      },
+      {
+        "ticker": "AVAV",
+        "direction": "Buy",
+        "raw": "3. AVAV - Buy at $108.62 - expected move +3.0% by close (target $111.88, stop $105.25) - Military leaks detailing catastrophic forward-deployed air defense failures against low-altitude drone swarms in Kuwait will catalyze emergency Congressional NDAA reallocations into specialized counter-UAS systems. Trading flat pre-market and anchored near its 52-week low (8th percentile), AeroVironment has not priced in the certainty of accelerated tactical drone defense contracts.",
+        "expected_move_pct": 3.0,
+        "stated_entry": 108.62,
+        "price_at_call": 108.62
+      },
+      {
+        "ticker": "HOOD",
+        "direction": "Short",
+        "raw": "4. HOOD - Short at $73.72 - expected move -3.2% by close (target $71.36, stop $76.23) - The CFTC's sudden regulatory action banning retail promotions and acquisition cash incentives for prediction markets removes Robinhood's fastest-growing retail user acquisition channel. With shares irrationally up +0.7% pre-market, the market is mispricing the immediate surge in customer acquisition costs and loss of high-margin speculative churn.",
+        "expected_move_pct": -3.2,
+        "stated_entry": 73.72,
+        "price_at_call": 73.72
+      },
+      {
+        "ticker": "NVDA",
+        "direction": "Watch",
+        "raw": "5. NVDA - Watch at $149.50 - expected move +0.0% by close (target $149.50, stop $149.50) - Bipartisan Senate Banking statutory probe escalations over China export leaks create headline drag, but insatiable hyperscaler backlog execution prevents a severe fundamental breakdown. Calibrating to our desk's three consecutive losses on NVDA and poor sector hit rate in Tech, we downgrade to Watch until the Commerce Department issues concrete rule determinations.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 149.5,
+        "price_at_call": 149.5
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Industrials",
+        "etf": "XLI",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Utilities",
+        "etf": "XLU",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "direction": "Bearish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [],
+    "date": "2026-12-04"
   }
 }

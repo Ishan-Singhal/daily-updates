@@ -7037,5 +7037,44 @@
     "pushes": 0,
     "vetoed_grades": [],
     "accuracy": 71.4
+  },
+  "2026-12-02": {
+    "prediction_date": "2026-12-02",
+    "graded_date": "2026-12-04",
+    "trade_grades": [
+      {
+        "ticker": "NVDA",
+        "predicted": "short",
+        "actual_move": "-0.90%",
+        "correct": true,
+        "graded_against": "2026-12-02",
+        "vs_spy": "-1.02%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "KMI",
+        "predicted": "buy",
+        "actual_move": "+1.39%",
+        "correct": true,
+        "graded_against": "2026-12-02",
+        "vs_spy": "+1.27%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "ITB",
+        "predicted": "short",
+        "actual_move": "-0.73%",
+        "correct": true,
+        "graded_against": "2026-12-02",
+        "vs_spy": "-0.86%",
+        "beat_spy": true
+      }
+    ],
+    "sector_grades": [],
+    "total_correct": 3,
+    "total_calls": 3,
+    "pushes": 1,
+    "vetoed_grades": [],
+    "accuracy": 100.0
   }
 }
