@@ -7076,5 +7076,91 @@
     "pushes": 1,
     "vetoed_grades": [],
     "accuracy": 100.0
+  },
+  "2026-12-04": {
+    "prediction_date": "2026-12-04",
+    "graded_date": "2026-12-05",
+    "trade_grades": [
+      {
+        "ticker": "TLT",
+        "predicted": "buy",
+        "expected_move": "+0.60%",
+        "actual_move": "+0.27%",
+        "correct": true,
+        "graded_against": "2026-12-04",
+        "vs_spy": "+1.10%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "INDA",
+        "predicted": "short",
+        "expected_move": "-0.70%",
+        "actual_move": "-0.13%",
+        "correct": true,
+        "graded_against": "2026-12-04",
+        "vs_spy": "+0.69%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "KRE",
+        "predicted": "short",
+        "expected_move": "-1.10%",
+        "actual_move": "-1.33%",
+        "correct": true,
+        "graded_against": "2026-12-04",
+        "vs_spy": "-0.51%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "XLV",
+        "predicted": "buy",
+        "expected_move": "+0.80%",
+        "actual_move": "+0.28%",
+        "correct": true,
+        "graded_against": "2026-12-04",
+        "vs_spy": "+1.10%",
+        "beat_spy": true
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Healthcare",
+        "etf": "XLV",
+        "predicted": "bullish",
+        "actual_move": "+0.28%",
+        "correct": true,
+        "graded_against": "2026-12-04",
+        "vs_spy": "+1.10%",
+        "beat_spy": true
+      }
+    ],
+    "total_correct": 5,
+    "total_calls": 5,
+    "pushes": 1,
+    "vetoed_grades": [
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "predicted": "bearish",
+        "veto_reason": "Repeats a losing bearish XLF call from recent track record without a fresh, sector-specific negative catalyst beyond general macro yields.",
+        "actual_move": "-1.17%",
+        "correct": true,
+        "graded_against": "2026-12-04",
+        "vs_spy": "-0.35%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Tech",
+        "etf": "XLK",
+        "predicted": "bearish",
+        "veto_reason": "Violates track record caution on Tech (6x wrong) and contradicts market intelligence specifying a neutral stance on broader tech.",
+        "actual_move": "-1.03%",
+        "correct": true,
+        "graded_against": "2026-12-04",
+        "vs_spy": "-0.21%",
+        "beat_spy": true
+      }
+    ],
+    "accuracy": 100.0
   }
 }

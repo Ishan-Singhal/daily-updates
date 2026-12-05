@@ -5312,6 +5312,71 @@
         "review_note": "Violates track record caution on Tech (6x wrong) and contradicts market intelligence specifying a neutral stance on broader tech."
       }
     ],
-    "date": "2026-12-04"
+    "date": "2026-12-04",
+    "graded": true
+  },
+  "2026-12-05": {
+    "trade_ideas": [
+      {
+        "ticker": "NVDA",
+        "direction": "Watch",
+        "raw": "1. NVDA - Watch at $133.63 - expected move +0.0% by close (target $133.63, stop $127.35) - The delayed Form 10-Q filing and active board investigation into CEO Jensen Huang trigger strict institutional ESG and compliance liquidation mandates. However, after absorbing an 11% drawdown over the last 48 hours and reflecting two prior failed bearish calls on this name, the risk of an aggressive intraday short squeeze on headline clarification makes standing aside the disciplined choice.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 133.63,
+        "price_at_call": 133.63
+      },
+      {
+        "ticker": "EQT",
+        "direction": "Buy",
+        "raw": "2. EQT - Buy at $50.19 - expected move +1.5% by close (target $50.94, stop $49.44) - Hostilities shutting the Strait of Hormuz have severed 20% of global liquefied natural gas transit, forcing European and Asian utilities to scramble for Atlantic-basin replacement cargoes. While pure liquefaction play Cheniere has already gapped up +3.7%, tier-1 dry gas producer EQT opens completely flat (+0.0% gap) despite soaring Henry Hub feedgas export requirements.",
+        "expected_move_pct": 1.5,
+        "stated_entry": 50.19,
+        "price_at_call": 50.19
+      },
+      {
+        "ticker": "IBN",
+        "direction": "Short",
+        "raw": "3. IBN - Short at $37.45 - expected move -1.1% by close (target $37.04, stop $37.86) - The Reserve Bank of India enacted an emergency 50 bps repo rate hike to 6.00% that directly threatens bank net interest margins and reverses foreign institutional liquidity flows. While India-focused exchange-traded funds like EPI have already collapsed -6.6% pre-market, ICICI Bank has unexplainably gapped up +0.1% right at 99% of its 52-week high, leaving an unpriced downside window.",
+        "expected_move_pct": -1.1,
+        "stated_entry": 37.45,
+        "price_at_call": 37.45
+      },
+      {
+        "ticker": "FCX",
+        "direction": "Buy",
+        "raw": "4. FCX - Buy at $53.62 - expected move +2.6% by close (target $55.01, stop $52.17) - President Trump signed the BAAJA permitting overhaul into law today, establishing mandatory 2-year statutory caps on NEPA reviews to immediately unclog stalled domestic mining projects like Resolution Copper. The stock has been dragged down -0.8% in pre-market trading by indiscriminate index beta, offering an attractive entry before the market prices in pulled-forward project net present values.",
+        "expected_move_pct": 2.6,
+        "stated_entry": 53.62,
+        "price_at_call": 53.62
+      },
+      {
+        "ticker": "TLT",
+        "direction": "Buy",
+        "raw": "5. TLT - Buy at $80.54 - expected move +0.5% by close (target $80.94, stop $80.14) - An unexpected contraction of 6,000 jobs in the November payrolls report shatters the soft-landing consensus and triggered a 5.4 bps drop in the benchmark 10-year Treasury yield overnight. TLT opens flat (+0.0% gap) at $80.54, providing a clean entry for institutional risk-parity and fixed-income allocators forced to re-establish duration hedges throughout regular trading hours.",
+        "expected_move_pct": 0.5,
+        "stated_entry": 80.54,
+        "price_at_call": 80.54
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Consumer Staples",
+        "etf": "XLP",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Healthcare",
+        "etf": "XLV",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Industrials",
+        "etf": "XLI",
+        "direction": "Bearish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [],
+    "date": "2026-12-05"
   }
 }
