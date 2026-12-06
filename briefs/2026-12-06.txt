@@ -1,0 +1,171 @@
+==================================================
+  DAILY MARKET BRIEF - Sunday, December 06, 2026 01:26 PM
+  Powered by Gemini 3.8 Flash
+==================================================
+
+🌍 FUTURES & OVERNIGHT
+  S&P Futures: 7,305 (-0.50%)
+  Nasdaq Futures: 26,938 (-0.62%)
+  Dow Futures: 50,809 (-0.40%)
+  Crude Oil: 83.15 (-0.50%)
+  Gold: 3,783 (+2.32%)
+  Bitcoin: 45,954 (+6.80%)
+  10Y Treasury: 5.022% (-0.054)
+
+🔄 SECTOR ROTATION
+  ⬆ Healthcare: +1.57%
+  ⬆ Consumer Staples: +1.20%
+  ⬆ Real Estate: +1.07%
+  ⬇ Financials: -0.28%
+  ⬇ Industrials: -0.96%
+  ⬇ Tech: -3.71%
+
+🔥 BIGGEST MOVERS
+  ⬇ AMD: $451.14 (-7.99%)
+  ⬇ NVDA: $138.81 (-7.35%)
+  ⬇ SMCI: $24.53 (-5.65%)
+  ⬇ MSFT: $450.00 (-3.67%)
+  ⬇ TSLA: $410.65 (-2.69%)
+
+📈 MARKETS
+  S&P 500: 7,297.07 (-1.48%)
+  Dow: 50,760.79 (-0.78%)
+  Nasdaq: 24,186.78 (-2.39%)
+  VIX: 21.67 (+17.45%)
+
+Market Headlines:
+  - Nvidia CEO Jensen Huang 'certainly didn't tell us the whole truth,' GOP Rep. Moolenaar says - ABC News - Breaking News, Latest News and Videos
+  - Warren Buffett Died at Age 96. Here Are 5 of the Oracle of Omaha's Best Investments at Berkshire Hathaway. - Yahoo Finance
+  - Wall Street’s opening bell sounds a different tune as 23 hours-a-day trading begins - The Guardian
+
+🎯 TODAY'S STOCK WATCHLIST
+Unusual Activity:
+  *** MSFT $450.00 - -3.7% down | -7.6% over 5d
+  *** NVDA $138.81 - -7.8% down | -8.9% over 5d
+  *** ORCL $97.52 - -9.4% down | -11.7% over 5d
+  *** AMD $451.14 - -8.0% down | +5.5% over 5d
+  *** MSTR $64.40 - -9.2% down | -19.0% over 5d
+  *** COIN $91.32 - -6.2% down | -12.1% over 5d
+
+Key Levels:
+  ORCL $97.52 - near 52w LOW (+0.9%)
+  MSTR $64.40 - near 52w LOW (+1.4%)
+  COIN $91.32 - near 52w LOW (+0.7%)
+  NET $384.01 - near 52w HIGH (-1.3%)
+  PANW $466.61 - near 52w HIGH (-1.6%)
+
+🪙 CRYPTO
+  BTC: $45,980 (+6.86%)
+  ETH: $1,437 (+8.20%)
+  SOL: $61.4900 (+8.72%)
+  XRP: $0.7665 (+4.00%)
+  DOGE: $0.0490 (+10.04%)
+
+Crypto Movers:
+  *** BTC $45,980 - +6.9% up | -21.9% over 5d
+  *** ETH $1,437 - +8.2% up | -12.6% over 5d
+  *** SOL $61.4900 - +8.7% up | -12.7% over 5d
+  *** DOGE $0.0490 - +10.1% up | -15.1% over 5d
+  *** AVAX $5.6730 - +6.0% up | -11.0% over 5d
+  *** INJ $5.3600 - +10.0% up | -10.9% over 5d
+
+==================================================
+  🧠 AI MARKET ANALYSIS (Gemini 3.8 Flash)
+==================================================
+  U.S. stock exchanges begin 23/5 trading, moving ever closer to continuous equity market
+    Signal: Neutral | Sectors: tech, finance, crypto, defense
+
+  Senate Democratic leader Chuck Schumer won't seek reelection in 2028, ending long run on his own terms
+    Signal: Neutral | Sectors: tech
+
+  OpenAI and Anthropic say they are speeding up efforts to prevent cryptography attacks
+    Signal: Neutral | Sectors: tech, finance, crypto, defense
+
+  From drugmakers to IVF clinics, cyberattacks put sensitive patient data at risk
+    Signal: Bullish | Sectors: tech, healthcare
+
+  Trump just signed a law to speed up energy projects. What it means for consumers and businesses
+    Signal: Neutral | Sectors: finance, energy
+
+  Odds that Jensen Huang departs Nvidia again rise after congressional testimony
+    Signal: Bearish | Sectors: tech, energy
+
+  Top Chinese golf courses shut abruptly in 'biggest scale' crackdown
+    Signal: Neutral | Sectors: broad market
+
+  Robot startup Foundation CEO fires co-founder Mike LeBlanc after dispute over $4.6M loan
+    Signal: Neutral | Sectors: broad market
+
+  AI is changing the labor market — even if it’s not killing jobs
+    Signal: Neutral | Sectors: tech, finance, defense
+
+  World economy’s ‘buffers wearing thin’ as OECD warns AI sell-off could hamper global growth
+    Signal: Bullish | Sectors: tech, finance, energy, defense
+
+  Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed
+    Signal: Bullish | Sectors: tech, finance
+
+  India’s central bank hikes rates by a sharper-than-expected 50 basis points as inflation risks rise
+    Signal: Bullish | Sectors: tech, finance
+
+  China has the world’s highest carbon emissions. It’s also the world's biggest exporter of green technology — by miles
+    Signal: Bearish | Sectors: tech, energy, defense
+
+  London's AI Boom Is Short on Jobs, Oxford Economics Warns
+    Signal: Bullish | Sectors: tech, finance, defense
+
+  How the Iran War Is Permanently Reshaping Global Energy Markets
+    Signal: Neutral | Sectors: tech, energy, defense
+
+
+==================================================
+  🎯 AI ACTION PLAN (Gemini 3.8 Flash)
+==================================================
+TOP PLAYS TODAY:
+1. NVDA - Watch at $133.63 - expected move +0.0% by close (target $133.63, stop $133.63) - Nvidia faces intense congressional backlash following Jensen Huang's testimony, driving leadership departure rumors and extreme intraday volatility. Given past underperformance on Tech and NVDA directional calls, maintaining a Watch position avoids forcing conviction during an unsettled news cycle.
+2. LLY - Buy at $1424.00 - expected move +1.4% by close (target $1443.94, stop $1404.06) - A surprising drop of 6,000 jobs in November combined with a 17.5% VIX surge is driving aggressive sector rotation into high-margin defensive healthcare. LLY's flat pre-market open fails to reflect the incoming institutional capital flows exiting tech for resilient mega-cap balance sheets.
+3. MSTR - Buy at $61.06 - expected move +6.0% by close (target $64.72, stop $59.23) - Bitcoin rallied +6.86% overnight back to $45,980, creating a severe valuation disconnect against MSTR's -5.2% pre-market gap down. Premarket equity pricing has over-indexed on yesterday's market drawdown without discounting the overnight crypto recovery.
+4. NEM - Buy at $114.02 - expected move +2.1% by close (target $116.41, stop $112.88) - Spot gold prices jumped +2.32% overnight to $3,783 driven by flight-to-safety demand and declining 10-year Treasury yields. NEM's flat-to-down pre-market gap (-0.4%) lags this spot commodity strength, providing a high-probability mean-reversion setup.
+5. PG - Buy at $176.88 - expected move +0.8% by close (target $178.30, stop $176.17) - Heightened macro uncertainty and softening employment indicators strongly favor low-beta consumer staples with reliable dividend coverage. Early morning trading has not fully priced in the systemic capital shift away from high-multiple software toward consumer staples anchors.
+
+SECTOR ROTATION PLAYS:
+  OVERWEIGHT: XLV, XLP - Shocking labor market contraction (-6k jobs) and a VIX spike to 21.67 trigger immediate defensive capital preservation in Healthcare and Staples.
+  UNDERWEIGHT: XLK - Severe AI growth concerns highlighted by the OECD, paired with Nvidia governance headline risk, keep Tech under persistent distribution.
+
+RISK LEVEL TODAY: High
+KEY RISK: A sudden intraday dip-buying rally in mega-cap technology could trigger a quick unwind of morning defensive sector rotation.
+
+CONTRARIAN TAKE: Despite panic over the negative November payrolls reading (-6,000 jobs), incoming dovish Fed policy easing will spark a rapid recovery in digital assets and gold long before equity tech multiples stabilize.
+
+🛡️ SUPERVISOR REVIEW (gemini-3.6-flash)
+  All calls approved.
+  Note: The plan relies heavily on defensive sector rotation away from tech, leaving the portfolio vulnerable to significant unwinding if mega-cap technology experiences an intraday dip-buying rebound.
+
+📐 QUANT MODEL: market-neutral ranking of ~110 large caps
+  Expected return vs the market, today (open to close):
+    Strongest: PYPL +0.10%, CRM +0.08%, AFRM +0.06%, HD +0.06%, ADBE +0.06%, LOW +0.05%
+    Weakest:   LRCX -0.12%, MS -0.09%, NEM -0.09%, GOOGL -0.09%, DDOG -0.08%, FCX -0.08%
+
+  Track record, out of sample (each day predicted only from earlier data):
+    all 542 days         IC +0.018 (t=+2.1, >0 on 54% of days) | top-vs-bottom 20%: -0.000%/day gross, -0.120%/day after costs, Sharpe -1.7
+    last 60 days         IC +0.047 (t=+2.0, >0 on 57% of days) | top-vs-bottom 20%: +0.164%/day gross, +0.044%/day after costs, Sharpe +0.7
+    1-day reversal only  IC -0.008 (t=-1.0, >0 on 49% of days) | top-vs-bottom 20%: -0.025%/day gross, -0.145%/day after costs, Sharpe -2.1
+    (IC = how well the ranking matches reality; around +0.02 with t > 2.5 is a real, tradable edge. Costs assume 3bp per trade.)
+  News-sentiment add-on: collecting data (1/20 trading days).
+  What's driving it now: intraday trend (20d) +, overnight trend (20d) -, overnight gap -, beta -, 1-week return -
+  Status: SHADOW: not used by the AI plan until IC t-stat >= 2.5, recent IC > 0 and positive after-cost returns.
+
+📅 EARNINGS & EVENTS
+  No major earnings today
+
+Economic Calendar:
+  - Steady US Job Growth Set to Keep the Fed’s Focus on Inflation
+  - AUD/USD Bears Tighten Their Grip Into AU Jobs, RBA Minutes
+  - Week ahead: US inflation and retail sales lead a busy economic calendar. Be aware.
+  - Week ahead: Jobs, inflation and Fed speakers in focus
+
+☀️ WEATHER - Round Rock
+  Clear sky, 71F (feels 70F)
+  High 73F / Low 69F | Humidity 35%
+
+==================================================
