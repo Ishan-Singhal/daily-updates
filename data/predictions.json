@@ -5426,5 +5426,73 @@
     "reviewed_by": "gemini-3.6-flash",
     "vetoed_sector_calls": [],
     "date": "2026-12-06"
+  },
+  "2026-12-07": {
+    "trade_ideas": [
+      {
+        "ticker": "PG",
+        "direction": "Buy",
+        "raw": "1. PG - Buy at $176.50 - expected move +0.8% by close (target $177.91, stop $175.09) - Today's shocking -6,000 nonfarm payroll contraction combined with hawkish Fed rate hike expectations is forcing an immediate institutional asset reallocation toward recession-resilient staples. While broad index futures are down, Procter & Gamble's minimal pre-market gap (+0.4%) leaves ample room for safe-haven inflow expansion during regular trading hours.",
+        "expected_move_pct": 0.8,
+        "stated_entry": 176.5,
+        "price_at_call": 176.5
+      },
+      {
+        "ticker": "KMI",
+        "direction": "Buy",
+        "raw": "2. KMI - Buy at $33.03 - expected move +1.1% by close (target $33.39, stop $32.67) - President Trump signed the Federal Permitting Reform Act today, legally mandating 12-month completion deadlines for federal environmental reviews on pipeline interconnections. The market has focused heavily on falling crude prices while overlooking how fee-based midstream gas transporters like KMI gain immediate structural throughput expansion from accelerated Permian infrastructure buildouts.",
+        "expected_move_pct": 1.1,
+        "stated_entry": 33.03,
+        "price_at_call": 33.03
+      },
+      {
+        "ticker": "COIN",
+        "direction": "Watch",
+        "raw": "3. COIN - Buy at $98.00 - expected move +4.0% by close (target $101.92, stop $94.08) - Bitcoin option implied volatility surging past 140% today is triggering massive derivative liquidations and record spot trading volume across major exchanges. Investors are mistakenly treating quantum computing panic as purely negative for crypto, missing that fee revenue expands rapidly during extreme volatility events regardless of underlying asset direction.",
+        "expected_move_pct": 4.0,
+        "stated_entry": 98.0,
+        "price_at_call": 98.0,
+        "review_note": "The overnight volatility catalyst is already public and priced in following a +7.3% pre-market gap.",
+        "original_direction": "Buy"
+      },
+      {
+        "ticker": "TSLA",
+        "direction": "Watch",
+        "raw": "4. TSLA - Watch at $365.25 - expected move +0.0% by close (target $365.25, stop $348.08) - Official termination of merger talks with SpaceX removes speculative valuation premiums and forces Tesla to re-price solely on standalone EV margins. However, with shares gapping down -11.1% pre-market\u2014exceeding its daily ATR\u2014and my track record showing recent errors in Consumer Discretionary, taking a directional short here carries excessive intraday short-squeeze risk.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 365.25,
+        "price_at_call": 365.25
+      },
+      {
+        "ticker": "NVDA",
+        "direction": "Watch",
+        "raw": "5. NVDA - Watch at $130.32 - expected move +0.0% by close (target $130.32, stop $124.19) - Internal executive testimony discrepancies regarding export control compliance have drawn sharp scrutiny from House lawmakers today. Given two previous losses on NVDA and four on Tech, we downgrade to Watch as institutional dip-buying near key technical support conflicts with heightened political headline risks.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 130.32,
+        "price_at_call": 130.32
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Consumer Staples",
+        "etf": "XLP",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Utilities",
+        "etf": "XLU",
+        "direction": "Bullish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [
+      {
+        "sector": "Industrials",
+        "etf": "XLI",
+        "direction": "Bearish",
+        "review_note": "Bearish call relies on general macro weakness rather than a specific, fresh negative catalyst for Industrials."
+      }
+    ],
+    "date": "2026-12-07"
   }
 }
