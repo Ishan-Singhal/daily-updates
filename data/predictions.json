@@ -5377,7 +5377,8 @@
     ],
     "reviewed_by": "gemini-3.6-flash",
     "vetoed_sector_calls": [],
-    "date": "2026-12-05"
+    "date": "2026-12-05",
+    "graded": true
   },
   "2026-12-06": {
     "trade_ideas": [
@@ -5425,7 +5426,8 @@
     "sector_calls": [],
     "reviewed_by": "gemini-3.6-flash",
     "vetoed_sector_calls": [],
-    "date": "2026-12-06"
+    "date": "2026-12-06",
+    "graded": true
   },
   "2026-12-07": {
     "trade_ideas": [
@@ -5493,6 +5495,73 @@
         "review_note": "Bearish call relies on general macro weakness rather than a specific, fresh negative catalyst for Industrials."
       }
     ],
-    "date": "2026-12-07"
+    "date": "2026-12-07",
+    "graded": true
+  },
+  "2026-12-08": {
+    "trade_ideas": [
+      {
+        "ticker": "FRO",
+        "direction": "Buy",
+        "raw": "1. FRO - Buy at $51.50 - expected move +1.6% by close (target $52.32, stop $50.68) - Trafigura\u2019s record $8.3B profit distribution confirms that Middle East maritime disruptions are locking in extended Cape routes and elevated ton-mile charter rates through Q1 2027. The market continues to price tanker equities as standard crude-beta plays, failing to recognize that physical day-rate cash flows are fully insulated from rangebound oil prices.",
+        "expected_move_pct": 1.6,
+        "stated_entry": 51.5,
+        "price_at_call": 51.5
+      },
+      {
+        "ticker": "CME",
+        "direction": "Buy",
+        "raw": "2. CME - Buy at $321.00 - expected move +1.0% by close (target $324.21, stop $317.79) - A hawkish Warsh FOMC consensus projecting consecutive rate hikes in December and spring drives surging multi-asset interest rate hedging demand, while CME's expansion into sports event contracts opens a new institutional derivative vertical. This counter-cyclical rate-volatility windfall is not reflected in current multiples, as consensus continues to price in an imminent monetary plateau.",
+        "expected_move_pct": 1.0,
+        "stated_entry": 321.0,
+        "price_at_call": 321.0
+      },
+      {
+        "ticker": "AR",
+        "direction": "Watch",
+        "raw": "3. AR - Short at $36.62 - expected move -1.6% by close (target $36.03, stop $37.21) - The strongest El Ni\u00f1o since 1950 is wiping out winter heating degree days, pushing natural gas storage to an 8\u201312% surplus and destroying seasonal Appalachian spot realizations. The stock\u2019s +1.2% pre-market gap up ignores the unhedged storage overhang, offering an attractive intraday short entry before regular-session volume re-prices warm-winter strips.",
+        "expected_move_pct": -1.6,
+        "stated_entry": 36.62,
+        "price_at_call": 36.62,
+        "review_note": "Shorting AR based on a broad seasonal El Ni\u00f1o narrative lacks a fresh specific negative catalyst, especially while natural gas (UNG) gaps up +3.0% pre-market.",
+        "original_direction": "Short"
+      },
+      {
+        "ticker": "LULU",
+        "direction": "Watch",
+        "raw": "4. LULU - Watch at $90.69 - expected move +0.0% by close (target $90.69, stop $88.38) - Lululemon's formal exit from footwear combined with softening core apparel trends confirms fundamental market share erosion to agile athleisure rivals. However, with shares already gapping down -6.4%\u2014exceeding the 5.1% daily ATR\u2014downside momentum is overextended at the open, prompting us to stand aside on Watch to avoid a classic open-to-close short squeeze.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 90.69,
+        "price_at_call": 90.69
+      },
+      {
+        "ticker": "NVDA",
+        "direction": "Watch",
+        "raw": "5. NVDA - Watch at $130.65 - expected move +0.0% by close (target $130.65, stop $124.00) - Federal indictments alleging Megaspeed smuggled enterprise AI silicon to Chinese missile guidance manufacturers introduce immediate BIS regulatory audit risks across Asian distributor hubs. Calibrating from our recent false whipsaws on this ticker, we downgrade NVDA to Watch because intact domestic hyperscaler capex cushions downside and prevents a clean intraday breakdown.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 130.65,
+        "price_at_call": 130.65
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Utilities",
+        "etf": "XLU",
+        "direction": "Bearish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [],
+    "date": "2026-12-08"
   }
 }

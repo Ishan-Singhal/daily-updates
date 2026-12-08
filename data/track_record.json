@@ -7162,5 +7162,205 @@
       }
     ],
     "accuracy": 100.0
+  },
+  "2026-12-05": {
+    "prediction_date": "2026-12-05",
+    "graded_date": "2026-12-08",
+    "trade_grades": [
+      {
+        "ticker": "EQT",
+        "predicted": "buy",
+        "expected_move": "+1.50%",
+        "actual_move": "+0.30%",
+        "correct": true,
+        "graded_against": "2026-12-07",
+        "vs_spy": "+0.81%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "FCX",
+        "predicted": "buy",
+        "expected_move": "+2.60%",
+        "actual_move": "-0.32%",
+        "correct": false,
+        "graded_against": "2026-12-07",
+        "vs_spy": "+0.19%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "TLT",
+        "predicted": "buy",
+        "expected_move": "+0.50%",
+        "actual_move": "+0.32%",
+        "correct": true,
+        "graded_against": "2026-12-07",
+        "vs_spy": "+0.84%",
+        "beat_spy": true
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Consumer Staples",
+        "etf": "XLP",
+        "predicted": "bullish",
+        "actual_move": "-1.09%",
+        "correct": false,
+        "graded_against": "2026-12-07",
+        "vs_spy": "-0.58%",
+        "beat_spy": false
+      },
+      {
+        "sector": "Healthcare",
+        "etf": "XLV",
+        "predicted": "bullish",
+        "actual_move": "-0.57%",
+        "correct": false,
+        "graded_against": "2026-12-07",
+        "vs_spy": "-0.06%",
+        "beat_spy": false
+      },
+      {
+        "sector": "Industrials",
+        "etf": "XLI",
+        "predicted": "bearish",
+        "actual_move": "-1.21%",
+        "correct": true,
+        "graded_against": "2026-12-07",
+        "vs_spy": "-0.69%",
+        "beat_spy": true
+      }
+    ],
+    "total_correct": 3,
+    "total_calls": 6,
+    "pushes": 1,
+    "vetoed_grades": [],
+    "accuracy": 50.0
+  },
+  "2026-12-06": {
+    "prediction_date": "2026-12-06",
+    "graded_date": "2026-12-08",
+    "trade_grades": [
+      {
+        "ticker": "LLY",
+        "predicted": "buy",
+        "expected_move": "+1.40%",
+        "actual_move": "-0.59%",
+        "correct": false,
+        "graded_against": "2026-12-07",
+        "vs_spy": "-0.08%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "MSTR",
+        "predicted": "buy",
+        "expected_move": "+6.00%",
+        "actual_move": "+1.86%",
+        "correct": true,
+        "graded_against": "2026-12-07",
+        "vs_spy": "+2.38%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "NEM",
+        "predicted": "buy",
+        "expected_move": "+2.10%",
+        "actual_move": "-0.56%",
+        "correct": false,
+        "graded_against": "2026-12-07",
+        "vs_spy": "-0.04%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "PG",
+        "predicted": "buy",
+        "expected_move": "+0.80%",
+        "actual_move": "-0.60%",
+        "correct": false,
+        "graded_against": "2026-12-07",
+        "vs_spy": "-0.08%",
+        "beat_spy": false
+      }
+    ],
+    "sector_grades": [],
+    "total_correct": 1,
+    "total_calls": 4,
+    "pushes": 0,
+    "vetoed_grades": [],
+    "accuracy": 25.0
+  },
+  "2026-12-07": {
+    "prediction_date": "2026-12-07",
+    "graded_date": "2026-12-08",
+    "trade_grades": [
+      {
+        "ticker": "PG",
+        "predicted": "buy",
+        "expected_move": "+0.80%",
+        "actual_move": "-0.60%",
+        "correct": false,
+        "graded_against": "2026-12-07",
+        "vs_spy": "-0.08%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "KMI",
+        "predicted": "buy",
+        "expected_move": "+1.10%",
+        "actual_move": "-1.34%",
+        "correct": false,
+        "graded_against": "2026-12-07",
+        "vs_spy": "-0.83%",
+        "beat_spy": false
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Consumer Staples",
+        "etf": "XLP",
+        "predicted": "bullish",
+        "actual_move": "-1.09%",
+        "correct": false,
+        "graded_against": "2026-12-07",
+        "vs_spy": "-0.58%",
+        "beat_spy": false
+      },
+      {
+        "sector": "Utilities",
+        "etf": "XLU",
+        "predicted": "bullish",
+        "actual_move": "-0.56%",
+        "correct": false,
+        "graded_against": "2026-12-07",
+        "vs_spy": "-0.05%",
+        "beat_spy": false
+      }
+    ],
+    "total_correct": 0,
+    "total_calls": 4,
+    "pushes": 0,
+    "vetoed_grades": [
+      {
+        "ticker": "COIN",
+        "predicted": "buy",
+        "veto_reason": "The overnight volatility catalyst is already public and priced in following a +7.3% pre-market gap.",
+        "actual_move": "+8.60%",
+        "correct": true,
+        "graded_against": "2026-12-07",
+        "vs_spy": "+9.11%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Industrials",
+        "etf": "XLI",
+        "predicted": "bearish",
+        "veto_reason": "Bearish call relies on general macro weakness rather than a specific, fresh negative catalyst for Industrials.",
+        "actual_move": "-1.21%",
+        "correct": true,
+        "graded_against": "2026-12-07",
+        "vs_spy": "-0.69%",
+        "beat_spy": true
+      }
+    ],
+    "accuracy": 0.0
   }
 }
