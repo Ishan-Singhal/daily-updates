@@ -7362,5 +7362,59 @@
       }
     ],
     "accuracy": 0.0
+  },
+  "2026-12-08": {
+    "prediction_date": "2026-12-08",
+    "graded_date": "2026-12-09",
+    "trade_grades": [
+      {
+        "ticker": "FRO",
+        "predicted": "buy",
+        "expected_move": "+1.60%",
+        "actual_move": "+3.43%",
+        "correct": true,
+        "graded_against": "2026-12-08",
+        "vs_spy": "+3.21%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "CME",
+        "predicted": "buy",
+        "expected_move": "+1.00%",
+        "actual_move": "+1.30%",
+        "correct": true,
+        "graded_against": "2026-12-08",
+        "vs_spy": "+1.08%",
+        "beat_spy": true
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Utilities",
+        "etf": "XLU",
+        "predicted": "bearish",
+        "actual_move": "-0.43%",
+        "correct": true,
+        "graded_against": "2026-12-08",
+        "vs_spy": "-0.65%",
+        "beat_spy": true
+      }
+    ],
+    "total_correct": 3,
+    "total_calls": 3,
+    "pushes": 2,
+    "vetoed_grades": [
+      {
+        "ticker": "AR",
+        "predicted": "short",
+        "veto_reason": "Shorting AR based on a broad seasonal El Ni\u00f1o narrative lacks a fresh specific negative catalyst, especially while natural gas (UNG) gaps up +3.0% pre-market.",
+        "actual_move": "-0.54%",
+        "correct": true,
+        "graded_against": "2026-12-08",
+        "vs_spy": "-0.76%",
+        "beat_spy": true
+      }
+    ],
+    "accuracy": 100.0
   }
 }

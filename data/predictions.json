@@ -5562,6 +5562,76 @@
     ],
     "reviewed_by": "gemini-3.6-flash",
     "vetoed_sector_calls": [],
-    "date": "2026-12-08"
+    "date": "2026-12-08",
+    "graded": true
+  },
+  "2026-12-09": {
+    "trade_ideas": [
+      {
+        "ticker": "CVX",
+        "direction": "Buy",
+        "raw": "1. CVX - Buy at $212.75 - expected move +1.0% by close (target $214.88, stop $210.62) - Chevron's announcement today capping Permian output flat through the 2030s enforces strict capital discipline, while U.S. engagement of commodity traders past active Hormuz threats establishes an immediate $80\u2013$85 physical floor under crude. With CVX gapping up just +0.1% pre-market, institutional desks have not yet priced in this structural shift from volume capex toward expanded free cash flow returns.",
+        "expected_move_pct": 1.0,
+        "stated_entry": 212.75,
+        "price_at_call": 212.75
+      },
+      {
+        "ticker": "CACI",
+        "direction": "Short",
+        "raw": "2. CACI - Short at $733.33 - expected move -1.5% by close (target $722.33, stop $744.33) - The Senate's failure to clear a Continuing Resolution prolongs the federal government shutdown, directly freezing Q1 2027 defense IT contract awards and delaying progress payments across federal agencies. Trading at its exact 52-week high (+14.1% above its 20-day moving average) with only a -0.3% pre-market dip, CACI's multiple does not discount this acute working capital drag.",
+        "expected_move_pct": -1.5,
+        "stated_entry": 733.33,
+        "price_at_call": 733.33
+      },
+      {
+        "ticker": "SLB",
+        "direction": "Buy",
+        "raw": "3. SLB - Buy at $48.60 - expected move +1.6% by close (target $49.38, stop $47.82) - Chevron's Permian output plateau and persistent Middle East transit risks at Hormuz shift marginal upstream capital deployment toward international and offshore drilling services. Gapping up a modest +1.0% and sitting at just the 46th percentile of its 52-week range, SLB has substantial intraday room to run as day-rate tailwinds are absorbed by the market.",
+        "expected_move_pct": 1.6,
+        "stated_entry": 48.6,
+        "price_at_call": 48.6
+      },
+      {
+        "ticker": "NVDA",
+        "direction": "Watch",
+        "raw": "4. NVDA - Watch at $134.39 - expected move +0.0% by close (target $134.39, stop $134.39) - Nvidia's delayed 10-Q filing confirmed active tri-agency investigations across the SEC, DOJ, and Commerce Department regarding export compliance, yet shares are incongruously gapping up +3.5%. After two consecutive losses on NVDA, we strictly downgrade to Watch rather than shorting into erratic dip-buying or chasing an unearned pre-market rally against severe regulatory tail risk.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 134.39,
+        "price_at_call": 134.39
+      },
+      {
+        "ticker": "PG",
+        "direction": "Watch",
+        "raw": "5. PG - Watch at $176.50 - expected move +0.0% by close (target $176.50, stop $176.50) - Procter & Gamble trades at 97% of its 52-week range, leaving it vulnerable to bond-proxy multiple compression under Chairman Warsh's hawkish rate trajectory and today's anticipated sticky core CPI. Following four consecutive losses in Consumer Staples and two on PG specifically, we heed our track record calibration and step aside to Watch until real yields stabilize.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 176.5,
+        "price_at_call": 176.5
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Industrials",
+        "etf": "XLI",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Consumer Staples",
+        "etf": "XLP",
+        "direction": "Bearish"
+      },
+      {
+        "sector": "Real Estate",
+        "etf": "XLRE",
+        "direction": "Bearish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [],
+    "date": "2026-12-09"
   }
 }
