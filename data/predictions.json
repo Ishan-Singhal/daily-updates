@@ -5632,6 +5632,76 @@
     ],
     "reviewed_by": "gemini-3.6-flash",
     "vetoed_sector_calls": [],
-    "date": "2026-12-09"
+    "date": "2026-12-09",
+    "graded": true
+  },
+  "2026-12-10": {
+    "trade_ideas": [
+      {
+        "ticker": "STNG",
+        "direction": "Buy",
+        "raw": "1. STNG - Buy at $80.78 - expected move +1.5% by close (target $81.99, stop $79.57) - Standard Chartered's physical energy report confirms surging dirty tanker spot charter rates as Saudi Aramco's $8/bbl Asian discount aggressively expands ton-mile routing. The algorithmic 2.5% pre-market dip mechanically tracked paper crude declines, creating an immediate intraday mispricing as marine tanker cash flows actively decouple from spot commodity prices.",
+        "expected_move_pct": 1.5,
+        "stated_entry": 80.78,
+        "price_at_call": 80.78
+      },
+      {
+        "ticker": "EQT",
+        "direction": "Buy",
+        "raw": "2. EQT - Buy at $50.94 - expected move +1.4% by close (target $51.65, stop $50.23) - The massive 400 bcm Gulf Coast pipeline expansion structurally debottlenecks LNG export corridors, directly boosting upstream realized gas prices without burdening EQT with infrastructure capex. Down just 0.3% pre-market while broad market futures slide nearly 3%, EQT's outstanding relative strength signals clear institutional accumulation that will fuel an open-to-close rally.",
+        "expected_move_pct": 1.4,
+        "stated_entry": 50.94,
+        "price_at_call": 50.94
+      },
+      {
+        "ticker": "CRWD",
+        "direction": "Buy",
+        "raw": "3. CRWD - Buy at $232.76 - expected move +3.5% by close (target $240.91, stop $224.38) - Senate confirmation testimony from National Cyber Director nominee Kirsten Davies highlighting historic nation-state threats directly coincides with breaking reports of cyberattacks paralyzing state government payrolls. CrowdStrike's 5.5% pre-market selloff is an indiscriminate casualty of index-level beta, offering a premier entry before capital rotates into legally mandated, ring-fenced cybersecurity budgets.",
+        "expected_move_pct": 3.5,
+        "stated_entry": 232.76,
+        "price_at_call": 232.76
+      },
+      {
+        "ticker": "NVDA",
+        "direction": "Watch",
+        "raw": "4. NVDA - Watch at $125.15 - expected move +0.0% by close (target $125.15, stop $119.14) - Classified House Intelligence Committee testimony alleging restricted chip diversions via Singapore and public congressional calls for Jensen Huang's ouster create severe headline and regulatory overhang today. Calibrating from our prior loss on NVDA and noting the stock has already gapped down 5.8% to its 52-week low support (7th percentile), shorting into the open risks an aggressive relief squeeze while buying is reckless until Washington's posture clarifies.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 125.15,
+        "price_at_call": 125.15
+      },
+      {
+        "ticker": "BBY",
+        "direction": "Watch",
+        "raw": "5. BBY - Watch at $99.23 - expected move +0.0% by close (target $99.23, stop $97.49) - Today's retail sales data printed an 18-month low in core consumer spending, elevating gross margin risks for big-box retailers trapped in aggressive holiday discounting wars. Calibrating strictly against our track record of three consecutive losses in Consumer Discretionary and balancing this against the offsetting 7.6% promotional surge in electronics, we downgrade BBY to Watch to preserve capital amidst elevated chop.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 99.23,
+        "price_at_call": 99.23
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Communication",
+        "etf": "XLC",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Technology",
+        "etf": "XLK",
+        "direction": "Bearish"
+      },
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "direction": "Bearish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [],
+    "date": "2026-12-10"
   }
 }
