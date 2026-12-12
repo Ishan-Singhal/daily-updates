@@ -1,0 +1,241 @@
+==================================================
+  DAILY MARKET BRIEF - Friday, December 11, 2026 10:23 PM
+  Powered by Gemini 3.8 Flash
+==================================================
+
+📊 SCORECARD
+
+  Grading 2026-12-10's calls:
+  ❌ Accuracy: 28.6% (2/7 correct)
+  ❌ STNG: called BUY, moved -2.08% (vs SPY -0.07%)
+  ❌ EQT: called BUY, moved -0.14% (vs SPY +1.88%)
+  ❌ CRWD: called BUY, moved -4.69% (vs SPY -2.68%)
+  ❌ Communication (XLC): called BULLISH, moved -1.32%
+  ❌ Energy (XLE): called BULLISH, moved -1.42%
+  ✅ Technology (XLK): called BEARISH, moved -2.90%
+  ✅ Financials (XLF): called BEARISH, moved -1.90%
+
+  Supervisor, last 7 reviewed days: kept calls 55.6% (20/36) vs vetoed calls 100.0% (5/5)
+  (the supervisor is helping if vetoed calls score LOWER than kept calls)
+
+🌍 FUTURES & OVERNIGHT
+  S&P Futures: 7,069 (+0.57%)
+  Nasdaq Futures: 26,322 (+1.94%)
+  Dow Futures: 49,102 (+0.06%)
+  Crude Oil: 76.95 (-3.58%)
+  Gold: 3,753 (+2.20%)
+  Bitcoin: 47,456 (+1.11%)
+  10Y Treasury: 4.883% (-0.046)
+
+🔄 SECTOR ROTATION
+  ⬆ Tech: +1.85%
+  ⬆ Consumer Disc: +1.06%
+  ⬆ Industrials: +0.83%
+  ⬇ Financials: -0.79%
+  ⬇ Utilities: -2.63%
+  ⬇ Energy: -4.82%
+
+🔥 BIGGEST MOVERS
+  ⬆ META: $687.34 (+7.47%)
+  ⬆ AMD: $420.28 (+4.13%)
+  ⬇ SMCI: $21.58 (-2.44%)
+  ⬆ NVDA: $127.53 (+2.27%)
+  ⬆ AMZN: $252.39 (+1.34%)
+
+📈 MARKETS
+  S&P 500: 7,066.17 (+0.29%)
+  Dow: 48,993.90 (-0.29%)
+  Nasdaq: 23,587.96 (+1.06%)
+  VIX: 23.25 (-11.43%)
+
+Market Headlines:
+  - Principal Financial 401(k)s remain inaccessible for 9th straight day. Some customers are suing. - CBS News
+  - Jensen Huang had another bad day in Congress - TechCrunch
+  - Beshear signs executive order protecting Kentucky hemp industry as federal ban begins - WHAS11
+
+🎯 TODAY'S STOCK WATCHLIST
+Unusual Activity:
+  *** SNOW $265.00 - -5.2% down | 2.6x avg vol | -6.2% over 5d
+  *** NET $309.43 - -6.5% down | 2.4x avg vol | -14.6% over 5d
+  *** DDOG $165.35 - -5.2% down | 2.3x avg vol | -5.3% over 5d
+  *** SHOP $161.28 - +10.3% up | 3.4x avg vol | +9.7% over 5d
+  *** XLE $58.82 - -4.8% down | 1.9x avg vol | -5.9% over 5d
+  *** META $687.34 - +5.9% up | +5.6% over 5d
+
+Key Levels:
+  GOOGL $268.85 - near 52w LOW (+2.6%)
+  NVDA $127.53 - near 52w LOW (+2.9%)
+  MSTR $60.16 - near 52w LOW (+0.0%)
+  MARA $4.64 - near 52w LOW (+5.0%)
+  GS $792.53 - near 52w LOW (+3.2%)
+
+🪙 CRYPTO
+  BTC: $47,445 (+1.09%)
+  ETH: $1,457 (+0.58%)
+  SOL: $57.7800 (+0.86%)
+  XRP: $0.7788 (+0.59%)
+  DOGE: $0.0476 (+0.66%)
+
+Crypto Movers:
+  *** LTC $37.9220 - +5.5% up
+  *** SHIB $0.0000 - +8.0% up
+  ** ARB $0.0006 - 4.0x avg vol
+
+==================================================
+  🧠 AI MARKET ANALYSIS (Gemini 3.8 Flash)
+==================================================
+### MORNING INTELLIGENCE BRIEF: PRE-MARKET STRATEGY
+**Date:** December 14, 2026  
+**Desk:** Global Macro & Tactical Equity Strategy  
+
+---
+
+**Fed Delivers 25 bps Rate Hike Under Warsh as Waller and Goolsbee Signal Sticky Inflation**
+*Consolidated from Items 5 & 8*
+
+* **WHAT:** The Federal Reserve delivered a 25-basis-point interest rate increase at this week's FOMC meeting, with follow-up commentary from Governors Goolsbee and Waller warning that inflation is re-accelerating due to stubborn services and intense capital investment tied to the AI buildout.
+* **WHY IT MATTERS:** This hike conclusively extinguishes the late-2026 monetary easing narrative, forcing fixed-income desks to reprice terminal rates higher into 2027. Higher real risk-free rates compress long-duration equity multiples; if the 10-year Treasury yield pushes toward 4.60%, the current 27x forward multiple on the Nasdaq 100 faces an immediate 6% to 8% de-rating. Financial conditions are actively tightening, not loosening, raising the hurdle rate for corporate capex.
+* **TRADE SIGNAL:** Bearish for Long-Duration Equities (QQQ) and Small-Cap Russell 2000 (IWM); Bullish for Short-Term Cash Instruments (BIL).
+* **CONFIDENCE:** High — While the rate decision itself was Wednesday, the coordinated hawkish commentary from traditional doves like Goolsbee signals an active tightening bias rather than a "one-and-done" hike.
+* **WATCH:** QQQ, IWM, TLT
+
+---
+
+**Treasury Deficit Explodes 28% to $586.6B on Debt Service as November CPI Stalls at 3.7% YoY**
+*Consolidated from Items 10 & 11*
+
+* **WHAT:** The Treasury Department reported a November fiscal deficit of $182.6 billion, expanding the two-month FY deficit to $586.6 billion (+28% YoY) due to rising debt-financing costs, while the November CPI printed flat at -0.1% MoM but kept the headline annual inflation rate sticky at 3.7% (core at +0.2% MoM).
+* **WHY IT MATTERS:** Even though transient energy dips kept headline CPI from spiking, a 3.7% headline run rate paired with half-trillion-dollar quarterly fiscal deficits triggers a severe Treasury supply-demand mismatch. Primary dealers are being forced to absorb record coupon supply at a time when the Fed is raising policy rates. This dynamics steepens the 2Y/10Y curve and injects a sustained term-premium penalty into long-duration paper.
+* **TRADE SIGNAL:** Bearish for Long Treasuries (TLT); Bullish for Term-Premium Steepeners (TBT).
+* **CONFIDENCE:** High — Unyielding Treasury issuance paired with inflation nearly double the Fed's target creates mathematical downward pressure on long bond prices.
+* **WATCH:** TLT, TBT, IEF
+
+---
+
+**Escalating Iran Naval Blockade Clashes with Sputtering Venezuelan Output**
+*Consolidated from Items 13 & 14*
+
+* **WHAT:** Tehran is projected to deplete all remaining foreign crude revenue by year-end under the U.S. naval blockade, sharply escalating the risk of military disruption in the Strait of Hormuz, while Venezuelan production gains have hit an infrastructure wall with monthly exports falling 22% from May levels.
+* **WHY IT MATTERS:** The threat of Iranian asymmetric retaliation against commercial transit in Hormuz risks shutting in a substantial portion of the world's 20 million b/d chokepoint supply, establishing an immediate geopolitical risk premium on Brent. Concurrently, Venezuelan heavy sour supply is failing to backfill heavy-crude shortages, which will widen crack spreads and raw feedstock costs for U.S. Gulf Coast refiners.
+* **TRADE SIGNAL:** Watch / Neutral on Broad Energy (XLE). *(Desk Note: Following recent track record losses in XLE and STNG, we refuse to take an unhedged long equity call here. Instead, isolate the thesis to tactical crude futures and complex refiners).*
+* **CONFIDENCE:** Medium — Hormuz geopolitical risk can dissipate rapidly on diplomatic intervention, though physical supply balances remain structurally fragile.
+* **WATCH:** USO, BNO, VLO
+
+---
+
+**Principal Financial Systems Outage Enters Second Week, Freezing Corporate 401(k) Flows**
+*Consolidated from Items 3 & 4*
+
+* **WHAT:** Principal Financial Group has been forced to keep critical client-facing and backend recordkeeping platforms offline following a security incident detected on Dec. 2, leaving millions of participants at Fortune 500 sponsors like American Express and McCormick unable to access retirement capital.
+* **WHY IT MATTERS:** An operational outage exceeding seven days during the critical end-of-year rebalancing window breaches key institutional SLAs and will drive corporate plan cancellations in upcoming RFP cycles. Beyond direct regulatory scrutiny and remediation costs for Principal, the incident highlights enterprise vulnerability, forcing institutional treasurers and asset managers to divert budget toward enterprise cyber defense and zero-trust verification.
+* **TRADE SIGNAL:** Bearish for Principal Financial Group (PFG); Bullish for Selective Enterprise Cybersecurity (PANW).
+* **CONFIDENCE:** High — An ongoing, multi-day operational blackout at an asset custodian guarantees brand erosion, institutional asset outflows, and regulatory fines.
+* **WATCH:** PFG, PANW, AXP
+
+---
+
+**Political Backlash Mounts Over Trump's Intervention in Huang's Return as Nvidia Faces Intel Committee**
+*Item 1*
+
+* **WHAT:** Nvidia CEO Jensen Huang appeared before the House Permanent Select Committee on Intelligence in a closed-door classified session, amid mounting Congressional scrutiny over President Trump's public claim that he orchestrated Huang's reinstatement as CEO.
+* **WHY IT MATTERS:** Nvidia is being drawn directly into a sovereign political and national security crossfire. Any regulatory finding that sovereign or executive interference influenced corporate board governance—or that export controls are being weaponized for political leverage—threatens NVDA's historical multiple. The introduction of political headline risk to the premier semiconductor heavyweight will prompt systematic and risk-parity strategies to pare gross exposure.
+* **TRADE SIGNAL:** Bearish for Nvidia (NVDA) and Semiconductor beta (SMH).
+* **CONFIDENCE:** Medium — While fundamental chip demand remains undisputed, political headline risk introduces an institutional multiple discount that limits near-term upside.
+* **WATCH:** NVDA, SMH, TSM
+
+---
+
+**Enacted Permitting Reform Accelerates Grid Interconnection for Hyperscalers**
+*Item 15*
+
+* **WHAT:** The United States enacted major bipartisan permitting reform legislation designed to eliminate bureaucratic review redundancies and accelerate transmission line and power plant construction across the national grid.
+* **WHY IT MATTERS:** Power interconnect queues—not compute availability—have become the critical constraint on generative AI scaling. By shortening statutory review windows for high-voltage transmission and merchant baseload power, independent power producers (IPPs) and grid equipment suppliers can monetize multi-gigawatt utility contracts with hyperscalers years earlier than modeled, accelerating free cash flow realization.
+* **TRADE SIGNAL:** Bullish for Independent Power Producers and Grid Infrastructure (VST, PWR). *(Desk Note: Avoiding broader rate-sensitive regulated utilities (XLU) due to recent performance calibration).*
+* **CONFIDENCE:** Medium — Federal permitting reform accelerates timelines, but state-level public utility commissions and localized court challenges still pose friction to immediate ground-breaking.
+* **WATCH:** VST, CEG, PWR
+
+---
+
+**Core Retail Sales Slump to 18-Month Low of 3.3% as Consumer Bifurcation Deepens**
+*Item 12*
+
+* **WHAT:** November retail sales rose just 0.2% MoM, with core annual retail sales decelerating to an 18-month low of 3.3% YoY, though holiday-specific electronics (+7.6%) and digital media (+6.4%) posted isolated strength.
+* **WHY IT MATTERS:** Adjusted for 3.7% headline CPI, real retail consumption contracted in November. The consumer is demonstrating acute price exhaustion, reserving spending almost exclusively for discounted tech and promotional electronics while pulling back on full-price discretionary items and general merchandise. This points to margin compression across mass retailers forced to lean into holiday promotional discounting.
+* **TRADE SIGNAL:** Watch / Neutral on Consumer Discretionary (XLY). *(Desk Note: Following repeated misses on Consumer Discretionary and Staples, we downgrade XLY to Watch; avoid chasing margin-compressed retail names).*
+* **CONFIDENCE:** Medium — Holiday promotional shifts between late November and early December can distort seasonal adjustments, but underlying unit velocity is unquestionably down.
+* **WATCH:** XLY, TGT, AMZN
+
+---
+
+**U.S. Frontier AI Widens Performance Lead Over Chinese Counterparts**
+*Item 7*
+
+* **WHAT:** Industry benchmark data from Artificial Analysis shows zero Chinese generative AI models placed in the global top 10 performance rankings, as U.S. frontier labs successfully countered low-cost open-source architectures with superior reasoning models and compute efficiency.
+* **WHY IT MATTERS:** The narrative that low-cost open-weights from Chinese competitors would commoditize U.S. proprietary LLM moats is failing to materialize in institutional benchmarks. This dynamic preserves enterprise pricing power for top-tier U.S. enterprise software vendors and cloud providers, while justifying continued domestic hyperscaler capex budgets.
+* **TRADE SIGNAL:** Bearish for Chinese Tech (FXI/KWEB); Neutral-to-Bullish for U.S. Cloud Infrastructure (MSFT, GOOGL).
+* **CONFIDENCE:** Medium-to-High — Benchmark superiority protects U.S. enterprise margins, though domestic macro rate pressures remain an offsetting valuation headwind.
+* **WATCH:** KWEB, FXI, MSFT
+
+---
+
+**Senate Passes Stopgap Funding Bill 82-14, Averting Government Shutdown**
+*Item 2*
+
+* **WHAT:** The Senate passed a stopgap federal funding bill Friday evening in an 82-14 vote, sending the resolution to President Trump's desk to fund government operations into early 2027.
+* **WHY IT MATTERS:** This vote eliminates near-term federal operational disruption and removes immediate stop-work liquidity threats for major defense contractors and IT service providers. However, this is a routine procedural extension that fails to address the underlying $1.8T+ annualized deficit, delivering no incremental fundamental surprise to the broad market.
+* **TRADE SIGNAL:** Neutral for broad equities (SPY); Fully Priced In.
+* **CONFIDENCE:** High (Priced In) — Consensus fully anticipated passage; spreads and shutdown premia were already close to zero.
+* **WATCH:** LMT, ITA, SPY
+
+==================================================
+  🎯 AI ACTION PLAN (Gemini 3.8 Flash)
+==================================================
+TOP PLAYS TODAY:
+1. PWR - Buy at $597.21 - expected move +2.8% by close (target $613.93, stop $579.30) - Enacted bipartisan permitting reform legislation eliminates transmission review bottlenecks, immediately accelerating Quanta's multi-gigawatt grid contract deployments. With the stock flat pre-market at -0.2%, institutional repricing of this infrastructure backlog is not yet reflected at the open.
+2. PANW - Buy at $441.74 - expected move +2.9% by close (target $454.55, stop $428.05) - Principal Financial's 9-day operational blackout and impending lawsuits have exposed severe custodial vulnerabilities, triggering immediate enterprise budget reallocation toward zero-trust network security. Gapping up just +0.6% against a 6.3% ATR, PANW has barely begun to price in this security spending surge.
+3. GOOGL - Buy at $270.22 - expected move +1.9% by close (target $275.35, stop $264.82) - Fresh Artificial Analysis benchmark data reveals U.S. frontier AI models maintain an unassailable performance lead over Chinese rivals, safeguarding enterprise pricing power and cloud margins. Pinned near its 52-week low with a -0.6% pre-market gap, GOOGL presents an asymmetric mean-reversion opportunity as broad tech rallies.
+4. TBT - Buy at $37.94 - expected move +1.0% by close (target $38.32, stop $37.56) - The Treasury's November fiscal deficit expansion to $586.6B alongside 3.7% sticky CPI guarantees severe coupon indigestion for primary dealers absorbing massive debt issuance. The overnight 4.6 bps dip in benchmark yields offers a prime discount to enter this term-premium steepening trade before cash session auctions commence.
+5. NVDA - Watch at $128.29 - expected move +0.0% by close (target $128.29, stop $122.00) - Closed-door House Intelligence Committee hearings and political scrutiny regarding executive interference create an acute governance and export-control discount. While tech beta is lifting shares +2.2% pre-market, sovereign political headwinds near 52-week lows warrant staying sidelined until regulatory clarity emerges.
+
+SECTOR ROTATION PLAYS:
+  OVERWEIGHT: Technology (XLK), Industrials (XLI) - Technology benefits from global benchmark data confirming U.S. frontier AI model dominance and enterprise pricing defensibility, while Industrials directly capture newly enacted federal permitting reform that accelerates grid transmission and power infrastructure projects.
+  UNDERWEIGHT: Utilities (XLU) - Flipping our previous bullish bias after consecutive rate headwinds; the Fed's 25 bps rate hike and persistent inflation commentary will aggressively compress valuations across high-debt, bond-proxy regulated utilities.
+
+RISK LEVEL TODAY: High
+KEY RISK: An intraday spike in long-end Treasury yields back above 4.95% driven by dealer supply indigestion from the $586.6B fiscal deficit, which would choke off equity multiple expansion and reverse pre-market index gains.
+
+CONTRARIAN TAKE: The market is aggressively bidding broad tech momentum (+1.9% Nasdaq futures) on the belief that the Senate stopgap funding bill clears macro headwinds, completely ignoring that the Fed's rate hike under Warsh and a 3.7% sticky CPI floor permanently reset capital costs higher. As primary dealers choke on massive Treasury issuance, intraday yield pressure will punish broad multiple-chasing, making unhedged long beta vulnerable while grid infrastructure and cyber defense offer the only durable intraday alpha.
+
+🛡️ SUPERVISOR REVIEW (gemini-3.6-flash)
+  ❌ VETOED PANW Buy: The catalyst relies on a 9-day-old stale outage headline that is already public and priced in.
+  ❌ VETOED Utilities Bearish: Lacks a fresh negative catalyst, relying on past Fed rate hike commentary while XLU has already gapped down -2.6%.
+  Note: The plan's main weakness is attempting to trade multi-day-old public headlines—such as a 9-day-old cybersecurity outage and past Fed rate hike commentary—where the expected moves are already fully priced into opening gaps.
+
+📐 QUANT MODEL: market-neutral ranking of ~110 large caps
+  Expected return vs the market, today (open to close):
+    Strongest: CRWD +0.13%, MRNA +0.10%, INTC +0.10%, LOW +0.07%, MARA +0.07%, PYPL +0.07%
+    Weakest:   NIO -0.11%, SOFI -0.08%, META -0.07%, GOOGL -0.07%, DAL -0.07%, ORCL -0.06%
+
+  Track record, out of sample (each day predicted only from earlier data):
+    all 541 days         IC +0.017 (t=+2.0, >0 on 53% of days) | top-vs-bottom 20%: -0.004%/day gross, -0.124%/day after costs, Sharpe -1.7
+    last 60 days         IC +0.038 (t=+1.6, >0 on 55% of days) | top-vs-bottom 20%: +0.131%/day gross, +0.011%/day after costs, Sharpe +0.2
+    1-day reversal only  IC -0.009 (t=-1.1, >0 on 48% of days) | top-vs-bottom 20%: -0.026%/day gross, -0.146%/day after costs, Sharpe -2.1
+    (IC = how well the ranking matches reality; around +0.02 with t > 2.5 is a real, tradable edge. Costs assume 3bp per trade.)
+  News-sentiment add-on: collecting data (5/20 trading days).
+  What's driving it now: intraday trend (20d) +, overnight trend (20d) -, overnight gap -, 1-week return -, volatility +
+  Status: SHADOW: not used by the AI plan until IC t-stat >= 2.5, recent IC > 0 and positive after-cost returns.
+
+📅 EARNINGS & EVENTS
+  No major earnings today
+
+Economic Calendar:
+  - Federal Reserve expected to deliver three consecutive rate hikes
+  - Steady US Job Growth Set to Keep the Fed’s Focus on Inflation
+  - AUD/USD Bears Tighten Their Grip Into AU Jobs, RBA Minutes
+  - Federal Reserve: TD Securities expects three rate hikes in a row
+
+☀️ WEATHER - Round Rock
+  Scattered clouds, 59F (feels 58F)
+  High 60F / Low 56F | Humidity 77%
+
+==================================================

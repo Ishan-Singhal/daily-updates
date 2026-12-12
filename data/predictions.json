@@ -5702,6 +5702,75 @@
     ],
     "reviewed_by": "gemini-3.6-flash",
     "vetoed_sector_calls": [],
-    "date": "2026-12-10"
+    "date": "2026-12-10",
+    "graded": true
+  },
+  "2026-12-11": {
+    "trade_ideas": [
+      {
+        "ticker": "PWR",
+        "direction": "Buy",
+        "raw": "1. PWR - Buy at $597.21 - expected move +2.8% by close (target $613.93, stop $579.30) - Enacted bipartisan permitting reform legislation eliminates transmission review bottlenecks, immediately accelerating Quanta's multi-gigawatt grid contract deployments. With the stock flat pre-market at -0.2%, institutional repricing of this infrastructure backlog is not yet reflected at the open.",
+        "expected_move_pct": 2.8,
+        "stated_entry": 597.21,
+        "price_at_call": 597.21
+      },
+      {
+        "ticker": "PANW",
+        "direction": "Watch",
+        "raw": "2. PANW - Buy at $441.74 - expected move +2.9% by close (target $454.55, stop $428.05) - Principal Financial's 9-day operational blackout and impending lawsuits have exposed severe custodial vulnerabilities, triggering immediate enterprise budget reallocation toward zero-trust network security. Gapping up just +0.6% against a 6.3% ATR, PANW has barely begun to price in this security spending surge.",
+        "expected_move_pct": 2.9,
+        "stated_entry": 441.74,
+        "price_at_call": 441.74,
+        "review_note": "The catalyst relies on a 9-day-old stale outage headline that is already public and priced in.",
+        "original_direction": "Buy"
+      },
+      {
+        "ticker": "GOOGL",
+        "direction": "Buy",
+        "raw": "3. GOOGL - Buy at $270.22 - expected move +1.9% by close (target $275.35, stop $264.82) - Fresh Artificial Analysis benchmark data reveals U.S. frontier AI models maintain an unassailable performance lead over Chinese rivals, safeguarding enterprise pricing power and cloud margins. Pinned near its 52-week low with a -0.6% pre-market gap, GOOGL presents an asymmetric mean-reversion opportunity as broad tech rallies.",
+        "expected_move_pct": 1.9,
+        "stated_entry": 270.22,
+        "price_at_call": 270.22
+      },
+      {
+        "ticker": "TBT",
+        "direction": "Buy",
+        "raw": "4. TBT - Buy at $37.94 - expected move +1.0% by close (target $38.32, stop $37.56) - The Treasury's November fiscal deficit expansion to $586.6B alongside 3.7% sticky CPI guarantees severe coupon indigestion for primary dealers absorbing massive debt issuance. The overnight 4.6 bps dip in benchmark yields offers a prime discount to enter this term-premium steepening trade before cash session auctions commence.",
+        "expected_move_pct": 1.0,
+        "stated_entry": 37.94,
+        "price_at_call": 37.94
+      },
+      {
+        "ticker": "NVDA",
+        "direction": "Watch",
+        "raw": "5. NVDA - Watch at $128.29 - expected move +0.0% by close (target $128.29, stop $122.00) - Closed-door House Intelligence Committee hearings and political scrutiny regarding executive interference create an acute governance and export-control discount. While tech beta is lifting shares +2.2% pre-market, sovereign political headwinds near 52-week lows warrant staying sidelined until regulatory clarity emerges.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 128.29,
+        "price_at_call": 128.29
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Industrials",
+        "etf": "XLI",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Technology",
+        "etf": "XLK",
+        "direction": "Bullish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [
+      {
+        "sector": "Utilities",
+        "etf": "XLU",
+        "direction": "Bearish",
+        "review_note": "Lacks a fresh negative catalyst, relying on past Fed rate hike commentary while XLU has already gapped down -2.6%."
+      }
+    ],
+    "date": "2026-12-11"
   }
 }

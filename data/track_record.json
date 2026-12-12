@@ -7499,5 +7499,88 @@
     "pushes": 0,
     "vetoed_grades": [],
     "accuracy": 85.7
+  },
+  "2026-12-10": {
+    "prediction_date": "2026-12-10",
+    "graded_date": "2026-12-11",
+    "trade_grades": [
+      {
+        "ticker": "STNG",
+        "predicted": "buy",
+        "expected_move": "+1.50%",
+        "actual_move": "-2.08%",
+        "correct": false,
+        "graded_against": "2026-12-10",
+        "vs_spy": "-0.07%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "EQT",
+        "predicted": "buy",
+        "expected_move": "+1.40%",
+        "actual_move": "-0.14%",
+        "correct": false,
+        "graded_against": "2026-12-10",
+        "vs_spy": "+1.88%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "CRWD",
+        "predicted": "buy",
+        "expected_move": "+3.50%",
+        "actual_move": "-4.69%",
+        "correct": false,
+        "graded_against": "2026-12-10",
+        "vs_spy": "-2.68%",
+        "beat_spy": false
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Communication",
+        "etf": "XLC",
+        "predicted": "bullish",
+        "actual_move": "-1.32%",
+        "correct": false,
+        "graded_against": "2026-12-10",
+        "vs_spy": "+0.70%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "predicted": "bullish",
+        "actual_move": "-1.42%",
+        "correct": false,
+        "graded_against": "2026-12-10",
+        "vs_spy": "+0.59%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Technology",
+        "etf": "XLK",
+        "predicted": "bearish",
+        "actual_move": "-2.90%",
+        "correct": true,
+        "graded_against": "2026-12-10",
+        "vs_spy": "-0.88%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "predicted": "bearish",
+        "actual_move": "-1.90%",
+        "correct": true,
+        "graded_against": "2026-12-10",
+        "vs_spy": "+0.11%",
+        "beat_spy": false
+      }
+    ],
+    "total_correct": 2,
+    "total_calls": 7,
+    "pushes": 0,
+    "vetoed_grades": [],
+    "accuracy": 28.6
   }
 }
