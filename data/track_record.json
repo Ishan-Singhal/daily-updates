@@ -7582,5 +7582,90 @@
     "pushes": 0,
     "vetoed_grades": [],
     "accuracy": 28.6
+  },
+  "2026-12-11": {
+    "prediction_date": "2026-12-11",
+    "graded_date": "2026-12-12",
+    "trade_grades": [
+      {
+        "ticker": "PWR",
+        "predicted": "buy",
+        "expected_move": "+2.80%",
+        "actual_move": "-0.53%",
+        "correct": false,
+        "graded_against": "2026-12-11",
+        "vs_spy": "-0.88%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "GOOGL",
+        "predicted": "buy",
+        "expected_move": "+1.90%",
+        "actual_move": "+0.99%",
+        "correct": true,
+        "graded_against": "2026-12-11",
+        "vs_spy": "+0.64%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "TBT",
+        "predicted": "buy",
+        "expected_move": "+1.00%",
+        "actual_move": "+0.24%",
+        "correct": true,
+        "graded_against": "2026-12-11",
+        "vs_spy": "-0.11%",
+        "beat_spy": false
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Industrials",
+        "etf": "XLI",
+        "predicted": "bullish",
+        "actual_move": "+0.36%",
+        "correct": true,
+        "graded_against": "2026-12-11",
+        "vs_spy": "+0.01%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Technology",
+        "etf": "XLK",
+        "predicted": "bullish",
+        "actual_move": "+1.20%",
+        "correct": true,
+        "graded_against": "2026-12-11",
+        "vs_spy": "+0.85%",
+        "beat_spy": true
+      }
+    ],
+    "total_correct": 4,
+    "total_calls": 5,
+    "pushes": 0,
+    "vetoed_grades": [
+      {
+        "ticker": "PANW",
+        "predicted": "buy",
+        "veto_reason": "The catalyst relies on a 9-day-old stale outage headline that is already public and priced in.",
+        "actual_move": "-0.27%",
+        "correct": false,
+        "graded_against": "2026-12-11",
+        "vs_spy": "-0.62%",
+        "beat_spy": false
+      },
+      {
+        "sector": "Utilities",
+        "etf": "XLU",
+        "predicted": "bearish",
+        "veto_reason": "Lacks a fresh negative catalyst, relying on past Fed rate hike commentary while XLU has already gapped down -2.6%.",
+        "actual_move": "-3.06%",
+        "correct": true,
+        "graded_against": "2026-12-11",
+        "vs_spy": "-3.41%",
+        "beat_spy": true
+      }
+    ],
+    "accuracy": 80.0
   }
 }

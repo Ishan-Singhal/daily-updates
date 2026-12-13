@@ -5771,6 +5771,66 @@
         "review_note": "Lacks a fresh negative catalyst, relying on past Fed rate hike commentary while XLU has already gapped down -2.6%."
       }
     ],
-    "date": "2026-12-11"
+    "date": "2026-12-11",
+    "graded": true
+  },
+  "2026-12-12": {
+    "trade_ideas": [
+      {
+        "ticker": "NOC",
+        "direction": "Buy",
+        "raw": "1. NOC - Buy at $568.51 - expected move +1.1% by close (target $574.76, stop $562.82) - President Trump signed the stopgap funding bill through March 19, which selectively grants full-year FY2027 procurement funding certainty for military construction and defense prime infrastructure while non-defense programs remain frozen. The market is treating the bill merely as a generic shutdown avoidance headline, failing to price the immediate backlog conversion certainty unlocked specifically for defense primes.",
+        "expected_move_pct": 1.1,
+        "stated_entry": 568.51,
+        "price_at_call": 568.51
+      },
+      {
+        "ticker": "UAL",
+        "direction": "Short",
+        "raw": "2. UAL - Short at $113.50 - expected move -2.2% by close (target $111.00, stop $115.77) - IATA's morning report projects global airline fuel bills will surge 18% in 2027 as expired legacy hedges expose carriers to unhedged $60/bbl jet fuel crack spreads. Yesterday's euphoric 10.8% rally blindly chased a minor drop in spot crude oil, ignoring that airlines cannot hedge refining crack spreads nor pass these surging costs onto an already exhausted consumer.",
+        "expected_move_pct": -2.2,
+        "stated_entry": 113.5,
+        "price_at_call": 113.5
+      },
+      {
+        "ticker": "CVNA",
+        "direction": "Short",
+        "raw": "3. CVNA - Short at $78.10 - expected move -2.3% by close (target $76.30, stop $79.74) - Wholesale auction leader Manheim asserted its enterprise physical footprint today to defend institutional dealer volume, directly threatening Carvana's ADESA processing efficiencies and its historic >$6,000 retail GPU margin target. Trading 9.0% above its 20-day moving average after a multi-week squeeze, Carvana has not priced in the margin compression from rising vehicle acquisition costs and lengthening inventory turn times.",
+        "expected_move_pct": -2.3,
+        "stated_entry": 78.1,
+        "price_at_call": 78.1
+      },
+      {
+        "ticker": "TBT",
+        "direction": "Buy",
+        "raw": "4. TBT - Buy at $37.94 - expected move +1.0% by close (target $38.32, stop $37.60) - November core CPI stuck at 3.7% prompted Fed Governors Waller and Goolsbee to put rate hikes back on the table today, coinciding with an exploding $586.6B cumulative deficit driven by ballooning debt interest. Long-dated Treasuries opened complacent with yields drifting lower overnight, completely ignoring the mechanical wave of debt auction supply and the abrupt unwinding of 2027 easing expectations.",
+        "expected_move_pct": 1.0,
+        "stated_entry": 37.94,
+        "price_at_call": 37.94
+      },
+      {
+        "ticker": "TGT",
+        "direction": "Watch",
+        "raw": "5. TGT - Watch at $164.58 - expected move 0.0% by close (target $164.58, stop $164.58) - While November core retail sales growth slumped to an 18-month low of 3.3% due to heavy holiday discounting, Target has already dropped 7.1% over the past week to price in margin compression. Calibrating to our prior track record error on TGT and broader caution on retail elasticity, we downgrade the name to Watch as promotional clearance dynamics could trigger sharp, unpredictable short-covering intraday.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 164.58,
+        "price_at_call": 164.58
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Industrials",
+        "etf": "XLI",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Consumer Discretionary",
+        "etf": "XLY",
+        "direction": "Bearish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [],
+    "date": "2026-12-12"
   }
 }
