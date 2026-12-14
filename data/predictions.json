@@ -5832,5 +5832,76 @@
     "reviewed_by": "gemini-3.6-flash",
     "vetoed_sector_calls": [],
     "date": "2026-12-12"
+  },
+  "2026-12-13": {
+    "trade_ideas": [
+      {
+        "ticker": "TLT",
+        "direction": "Short",
+        "raw": "1. TLT - Short at $81.84 - expected move -0.5% by close (target $81.43, stop $82.25) - The Treasury's November deficit surge of 28% YoY to $586.6B creates a long-end supply glut that primary dealers must absorb without quantitative easing support. Markets mispriced the morning session by chasing the headline CPI dip while ignoring Fed Governors Waller and Goolsbee explicitly signaling protracted restrictive policy that will expand term premiums intraday.",
+        "expected_move_pct": -0.5,
+        "stated_entry": 81.84,
+        "price_at_call": 81.84
+      },
+      {
+        "ticker": "GLD",
+        "direction": "Buy",
+        "raw": "2. GLD - Buy at $341.62 - expected move +1.2% by close (target $345.72, stop $337.52) - Unprecedented White House scrutiny and hearings targeting sitting Fed Governor Lisa Cook directly challenge central bank independence and inject an institutional risk premium into dollar-denominated reserves. Consensus treats this as transient political theater, underpricing immediate safe-haven reserve re-allocation into physical gold at an attractive 14% 52-week range valuation.",
+        "expected_move_pct": 1.2,
+        "stated_entry": 341.62,
+        "price_at_call": 341.62
+      },
+      {
+        "ticker": "EWY",
+        "direction": "Buy",
+        "raw": "3. EWY - Buy at $143.29 - expected move +2.4% by close (target $146.73, stop $139.85) - South Korean President Lee Jae Myung's explicit CNBC statement establishing an equity valuation bottom (<0.88x P/B) coincides with a tangible diplomatic initiative to freeze North Korean nuclear development. Global asset allocators have not priced in this state-backed stabilization floor following aggressive institutional profit-taking across Asian semiconductor supply chains.",
+        "expected_move_pct": 2.4,
+        "stated_entry": 143.29,
+        "price_at_call": 143.29
+      },
+      {
+        "ticker": "XLE",
+        "direction": "Watch",
+        "raw": "4. XLE - Watch at $59.02 - expected move +0.0% by close (target $59.02, stop $59.02) - Disciplined risk management mandates downgrading Energy to Watch after three consecutive losses in the sector (KMI, EQT, XLE) and yesterday's -4.8% washout. While the impending European Russian gas embargo provides medium-term tailwinds, we require definitive intraday base formation before allocating fresh risk.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 59.02,
+        "price_at_call": 59.02
+      },
+      {
+        "ticker": "PLTR",
+        "direction": "Watch",
+        "raw": "5. PLTR - Watch at $179.95 - expected move +0.0% by close (target $179.95, stop $179.95) - Calibrating for our prior loss on the ticker, we step aside as conflicting cross-currents collide between Anthropic CEO Amodei's warnings on enterprise AI unpredictability and Congressional scrutiny over federal contracting awards. Trading at an elevated 69% 52-week position, the risk-reward profile is asymmetric until enterprise deployment timelines clarify.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 179.95,
+        "price_at_call": 179.95
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Consumer Discretionary",
+        "etf": "XLY",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Industrials",
+        "etf": "XLI",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Technology",
+        "etf": "XLK",
+        "direction": "Bearish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [
+      {
+        "sector": "Utilities",
+        "etf": "XLU",
+        "direction": "Bearish",
+        "review_note": "Lacks a specific, fresh negative news catalyst in today's market intelligence, relying only on general macro yield levels."
+      }
+    ],
+    "date": "2026-12-13"
   }
 }
