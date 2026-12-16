@@ -7667,5 +7667,163 @@
       }
     ],
     "accuracy": 80.0
+  },
+  "2026-12-12": {
+    "prediction_date": "2026-12-12",
+    "graded_date": "2026-12-15",
+    "trade_grades": [
+      {
+        "ticker": "NOC",
+        "predicted": "buy",
+        "expected_move": "+1.10%",
+        "actual_move": "+1.31%",
+        "correct": true,
+        "graded_against": "2026-12-14",
+        "vs_spy": "+2.74%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "UAL",
+        "predicted": "short",
+        "expected_move": "-2.20%",
+        "actual_move": "-4.11%",
+        "correct": true,
+        "graded_against": "2026-12-14",
+        "vs_spy": "-2.68%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "CVNA",
+        "predicted": "short",
+        "expected_move": "-2.30%",
+        "actual_move": "-1.49%",
+        "correct": true,
+        "graded_against": "2026-12-14",
+        "vs_spy": "-0.06%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "TBT",
+        "predicted": "buy",
+        "expected_move": "+1.00%",
+        "actual_move": "-0.77%",
+        "correct": false,
+        "graded_against": "2026-12-14",
+        "vs_spy": "+0.66%",
+        "beat_spy": true
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Industrials",
+        "etf": "XLI",
+        "predicted": "bullish",
+        "actual_move": "-1.08%",
+        "correct": false,
+        "graded_against": "2026-12-14",
+        "vs_spy": "+0.35%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Consumer Discretionary",
+        "etf": "XLY",
+        "predicted": "bearish",
+        "actual_move": "-0.83%",
+        "correct": true,
+        "graded_against": "2026-12-14",
+        "vs_spy": "+0.60%",
+        "beat_spy": false
+      }
+    ],
+    "total_correct": 4,
+    "total_calls": 6,
+    "pushes": 0,
+    "vetoed_grades": [],
+    "accuracy": 66.7
+  },
+  "2026-12-13": {
+    "prediction_date": "2026-12-13",
+    "graded_date": "2026-12-15",
+    "trade_grades": [
+      {
+        "ticker": "TLT",
+        "predicted": "short",
+        "expected_move": "-0.50%",
+        "actual_move": "+0.27%",
+        "correct": false,
+        "graded_against": "2026-12-14",
+        "vs_spy": "+1.70%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "GLD",
+        "predicted": "buy",
+        "expected_move": "+1.20%",
+        "actual_move": "-0.94%",
+        "correct": false,
+        "graded_against": "2026-12-14",
+        "vs_spy": "+0.49%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "EWY",
+        "predicted": "buy",
+        "expected_move": "+2.40%",
+        "actual_move": "-1.66%",
+        "correct": false,
+        "graded_against": "2026-12-14",
+        "vs_spy": "-0.23%",
+        "beat_spy": false
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Consumer Discretionary",
+        "etf": "XLY",
+        "predicted": "bullish",
+        "actual_move": "-0.83%",
+        "correct": false,
+        "graded_against": "2026-12-14",
+        "vs_spy": "+0.60%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Industrials",
+        "etf": "XLI",
+        "predicted": "bullish",
+        "actual_move": "-1.08%",
+        "correct": false,
+        "graded_against": "2026-12-14",
+        "vs_spy": "+0.35%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Technology",
+        "etf": "XLK",
+        "predicted": "bearish",
+        "actual_move": "-1.87%",
+        "correct": true,
+        "graded_against": "2026-12-14",
+        "vs_spy": "-0.44%",
+        "beat_spy": true
+      }
+    ],
+    "total_correct": 1,
+    "total_calls": 6,
+    "pushes": 0,
+    "vetoed_grades": [
+      {
+        "sector": "Utilities",
+        "etf": "XLU",
+        "predicted": "bearish",
+        "veto_reason": "Lacks a specific, fresh negative news catalyst in today's market intelligence, relying only on general macro yield levels.",
+        "actual_move": "+0.26%",
+        "correct": false,
+        "graded_against": "2026-12-14",
+        "vs_spy": "+1.69%",
+        "beat_spy": false
+      }
+    ],
+    "accuracy": 16.7
   }
 }

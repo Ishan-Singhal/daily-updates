@@ -1,0 +1,214 @@
+==================================================
+  DAILY MARKET BRIEF - Tuesday, December 15, 2026 11:07 PM
+  Powered by Gemini 3.8 Flash
+==================================================
+
+📊 SCORECARD
+
+  Grading 2026-12-12's calls:
+  ✅ Accuracy: 66.7% (4/6 correct)
+  ✅ NOC: called BUY, moved +1.31% (vs SPY +2.74%)
+  ✅ UAL: called SHORT, moved -4.11% (vs SPY -2.68%)
+  ✅ CVNA: called SHORT, moved -1.49% (vs SPY -0.06%)
+  ❌ TBT: called BUY, moved -0.77% (vs SPY +0.66%)
+  ❌ Industrials (XLI): called BULLISH, moved -1.08%
+  ✅ Consumer Discretionary (XLY): called BEARISH, moved -0.83%
+
+  Grading 2026-12-13's calls:
+  ❌ Accuracy: 16.7% (1/6 correct)
+  ❌ TLT: called SHORT, moved +0.27% (vs SPY +1.70%)
+  ❌ GLD: called BUY, moved -0.94% (vs SPY +0.49%)
+  ❌ EWY: called BUY, moved -1.66% (vs SPY -0.23%)
+  ❌ Consumer Discretionary (XLY): called BULLISH, moved -0.83%
+  ❌ Industrials (XLI): called BULLISH, moved -1.08%
+  ✅ Technology (XLK): called BEARISH, moved -1.87%
+  🛡️ good veto: Utilities (XLU) BEARISH (vetoed), moved +0.26%
+
+  Supervisor, last 10 reviewed days: kept calls 54.7% (29/53) vs vetoed calls 75.0% (6/8)
+  (the supervisor is helping if vetoed calls score LOWER than kept calls)
+
+🌍 FUTURES & OVERNIGHT
+  S&P Futures: 7,006 (-1.42%)
+  Nasdaq Futures: 26,300 (-0.40%)
+  Dow Futures: 48,262 (-2.10%)
+  Crude Oil: 76.55 (-1.58%)
+  Gold: 3,709 (-0.43%)
+  Bitcoin: 45,083 (+1.91%)
+  10Y Treasury: 4.839% (-0.020)
+
+🔄 SECTOR ROTATION
+  ⬆ Real Estate: -0.01%
+  ⬆ Utilities: -0.69%
+  ⬆ Tech: -1.31%
+  ⬇ Industrials: -1.83%
+  ⬇ Financials: -1.99%
+  ⬇ Energy: -2.47%
+
+🔥 BIGGEST MOVERS
+  ⬇ NVDA: $119.22 (-3.69%)
+  ⬇ GOOGL: $262.57 (-2.03%)
+  ⬇ AAPL: $327.68 (-1.83%)
+  ⬇ MSFT: $422.28 (-1.75%)
+  ⬇ AMZN: $250.87 (-1.41%)
+
+📈 MARKETS
+  S&P 500: 6,893.46 (-1.30%)
+  Dow: 47,713.51 (-1.62%)
+  Nasdaq: 23,106.43 (-0.86%)
+  VIX: 25.40 (+3.34%)
+
+Market Headlines:
+  - Nvidia Stock: Hold Your Breath and Sell. The Stock Could Drop to $100. - Barron's
+  - Nvidia’s Huang admitted to affairs with more foreign nationals, sources say - CNBC
+  - Asian stocks fall sharply as worries over AI trade, US rate hikes swirl - Reuters
+
+🎯 TODAY'S STOCK WATCHLIST
+Unusual Activity:
+  ** ORCL $nan - 1.9x avg vol
+  ** PFE $nan - 2.2x avg vol
+
+🪙 CRYPTO
+  BTC: $45,085 (+1.91%)
+  ETH: $1,410 (+2.19%)
+  SOL: $56.0100 (+2.15%)
+  XRP: $0.7476 (+0.95%)
+  DOGE: $0.0448 (+1.54%)
+
+Crypto Movers:
+  *** LTC $42.7610 - +8.0% up
+  *** SHIB $0.0000 - +5.3% up
+  ** ARB $0.0006 - 4.0x avg vol
+
+==================================================
+  🧠 AI MARKET ANALYSIS (Gemini 3.8 Flash)
+==================================================
+**NVIDIA CEO JENSEN HUANG FACES EXPANDING PROBE AS TRUMP RAISES ESPIONAGE ALLEGATIONS WITH XI AT G20**
+WHAT: Jensen Huang admitted to affairs with additional foreign nationals following initial scrutiny over ties to a suspected Chinese intelligence operative, while President Trump confirmed at the Doral G20 summit that he discussed the controversy directly with Chinese President Xi Jinping.
+WHY IT MATTERS: This escalates governance and geopolitical risk around Nvidia from a contained executive misconduct issue into a multi-jurisdictional national security investigation involving federal intelligence agencies and congressional committees. Even with Trump defending Huang's reinstatement to protect U.S. technological dominance, any formal revocation of security clearances or forced executive changes introduces an acute discount to NVDA’s ~30x forward P/E multiple. If institutional allocators de-risk pending governance clarity, NVDA faces an immediate 6–9% multiple compression, dragging the broader semiconductor complex with it.
+TRADE SIGNAL: Bearish for NVDA and Semiconductors (SMH)
+CONFIDENCE: High - While the market partially absorbed the initial scandal, expanding revelations of additional foreign national contacts guarantee prolonged legislative overhang and institutional de-grossing into the open.
+WATCH: NVDA, SMH, TSM
+
+---
+
+**FED’S WILLIAMS FLOATS POTENTIAL RATE HIKES ON AI-DRIVEN STRUCTURAL SHIFTS**
+WHAT: New York Fed President John Williams stated the Federal Reserve may need to continue raising policy rates rather than pivot to cuts, citing persistent demand pressures and the macroeconomic impact of AI on lifting the neutral real interest rate ($r^*$).
+WHY IT MATTERS: A hawkish reversal from the NY Fed Vice Chair destroys the soft-landing/rate-cut narrative that has supported equities trading at >22x forward earnings. If bond markets begin pricing a higher terminal rate, the U.S. 10-Year yield will test 4.60%–4.75%, severely punishing high-duration equity multiples and triggering systematic unwinds across macro risk-parity funds.
+TRADE SIGNAL: Bearish for Long-Duration Treasuries (TLT) and High-Multiple Tech (QQQ)
+CONFIDENCE: High - Rates markets are misaligned with any prospect of further hikes; hawkish guidance from the Fed's key intellectual voice will force an immediate duration repricing across the curve.
+WATCH: TLT, QQQ, SHY
+
+---
+
+**NOVEMBER WHOLESALE PPI: CORE RISES 0.4% AS UNDERLYING PIPELINE INFLATION DETONATES**
+WHAT: Headline Producer Price Index fell 0.1% MoM in November due to depressed pump gasoline prices, but Core PPI (excluding volatile food and energy) rose a scorching 0.4% MoM, holding annual wholesale inflation firm at 5.7%.
+WHY IT MATTERS: The headline drop is deceptive headline noise; the transmission channel to Core PCE runs straight through intermediate services and trade margins, which spiked in this print. This confirms upstream inflation remains entrenched well above target, validating Williams' hawkish posture and closing the door on easing cycles. Unprofitable small-caps with floating-rate debt will face severe credit spread widening and margin compression.
+TRADE SIGNAL: Bearish for Small-Cap Equities (IWM) and High-Yield Credit (HYG)
+CONFIDENCE: High - Intermediate processing costs and sticky wholesale services directly degrade margins for Russell 2000 constituents, where ~40% of companies lack positive operating income.
+WATCH: IWM, HYG, KRE
+
+---
+
+**CHINA MACRO COLLAPSE ACCELERATES AS DXY BREAKS OUT AND COPPER HITS DOWNSIDE TARGET**
+WHAT: China’s November fixed-asset investment and production data fell short of expectations, coinciding with the U.S. Dollar Index (DXY) breaking to multi-month highs and COMEX Copper breaking below key technical demand zones.
+WHY IT MATTERS: Beijing’s stimulus measures are failing to transmit into physical economic activity, while the surging greenback tightens global offshore dollar liquidity. The breakdown in copper confirms that global industrial demand is rolling over rather than bottoming. This macro one-two punch strips earnings support from raw material producers and triggers immediate capital flight from emerging market assets. *(Note: Given prior choppy performance on base-metal single-stocks like FCX, keep execution centered on liquid indices/ETFs).*
+TRADE SIGNAL: Bearish for Base Metals / Materials (XME) and Emerging Markets (EEM)
+CONFIDENCE: High - The dual impact of a runaway USD and deteriorating physical consumption in the world’s largest commodity importer creates a clean fundamental short setup.
+WATCH: CPER, EEM, FCX
+
+---
+
+**POTENTIAL 1 BCF/D EIA DATA ERROR ARTIFACTUALLY TIGHTENS U.S. NATURAL GAS BALANCES**
+WHAT: The U.S. EIA confirmed it is actively investigating a reporting error in Louisiana that may have overstated domestic natural gas consumption by roughly 1 billion cubic feet per day in its December Short-Term Energy Outlook.
+WHY IT MATTERS: The entire bullish winter trade in Henry Hub was predicated on an artificially tight storage draw and swelling feedgas numbers; removing ~1 Bcf/d of phantom industrial consumption converts expected seasonal deficits into a comfortable inventory surplus versus the 5-year average. Prompt-month natural gas contracts will undergo an aggressive technical repricing lower as systematic trend followers flip net short.
+TRADE SIGNAL: Bearish for Natural Gas Futures and Dedicated Gas E&Ps
+CONFIDENCE: High - Mechanical accounting corrections of this magnitude directly dismantle the fundamental supply/demand thesis supporting current prompt contracts.
+WATCH: UNG, BOIL, EQT
+
+---
+
+**JAPAN NOVEMBER EXPORTS MISS CONSENSUS AS U.S. AND EUROPEAN INTAKE PLUNGES**
+WHAT: Japan's export growth slowed to 11.5% YoY in November, significantly trailing the 15.1% consensus and October’s 20.5% pace, with shipments to North America decelerating from +24.0% to just +6.8%.
+WHY IT MATTERS: Japan is a premier export bellwether for Western end-demand; this sharp deterioration indicates that elevated borrowing costs and inventory adjustments in the U.S. and Europe are suppressing real imports. For Japanese equities, falling volume velocity paired with an unpredictable Bank of Japan monetary path threatens operating margins for key transport and industrial exporters.
+TRADE SIGNAL: Bearish for Japan Export Cyclicals / Hedged Equities (DXJ)
+CONFIDENCE: Medium - Partially counteracted by ongoing domestic corporate governance reforms and share buybacks, but the underlying volume fundamentals have demonstrably turned negative.
+WATCH: DXJ, EWJ, TM
+
+---
+
+**TRUMP AT G20 SIGNALS AGGRESSIVE PUSH FOR UKRAINE SETTLEMENT DESPITE KYIV OPPOSITION**
+WHAT: At the Doral G20 summit, President Trump stated that Vladimir Putin wants to negotiate an end to the war while Ukrainian President Zelenskyy remains resistant, setting up an imminent policy pivot against prolonged unconditional U.S. military aid.
+WHY IT MATTERS: A forced or negotiated settlement significantly reduces the replenishment velocity of munitions, missiles, and battlefield hardware authorized via U.S. emergency supplementals. While European defense budgets may see backfill spending, prime U.S. defense contractors trading at peak multiples risk revenue decelerations and multiple contraction as the theater transitions from wartime production to standard procurement.
+TRADE SIGNAL: Bearish for U.S. Aerospace & Defense Primes (ITA)
+CONFIDENCE: Medium - Execution timelines for any genuine ceasefire remain fraught with geopolitical friction, but defense multiples are vulnerable to sentiment shifts away from unending foreign procurement.
+WATCH: ITA, LMT, RTX
+
+---
+
+**SOUTH KOREA DELAYS COAL RETIREMENT WHILE BP POSTS RECORD PROFIT ON UPSTREAM FOCUS**
+WHAT: South Korea officially postponed all scheduled 2026 coal plant closures as soaring post-Iran-conflict LNG prices force a return to coal, while BP recorded $8.5 billion in Q3 underlying profit after formally ditching unprofitable renewable targets to focus on fossil fuels.
+WHY IT MATTERS: The global energy transition continues to fracture under energy security realities, reinforcing baseline demand for hydrocarbons. However, macro headwinds, crude demand questions from China, and refinery margin compression pose cross-asset headwinds. *(Calibrating to our track record where energy calls have caused slippage: avoid chasing directional beta longs on the sector here).*
+TRADE SIGNAL: Neutral / Watch for Integrated Energy (XLE) — Downgrading directional bias to monitor cash-flow capture versus broader macro crude volatility.
+CONFIDENCE: Low/Medium - Long-term capital discipline and cash return profiles are historically strong, but near-term top-down commodity crosscurrents create heightened whipsaw risk.
+WATCH: BP, XLE, BTU
+
+---
+
+**PREDICTION MARKETS TRIM YEAR-END S&P PROBABILITY AMID MAIN STREET / WALL STREET K-SHAPED RIFT**
+WHAT: Betting market odds of the S&P 500 finishing 2026 positive have collapsed from over 90% to 70%, reflecting growing awareness of a bifurcated economy where real wage compression and frozen housing weigh on Main Street despite resilient index-level megacap earnings.
+WHY IT MATTERS: Degrading prediction-market probabilities signal that institutional participants are actively hedging downside tail-risk into late-December illiquidity rather than chasing a seasonal rally. When the lower 60% of consumers exhaust credit capacity, consumer discretionary and regional lending margins suffer outsized compression, leaving equal-weight and small-cap indices exposed.
+TRADE SIGNAL: Bearish for Consumer Discretionary (XLY) and Equal-Weight Equities (RSP)
+CONFIDENCE: Medium - Thin year-end market liquidity can trigger violent two-way technical chop, but underlying consumer balance sheet fundamentals are deteriorating sequentially.
+WATCH: XLY, RSP, KRE
+
+==================================================
+  🎯 AI ACTION PLAN (Gemini 3.8 Flash)
+==================================================
+TOP PLAYS TODAY:
+1. TLT - Short at $82.43 - expected move -0.5% by close (target $82.02, stop $82.84) - NY Fed President Williams explicitly floated potential rate hikes while Core PPI accelerated to 0.4% MoM, destroying the soft-landing rate cut narrative. Treasury prices (TLT) have opened flat despite this hawkish Fed shift, presenting an unpriced setup as the rates curve reprices higher today.
+2. CPER - Short at $31.52 - expected move -1.1% by close (target $31.17, stop $31.88) - China's November fixed-asset investment severely missed expectations while the U.S. Dollar Index broke out to multi-month highs. Despite technical breakdowns in physical COMEX copper, CPER opened slightly positive (+0.2%), leaving the physical industrial demand collapse unpriced at the open.
+3. UNG - Short at $10.89 - expected move -2.0% by close (target $10.67, stop $11.12) - The EIA confirmed an active investigation into a 1 Bcf/d reporting error in Louisiana that artificially inflated domestic natural gas consumption metrics. With UNG gapping down only 1.0% relative to its 4.3% ATR, systematic trend-followers have not yet fully priced out the phantom winter supply deficit.
+4. DXJ - Short at $56.08 - expected move -0.7% by close (target $55.69, stop $56.50) - Japan's November export growth collapsed to 11.5% YoY against a 15.1% consensus, driven by a sharp drop in North American intake to just +6.8%. This underlying trade velocity breakdown is not yet priced into DXJ, which trades near 52-week highs and faces immediate margin compression.
+5. NVDA - Watch at $117.72 - expected move -3.0% by close (target $114.19, stop $121.72) - Expanding governance scrutiny into CEO Jensen Huang's foreign contacts and G20 diplomatic discussions introduces severe geopolitical and multiple discount risks. However, with NVDA already down 4.8% pre-market at its 52-week low, risk-reward favors watching for institutional liquidation structure at the open rather than chasing.
+
+SECTOR ROTATION PLAYS:
+  OVERWEIGHT: XLRE, XLV - Real Estate and Health Care show relative structural resilience overnight as capital flees high-multiple tech and macro cyclicals without taking direct exposure to troubled consumer balance sheets.
+  UNDERWEIGHT: XLB, XLY - Materials face an immediate double-whammy from China's macro investment failure and breaking copper demand, while Consumer Discretionary is exposed to degrading consumer credit capacity and core inflation pressures.
+
+RISK LEVEL TODAY: High
+KEY RISK: NY Fed President Williams' hawkish rate-hike comments being walked back by other Fed officials intraday, which would spark a violent short squeeze across long-duration Treasuries and high-multiple tech.
+
+CONTRARIAN TAKE: The market is treating the Nvidia probe purely as an escalating corporate governance disaster, but if President Trump leverages Jensen Huang's situation to force a broader G20 technology framework with President Xi, it could trigger a sudden geopolitical resolution and a sharp relief squeeze across semiconductors.
+
+🛡️ SUPERVISOR REVIEW (gemini-3.6-flash)
+  ❌ VETOED TLT Short: Repeats a recent losing short call on TLT from Dec 13 despite Treasury yields falling (-0.020) and TLT opening positive.
+  Note: The plan's biggest weakness is its aggressive, one-sided short bias that repeats a recent failed TLT short trade despite Treasury yields falling overnight. It risks getting caught in short squeezes across duration and macro cyclicals if market sentiment shifts intraday.
+
+📐 QUANT MODEL: market-neutral ranking of ~110 large caps
+  Expected return vs the market, today (open to close):
+    Strongest: MRNA +0.11%, LCID +0.11%, CRWD +0.08%, ADBE +0.08%, PYPL +0.07%, LOW +0.06%
+    Weakest:   SMCI -0.13%, ORCL -0.13%, MSTR -0.11%, SNOW -0.10%, NET -0.09%, DDOG -0.08%
+
+  Track record, out of sample (each day predicted only from earlier data):
+    all 539 days         IC +0.014 (t=+1.6, >0 on 53% of days) | top-vs-bottom 20%: -0.003%/day gross, -0.123%/day after costs, Sharpe -1.7
+    last 60 days         IC +0.031 (t=+1.4, >0 on 53% of days) | top-vs-bottom 20%: +0.082%/day gross, -0.038%/day after costs, Sharpe -0.6
+    1-day reversal only  IC -0.008 (t=-1.0, >0 on 48% of days) | top-vs-bottom 20%: -0.026%/day gross, -0.146%/day after costs, Sharpe -2.1
+    (IC = how well the ranking matches reality; around +0.02 with t > 2.5 is a real, tradable edge. Costs assume 3bp per trade.)
+  News-sentiment add-on: collecting data (6/20 trading days).
+  What's driving it now: intraday trend (20d) +, overnight trend (20d) -, overnight gap -, volatility +, 1-week return -
+  Status: SHADOW: not used by the AI plan until IC t-stat >= 2.5, recent IC > 0 and positive after-cost returns.
+
+📅 EARNINGS & EVENTS
+  No major earnings today
+
+Economic Calendar:
+  - Forex Today: Markets turn to further US inflation figures and UK jobs data
+  - Steady US Job Growth Set to Keep the Fed’s Focus on Inflation
+  - AUD/USD Bears Tighten Their Grip Into AU Jobs, RBA Minutes
+  - Forex Today: Markets eye UK jobs and further US inflation data
+
+☀️ WEATHER - Round Rock
+  Clear sky, 42F (feels 42F)
+  High 45F / Low 40F | Humidity 52%
+
+==================================================
