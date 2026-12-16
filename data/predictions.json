@@ -5954,6 +5954,78 @@
     "sector_calls": [],
     "reviewed_by": "gemini-3.6-flash",
     "vetoed_sector_calls": [],
-    "date": "2026-12-15"
+    "date": "2026-12-15",
+    "graded": true
+  },
+  "2026-12-16": {
+    "trade_ideas": [
+      {
+        "ticker": "LEN",
+        "direction": "Short",
+        "raw": "1. LEN - Short at $69.43 - expected move -2.0% by close (target $68.04, stop $70.89) - The NAHB Housing Market Index collapsed to a 15-year low of 24, confirming that severe builder concessions and spiking cancellations are eroding gross margins across residential construction. With the 10-year Treasury yield surging toward 4.90% following hawkish Fed commentary, mortgage rate relief has vanished, ensuring that Lennar's modest pre-market drop does not yet reflect today's accelerated order cancellations.",
+        "expected_move_pct": -2.0,
+        "stated_entry": 69.43,
+        "price_at_call": 69.43
+      },
+      {
+        "ticker": "CRWD",
+        "direction": "Buy",
+        "raw": "2. CRWD - Buy at $236.82 - expected move +3.5% by close (target $245.11, stop $228.53) - Principal Financial's confirmation of a crippling 12-day autonomous AI breach marks an inflection point forcing enterprise CISOs to urgently redirect software budgets into next-generation cyber defense platforms. With CRWD gapping up only +2.2% against its 7.3% daily ATR, this structural institutional budget rotation is not fully priced into the open and has substantial room to expand intraday.",
+        "expected_move_pct": 3.5,
+        "stated_entry": 236.82,
+        "price_at_call": 236.82
+      },
+      {
+        "ticker": "COIN",
+        "direction": "Short",
+        "raw": "3. COIN - Short at $86.95 - expected move -4.0% by close (target $83.47, stop $90.43) - Prediction market odds for an S&P year-end gain collapsed to 70% alongside Bitcoin falling below $43.7k, triggering cascading collateral liquidations across speculative high-beta proxies. With Treasury yields spiking to 4.895% on Fed hike warnings, risk budgets across retail desks are exhausted, setting up institutional liquidation to drive the stock significantly lower than its initial pre-market gap.",
+        "expected_move_pct": -4.0,
+        "stated_entry": 86.95,
+        "price_at_call": 86.95
+      },
+      {
+        "ticker": "AMD",
+        "direction": "Watch",
+        "raw": "4. AMD - Watch at $457.53 - expected move +0.0% by close (target $457.53, stop $457.53) - AMD is gapping up +10.0% pre-market, completely exceeding its 7.2% average daily range just as NY Fed President Williams' rate-hike warnings push 10-year yields to 4.895%. Because chasing an overextended gap into surging discount rates carries asymmetric downside risk while shorting raw semi momentum is dangerous, we remain on the sidelines until regular session price discovery forms.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 457.53,
+        "price_at_call": 457.53
+      },
+      {
+        "ticker": "FRO",
+        "direction": "Watch",
+        "raw": "5. FRO - Watch at $43.39 - expected move +0.0% by close (target $43.39, stop $43.39) - Crude tanker equities surged following drone strikes off Iraq's coast, pushing FRO up +4.9% pre-market to match its entire daily ATR range. Given our recent loss on energy and the historical tendency for tanker transit risk premia to rapidly fade without permanent terminal damage, we downgrade FRO to Watch rather than chasing the geopolitical spike.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 43.39,
+        "price_at_call": 43.39
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Communication",
+        "etf": "XLC",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Real Estate",
+        "etf": "XLRE",
+        "direction": "Bearish"
+      },
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "direction": "Bearish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [
+      {
+        "sector": "Technology",
+        "etf": "XLK",
+        "direction": "Bullish",
+        "review_note": "Directly contradicts today's primary macro intelligence signal, which is bearish on broad long-duration tech due to surging Core PPI and Fed rate hike risks."
+      }
+    ],
+    "date": "2026-12-16"
   }
 }

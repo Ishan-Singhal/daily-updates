@@ -7825,5 +7825,58 @@
       }
     ],
     "accuracy": 16.7
+  },
+  "2026-12-15": {
+    "prediction_date": "2026-12-15",
+    "graded_date": "2026-12-16",
+    "trade_grades": [
+      {
+        "ticker": "CPER",
+        "predicted": "short",
+        "expected_move": "-1.10%",
+        "actual_move": "+0.90%",
+        "correct": false,
+        "graded_against": "2026-12-15",
+        "vs_spy": "+2.69%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "UNG",
+        "predicted": "short",
+        "expected_move": "-2.00%",
+        "actual_move": "-1.72%",
+        "correct": true,
+        "graded_against": "2026-12-15",
+        "vs_spy": "+0.07%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "DXJ",
+        "predicted": "short",
+        "expected_move": "-0.70%",
+        "actual_move": "-0.71%",
+        "correct": true,
+        "graded_against": "2026-12-15",
+        "vs_spy": "+1.09%",
+        "beat_spy": false
+      }
+    ],
+    "sector_grades": [],
+    "total_correct": 2,
+    "total_calls": 3,
+    "pushes": 0,
+    "vetoed_grades": [
+      {
+        "ticker": "TLT",
+        "predicted": "short",
+        "veto_reason": "Repeats a recent losing short call on TLT from Dec 13 despite Treasury yields falling (-0.020) and TLT opening positive.",
+        "actual_move": "+0.27%",
+        "correct": false,
+        "graded_against": "2026-12-15",
+        "vs_spy": "+2.06%",
+        "beat_spy": false
+      }
+    ],
+    "accuracy": 66.7
   }
 }
