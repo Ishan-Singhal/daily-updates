@@ -1,0 +1,180 @@
+==================================================
+  DAILY MARKET BRIEF - Thursday, December 17, 2026 11:16 AM
+  Powered by Gemini 3.8 Flash
+==================================================
+
+📊 SCORECARD
+
+  Grading 2026-12-16's calls:
+  ⚠️ Accuracy: 50.0% (3/6 correct)
+  ✅ LEN: called SHORT, moved -0.53% (vs SPY -1.14%)
+  ❌ CRWD: called BUY, moved -0.41% (vs SPY -1.03%)
+  ✅ COIN: called SHORT, moved -1.59% (vs SPY -2.21%)
+  ✅ Communication (XLC): called BULLISH, moved +0.50%
+  ❌ Real Estate (XLRE): called BEARISH, moved +1.45%
+  ❌ Financials (XLF): called BEARISH, moved +1.01%
+  💸 missed winner: Technology (XLK) BULLISH (vetoed), moved +0.64%
+
+  Supervisor, last 12 reviewed days: kept calls 54.8% (34/62) vs vetoed calls 70.0% (7/10)
+  (the supervisor is helping if vetoed calls score LOWER than kept calls)
+
+🌍 FUTURES & OVERNIGHT
+  S&P Futures: 7,238 (+2.34%)
+  Nasdaq Futures: 27,558 (+2.89%)
+  Dow Futures: 49,265 (+1.77%)
+  Crude Oil: 81.02 (+1.38%)
+  Gold: 3,707 (+0.31%)
+  Bitcoin: 46,034 (+4.66%)
+  10Y Treasury: 4.975% (+0.080)
+
+🔄 SECTOR ROTATION
+  ⬆ Tech: +4.36%
+  ⬆ Energy: +2.50%
+  ⬆ Industrials: +1.67%
+  ⬇ Real Estate: +1.07%
+  ⬇ Healthcare: +0.78%
+  ⬇ Consumer Staples: +0.15%
+
+🔥 BIGGEST MOVERS
+  ⬆ NVDA: $135.58 (+8.55%)
+  ⬆ AMD: $493.80 (+7.58%)
+  ⬆ SMCI: $24.66 (+6.20%)
+  ⬆ PLTR: $191.33 (+4.78%)
+  ⬆ GOOGL: $277.97 (+4.09%)
+
+📈 MARKETS
+  S&P 500: 7,159.97 (+2.73%)
+  Dow: 48,781.83 (+1.84%)
+  Nasdaq: 24,278.42 (+3.62%)
+  VIX: 20.80 (-12.42%)
+
+Market Headlines:
+  - New York City Council votes on delivery bill Amazon has fought for months - CNBC
+  - Tech Buoys US Stocks While Oil Rally Hits Bonds: Markets Wrap - Bloomberg
+  - Google to let NYC schools opt out of AI search features under $1B settlement - Gothamist
+
+🎯 TODAY'S STOCK WATCHLIST
+Unusual Activity:
+  *** MRNA $273.74 - +24.0% up | 2.3x avg vol | +16.4% over 5d
+  *** NVDA $135.54 - +9.9% up | +6.3% over 5d
+  *** TSLA $375.87 - +3.4% up | +7.6% over 5d
+  *** AVGO $380.96 - +5.6% up | +8.6% over 5d
+  *** ORCL $118.84 - +5.7% up | +22.3% over 5d
+  *** AMD $493.81 - +8.7% up | +17.5% over 5d
+
+Key Levels:
+  AXP $297.36 - near 52w LOW (+4.0%)
+
+🪙 CRYPTO
+  BTC: $46,055 (+4.71%)
+  ETH: $1,493 (+9.90%)
+  SOL: $58.1700 (+7.42%)
+  XRP: $0.7760 (+5.91%)
+  DOGE: $0.0477 (+8.36%)
+
+Crypto Movers:
+  *** ETH $1,493 - +9.9% up
+  *** SOL $58.1900 - +7.5% up
+  *** XRP $0.7760 - +5.9% up
+  *** DOGE $0.0477 - +8.3% up
+  *** ADA $0.1306 - +8.5% up
+  *** AVAX $6.0310 - +6.3% up
+
+==================================================
+  🧠 AI MARKET ANALYSIS (Gemini 3.8 Flash)
+==================================================
+  House votes to override Trump veto of Epstein files bill as DOJ plans to challenge law
+    Signal: Bearish | Sectors: tech, defense
+
+  Charles Schwab says Thinkorswim outage caused by suspicious activity found during cybersecurity review
+    Signal: Bearish | Sectors: tech, finance, defense
+
+  Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat
+    Signal: Bearish | Sectors: tech, finance, energy, defense
+
+  OpenAI eyes retail investors in new job posting ahead of expected IPO
+    Signal: Bearish | Sectors: tech, finance
+
+  JPMorgan's bankers for the ultra rich are getting a small army of AI agents
+    Signal: Neutral | Sectors: tech, finance
+
+  Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why
+    Signal: Neutral | Sectors: tech, defense
+
+  Small businesses are betting against their own losses. Here’s how it could pay off
+    Signal: Neutral | Sectors: tech
+
+  European Central Bank follows Fed with rate hike after surprise UK hold
+    Signal: Bullish | Sectors: tech, finance, energy, defense
+
+  Modi’s mega trade deals could turn India into a $2 trillion export powerhouse
+    Signal: Bearish | Sectors: tech
+
+  Singapore non-oil exports growth plunges in November, missing expectations by a wide margin
+    Signal: Bullish | Sectors: tech, finance, energy, healthcare, defense
+
+  Europe’s major central banks poised to follow the Fed with year-end rate hikes
+    Signal: Neutral | Sectors: tech, finance, energy, defense
+
+  TikTok fined $2 billion by EU over ‘harmful’ addictive app design
+    Signal: Bearish | Sectors: tech, defense
+
+  Nike is set to report earnings after the bell. Here's what to expect
+    Signal: Neutral | Sectors: tech, finance
+
+  The Nuclear Startup Betting Lasers Can Make Uranium Enrichment Cheaper
+    Signal: Bearish | Sectors: tech, energy
+
+  IEA: India's Coal Demand to Top 1.6 Billion Tons by 2031
+    Signal: Bullish | Sectors: tech, energy, defense
+
+
+==================================================
+  🎯 AI ACTION PLAN (Gemini 3.8 Flash)
+==================================================
+TOP PLAYS TODAY:
+1. SCHW - Short at $91.57 - expected move -1.3% by close (target $90.38, stop $92.76) - Charles Schwab confirmed its Thinkorswim platform outage was caused by suspicious activity detected during a cybersecurity review. Shares are floating up +2.3% pre-market alongside broad financial strength, mispricing the severe operational, regulatory, and reputational liabilities of a confirmed security incident.
+2. COIN - Buy at $92.54 - expected move +4.1% by close (target $96.33, stop $88.75) - An overnight crypto rally driven by ETH (+9.9%) and SOL (+7.5%) provides immediate, direct transaction fee expansion for Coinbase today. Resting near the bottom of its 52-week range (1st percentile), the market has underpriced the operating leverage of this digital asset liquidity surge.
+3. XOM - Buy at $150.08 - expected move +1.1% by close (target $151.73, stop $148.43) - Crude oil rising +1.38% to $81.02 alongside strong energy demand commentary from the IEA creates immediate top-line momentum for integrated energy producers today. Following a 10% 5-day decline, XOM has plenty of runway to capture today's broader energy sector upside (+2.50%).
+4. CRWD - Watch at $241.21 - expected move +0.0% by close (target $241.21, stop $241.21) - Calibrating for two recent wrong calls on CRWD, I am standing aside today despite headlines around cybersecurity reviews driving sector interest. High-multiple growth equities face valuation friction at open as 10-year Treasury yields spike toward 4.975%.
+5. PG - Watch at $171.65 - expected move +0.0% by close (target $171.65, stop $171.65) - Adjusting for recent track record misses in Consumer Staples and PG specifically, I am moving this name to Watch as capital rotates heavily into high-beta tech. Rising 10-year Treasury yields (+8 bps to 4.975%) compress dividend yield spreads, making defensive staples unappealing today.
+
+SECTOR ROTATION PLAYS:
+  OVERWEIGHT: Technology (XLK), Energy (XLE) - Mega-cap semiconductor momentum (NVDA +10.3%, AMD +8.8%) drives massive tech leadership, while crude oil pushing back over $81/bbl anchors energy outperformance.
+  UNDERWEIGHT: Consumer Staples (XLP) - Rapid rotation into growth combined with 10-year Treasury yields approaching 5.0% severely reduces demand for defensive yield proxies.
+
+RISK LEVEL TODAY: High
+KEY RISK: The 10-year Treasury yield spiking +8 bps to 4.975% — a breach above 5.0% could trigger sharp intraday profit-taking across overextended tech futures despite strong semiconductor momentum.
+
+CONTRARIAN TAKE: Massive pre-market gaps in tech (Nasdaq futures +2.89%, NVDA +10.3%) are pricing in perfection, but surging bond yields (10Y at 4.975%) will compress equity risk premia by midday, favoring short-side mean reversion on overextended open setups over chasing long breakouts.
+
+🛡️ SUPERVISOR REVIEW (gemini-3.6-flash)
+  ❌ VETOED COIN Buy: The overnight crypto surge is already public knowledge and fully priced into COIN's +6.9% pre-market gap.
+  ❌ VETOED XOM Buy: The overnight crude oil move is already priced into XOM's +2.2% gap up, and IEA coal demand through 2031 is not a fresh catalyst for immediate crude demand.
+  ❌ VETOED Technology Bullish: Overnight semiconductor momentum is already public and priced into XLK's massive +4.8% pre-market gap.
+  ❌ VETOED Energy Bullish: Crude oil rising above $81 was public overnight and is already priced into XLE's +2.4% opening gap.
+  ❌ VETOED Consumer Staples Bearish: Repeats a losing bearish bias on Consumer Staples while relying on broad macro yield worries rather than a fresh negative catalyst.
+  Note: The plan's primary weakness is chasing long directional bets on sector and stock breakouts driven by overnight moves that are already fully priced into large pre-market opening gaps, while ignoring track record restrictions on Consumer Staples.
+
+📐 QUANT MODEL: market-neutral ranking of ~110 large caps
+  Expected return vs the market, today (open to close):
+    Strongest: LCID +0.14%, CRM +0.10%, CRWD +0.10%, ADBE +0.08%, SHOP +0.08%, INTU +0.07%
+    Weakest:   LRCX -0.13%, NVDA -0.12%, AMAT -0.12%, SMCI -0.11%, ORCL -0.09%, GOOGL -0.08%
+
+  Track record, out of sample (each day predicted only from earlier data):
+    all 541 days         IC +0.013 (t=+1.6, >0 on 52% of days) | top-vs-bottom 20%: -0.007%/day gross, -0.127%/day after costs, Sharpe -1.8
+    last 60 days         IC +0.027 (t=+1.2, >0 on 53% of days) | top-vs-bottom 20%: +0.045%/day gross, -0.075%/day after costs, Sharpe -1.2
+    1-day reversal only  IC -0.008 (t=-1.0, >0 on 49% of days) | top-vs-bottom 20%: -0.025%/day gross, -0.145%/day after costs, Sharpe -2.1
+    (IC = how well the ranking matches reality; around +0.02 with t > 2.5 is a real, tradable edge. Costs assume 3bp per trade.)
+  News-sentiment add-on: collecting data (8/20 trading days).
+  What's driving it now: intraday trend (20d) +, overnight trend (20d) -, volatility +, overnight gap -, 1-week return -
+  Status: SHADOW: not used by the AI plan until IC t-stat >= 2.5, recent IC > 0 and positive after-cost returns.
+
+📅 EARNINGS & EVENTS
+  No major earnings today
+
+☀️ WEATHER - Round Rock
+  Clear sky, 54F (feels 52F)
+  High 56F / Low 52F | Humidity 54%
+
+==================================================

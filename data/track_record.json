@@ -7878,5 +7878,90 @@
       }
     ],
     "accuracy": 66.7
+  },
+  "2026-12-16": {
+    "prediction_date": "2026-12-16",
+    "graded_date": "2026-12-17",
+    "trade_grades": [
+      {
+        "ticker": "LEN",
+        "predicted": "short",
+        "expected_move": "-2.00%",
+        "actual_move": "-0.53%",
+        "correct": true,
+        "graded_against": "2026-12-16",
+        "vs_spy": "-1.14%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "CRWD",
+        "predicted": "buy",
+        "expected_move": "+3.50%",
+        "actual_move": "-0.41%",
+        "correct": false,
+        "graded_against": "2026-12-16",
+        "vs_spy": "-1.03%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "COIN",
+        "predicted": "short",
+        "expected_move": "-4.00%",
+        "actual_move": "-1.59%",
+        "correct": true,
+        "graded_against": "2026-12-16",
+        "vs_spy": "-2.21%",
+        "beat_spy": true
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Communication",
+        "etf": "XLC",
+        "predicted": "bullish",
+        "actual_move": "+0.50%",
+        "correct": true,
+        "graded_against": "2026-12-16",
+        "vs_spy": "-0.12%",
+        "beat_spy": false
+      },
+      {
+        "sector": "Real Estate",
+        "etf": "XLRE",
+        "predicted": "bearish",
+        "actual_move": "+1.45%",
+        "correct": false,
+        "graded_against": "2026-12-16",
+        "vs_spy": "+0.83%",
+        "beat_spy": false
+      },
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "predicted": "bearish",
+        "actual_move": "+1.01%",
+        "correct": false,
+        "graded_against": "2026-12-16",
+        "vs_spy": "+0.39%",
+        "beat_spy": false
+      }
+    ],
+    "total_correct": 3,
+    "total_calls": 6,
+    "pushes": 0,
+    "vetoed_grades": [
+      {
+        "sector": "Technology",
+        "etf": "XLK",
+        "predicted": "bullish",
+        "veto_reason": "Directly contradicts today's primary macro intelligence signal, which is bearish on broad long-duration tech due to surging Core PPI and Fed rate hike risks.",
+        "actual_move": "+0.64%",
+        "correct": true,
+        "graded_against": "2026-12-16",
+        "vs_spy": "+0.02%",
+        "beat_spy": true
+      }
+    ],
+    "accuracy": 50.0
   }
 }

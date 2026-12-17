@@ -15,3 +15,6 @@
 2026-12-09T19:39:02.600562  [analyze_news]  Error code: 503
 2026-12-15T23:14:14.767394  [score_sentiment]  Error code: 503
 2026-12-15T23:26:14.762647  [generate_ai_watchlist]  Request timed out.
+2026-12-17T11:21:09.156547  [analyze_news]  Request timed out.
+2026-12-17T11:22:17.918501  [analyze_news:fallback]  Error code: 503
+2026-12-17T11:28:34.845939  [generate_ai_watchlist]  Error code: 503

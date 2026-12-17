@@ -6026,6 +6026,78 @@
         "review_note": "Directly contradicts today's primary macro intelligence signal, which is bearish on broad long-duration tech due to surging Core PPI and Fed rate hike risks."
       }
     ],
-    "date": "2026-12-16"
+    "date": "2026-12-16",
+    "graded": true
+  },
+  "2026-12-17": {
+    "trade_ideas": [
+      {
+        "ticker": "SCHW",
+        "direction": "Short",
+        "raw": "1. SCHW - Short at $91.57 - expected move -1.3% by close (target $90.38, stop $92.76) - Charles Schwab confirmed its Thinkorswim platform outage was caused by suspicious activity detected during a cybersecurity review. Shares are floating up +2.3% pre-market alongside broad financial strength, mispricing the severe operational, regulatory, and reputational liabilities of a confirmed security incident.",
+        "expected_move_pct": -1.3,
+        "stated_entry": 91.57,
+        "price_at_call": 91.57
+      },
+      {
+        "ticker": "COIN",
+        "direction": "Watch",
+        "raw": "2. COIN - Buy at $92.54 - expected move +4.1% by close (target $96.33, stop $88.75) - An overnight crypto rally driven by ETH (+9.9%) and SOL (+7.5%) provides immediate, direct transaction fee expansion for Coinbase today. Resting near the bottom of its 52-week range (1st percentile), the market has underpriced the operating leverage of this digital asset liquidity surge.",
+        "expected_move_pct": 4.1,
+        "stated_entry": 92.54,
+        "price_at_call": 92.54,
+        "review_note": "The overnight crypto surge is already public knowledge and fully priced into COIN's +6.9% pre-market gap.",
+        "original_direction": "Buy"
+      },
+      {
+        "ticker": "XOM",
+        "direction": "Watch",
+        "raw": "3. XOM - Buy at $150.08 - expected move +1.1% by close (target $151.73, stop $148.43) - Crude oil rising +1.38% to $81.02 alongside strong energy demand commentary from the IEA creates immediate top-line momentum for integrated energy producers today. Following a 10% 5-day decline, XOM has plenty of runway to capture today's broader energy sector upside (+2.50%).",
+        "expected_move_pct": 1.1,
+        "stated_entry": 150.08,
+        "price_at_call": 150.08,
+        "review_note": "The overnight crude oil move is already priced into XOM's +2.2% gap up, and IEA coal demand through 2031 is not a fresh catalyst for immediate crude demand.",
+        "original_direction": "Buy"
+      },
+      {
+        "ticker": "CRWD",
+        "direction": "Watch",
+        "raw": "4. CRWD - Watch at $241.21 - expected move +0.0% by close (target $241.21, stop $241.21) - Calibrating for two recent wrong calls on CRWD, I am standing aside today despite headlines around cybersecurity reviews driving sector interest. High-multiple growth equities face valuation friction at open as 10-year Treasury yields spike toward 4.975%.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 241.21,
+        "price_at_call": 241.21
+      },
+      {
+        "ticker": "PG",
+        "direction": "Watch",
+        "raw": "5. PG - Watch at $171.65 - expected move +0.0% by close (target $171.65, stop $171.65) - Adjusting for recent track record misses in Consumer Staples and PG specifically, I am moving this name to Watch as capital rotates heavily into high-beta tech. Rising 10-year Treasury yields (+8 bps to 4.975%) compress dividend yield spreads, making defensive staples unappealing today.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 171.65,
+        "price_at_call": 171.65
+      }
+    ],
+    "sector_calls": [],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [
+      {
+        "sector": "Technology",
+        "etf": "XLK",
+        "direction": "Bullish",
+        "review_note": "Overnight semiconductor momentum is already public and priced into XLK's massive +4.8% pre-market gap."
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "direction": "Bullish",
+        "review_note": "Crude oil rising above $81 was public overnight and is already priced into XLE's +2.4% opening gap."
+      },
+      {
+        "sector": "Consumer Staples",
+        "etf": "XLP",
+        "direction": "Bearish",
+        "review_note": "Repeats a losing bearish bias on Consumer Staples while relying on broad macro yield worries rather than a fresh negative catalyst."
+      }
+    ],
+    "date": "2026-12-17"
   }
 }
