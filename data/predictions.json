@@ -6098,6 +6098,73 @@
         "review_note": "Repeats a losing bearish bias on Consumer Staples while relying on broad macro yield worries rather than a fresh negative catalyst."
       }
     ],
-    "date": "2026-12-17"
+    "date": "2026-12-17",
+    "graded": true
+  },
+  "2026-12-18": {
+    "trade_ideas": [
+      {
+        "ticker": "USO",
+        "direction": "Buy",
+        "raw": "1. USO - Buy at $136.27 - expected move +1.5% by close (target $138.31, stop $134.23) - Iranian naval attacks targeting commercial vessels in the Strait of Hormuz and record Russian refining subsidies have pushed Brent crude toward $90/bbl. With USO gapping up just +0.2% pre-market, this severe physical transit disruption is not yet reflected in US trading hours.",
+        "expected_move_pct": 1.5,
+        "stated_entry": 136.27,
+        "price_at_call": 136.27
+      },
+      {
+        "ticker": "VGK",
+        "direction": "Short",
+        "raw": "2. VGK - Short at $82.79 - expected move -0.6% by close (target $82.29, stop $83.29) - The ECB hiked rates to 2.75% and delayed reaching its 2% inflation target to 2029 due to a 17.9% YoY energy surge, while the BOJ's rate hike to 1.50% accelerates carry trade liquidation. European equities face unpriced stagflationary margin compression and cross-border capital flight that will weigh heavily on the regular session.",
+        "expected_move_pct": -0.6,
+        "stated_entry": 82.79,
+        "price_at_call": 82.79
+      },
+      {
+        "ticker": "INDA",
+        "direction": "Buy",
+        "raw": "3. INDA - Buy at $53.04 - expected move +0.5% by close (target $53.31, stop $52.80) - Prime Minister Modi concluded landmark bilateral trade agreements with the US, EU, and Canada, cementing India's trajectory as a premier $2 trillion global export hub. INDA is up only +0.1% pre-market despite 1.7x relative volume, failing to price in the immediate tariff relief and foreign capital inflows.",
+        "expected_move_pct": 0.5,
+        "stated_entry": 53.04,
+        "price_at_call": 53.04
+      },
+      {
+        "ticker": "EWS",
+        "direction": "Short",
+        "raw": "4. EWS - Short at $26.48 - expected move -0.6% by close (target $26.32, stop $26.64) - Singapore November non-oil domestic exports (NODX) growth decelerated sharply to 28.3% YoY, severely missing the 51.1% consensus and signaling a dramatic cooling in East Asian hardware inventory velocity. With EWS down only -0.4% pre-market near 52-week lows, institutional allocators have yet to adjust to this regional export normalization.",
+        "expected_move_pct": -0.6,
+        "stated_entry": 26.48,
+        "price_at_call": 26.48
+      },
+      {
+        "ticker": "CRWD",
+        "direction": "Watch",
+        "raw": "5. CRWD - Watch at $258.25 - expected move +0.0% by close (target $258.25, stop $258.25) - Following two consecutive failed calls on this ticker, we downgrade to Watch rather than chasing today's +7.1% pre-market gap into resistance. Lacking a standalone fundamental release to anchor this move, the intraday risk-reward does not warrant capital commitment.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 258.25,
+        "price_at_call": 258.25
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "direction": "Bullish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [
+      {
+        "sector": "Consumer Discretionary",
+        "etf": "XLY",
+        "direction": "Bearish",
+        "review_note": "The bearish call relies on vague macro headwinds (oil/rate tax) without a fresh ticker/sector-specific negative catalyst, conflicting with XLY's strong +2.53% pre-market rally."
+      }
+    ],
+    "date": "2026-12-18"
   }
 }

@@ -7963,5 +7963,81 @@
       }
     ],
     "accuracy": 50.0
+  },
+  "2026-12-17": {
+    "prediction_date": "2026-12-17",
+    "graded_date": "2026-12-18",
+    "trade_grades": [
+      {
+        "ticker": "SCHW",
+        "predicted": "short",
+        "expected_move": "-1.30%",
+        "actual_move": "+1.91%",
+        "correct": false,
+        "graded_against": "2026-12-17",
+        "vs_spy": "-0.11%",
+        "beat_spy": true
+      }
+    ],
+    "sector_grades": [],
+    "total_correct": 0,
+    "total_calls": 1,
+    "pushes": 0,
+    "vetoed_grades": [
+      {
+        "ticker": "COIN",
+        "predicted": "buy",
+        "veto_reason": "The overnight crypto surge is already public knowledge and fully priced into COIN's +6.9% pre-market gap.",
+        "actual_move": "+3.73%",
+        "correct": true,
+        "graded_against": "2026-12-17",
+        "vs_spy": "+1.71%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "XOM",
+        "predicted": "buy",
+        "veto_reason": "The overnight crude oil move is already priced into XOM's +2.2% gap up, and IEA coal demand through 2031 is not a fresh catalyst for immediate crude demand.",
+        "actual_move": "+0.99%",
+        "correct": true,
+        "graded_against": "2026-12-17",
+        "vs_spy": "-1.03%",
+        "beat_spy": false
+      },
+      {
+        "sector": "Technology",
+        "etf": "XLK",
+        "predicted": "bullish",
+        "veto_reason": "Overnight semiconductor momentum is already public and priced into XLK's massive +4.8% pre-market gap.",
+        "actual_move": "+3.08%",
+        "correct": true,
+        "graded_against": "2026-12-17",
+        "vs_spy": "+1.06%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "predicted": "bullish",
+        "veto_reason": "Crude oil rising above $81 was public overnight and is already priced into XLE's +2.4% opening gap.",
+        "actual_move": "+1.35%",
+        "correct": true,
+        "graded_against": "2026-12-17",
+        "vs_spy": "-0.67%",
+        "beat_spy": false
+      },
+      {
+        "sector": "Consumer Staples",
+        "etf": "XLP",
+        "predicted": "bearish",
+        "veto_reason": "Repeats a losing bearish bias on Consumer Staples while relying on broad macro yield worries rather than a fresh negative catalyst.",
+        "actual_move": "+1.11%",
+        "correct": false,
+        "graded_against": "2026-12-17",
+        "vs_spy": "-0.90%",
+        "beat_spy": true
+      }
+    ],
+    "accuracy": 0.0
   }
 }
