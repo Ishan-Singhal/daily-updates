@@ -8039,5 +8039,90 @@
       }
     ],
     "accuracy": 0.0
+  },
+  "2026-12-18": {
+    "prediction_date": "2026-12-18",
+    "graded_date": "2026-12-19",
+    "trade_grades": [
+      {
+        "ticker": "USO",
+        "predicted": "buy",
+        "expected_move": "+1.50%",
+        "actual_move": "+0.17%",
+        "correct": true,
+        "graded_against": "2026-12-18",
+        "vs_spy": "-1.28%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "VGK",
+        "predicted": "short",
+        "expected_move": "-0.60%",
+        "actual_move": "+0.12%",
+        "correct": false,
+        "graded_against": "2026-12-18",
+        "vs_spy": "-1.33%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "INDA",
+        "predicted": "buy",
+        "expected_move": "+0.50%",
+        "actual_move": "+0.19%",
+        "correct": true,
+        "graded_against": "2026-12-18",
+        "vs_spy": "-1.26%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "EWS",
+        "predicted": "short",
+        "expected_move": "-0.60%",
+        "actual_move": "+0.76%",
+        "correct": false,
+        "graded_against": "2026-12-18",
+        "vs_spy": "-0.69%",
+        "beat_spy": true
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "predicted": "bullish",
+        "actual_move": "+0.90%",
+        "correct": true,
+        "graded_against": "2026-12-18",
+        "vs_spy": "-0.55%",
+        "beat_spy": false
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "predicted": "bullish",
+        "actual_move": "+1.40%",
+        "correct": true,
+        "graded_against": "2026-12-18",
+        "vs_spy": "-0.05%",
+        "beat_spy": false
+      }
+    ],
+    "total_correct": 4,
+    "total_calls": 6,
+    "pushes": 0,
+    "vetoed_grades": [
+      {
+        "sector": "Consumer Discretionary",
+        "etf": "XLY",
+        "predicted": "bearish",
+        "veto_reason": "The bearish call relies on vague macro headwinds (oil/rate tax) without a fresh ticker/sector-specific negative catalyst, conflicting with XLY's strong +2.53% pre-market rally.",
+        "actual_move": "+1.76%",
+        "correct": false,
+        "graded_against": "2026-12-18",
+        "vs_spy": "+0.30%",
+        "beat_spy": false
+      }
+    ],
+    "accuracy": 66.7
   }
 }

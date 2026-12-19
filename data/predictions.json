@@ -6165,6 +6165,73 @@
         "review_note": "The bearish call relies on vague macro headwinds (oil/rate tax) without a fresh ticker/sector-specific negative catalyst, conflicting with XLY's strong +2.53% pre-market rally."
       }
     ],
-    "date": "2026-12-18"
+    "date": "2026-12-18",
+    "graded": true
+  },
+  "2026-12-19": {
+    "trade_ideas": [
+      {
+        "ticker": "VST",
+        "direction": "Buy",
+        "raw": "1. VST - Buy at $140.85 - expected move +2.1% by close (target $143.81, stop $138.03) - New York Fed President Williams explicitly confirmed that soaring AI power consumption is generating aggregate demand inflation, while commercial Small Modular Reactor deployment delays redirect urgent data center power contracts to operational merchant fleets. With pre-market shares up only +0.7%, the market has not yet priced in this immediate reallocation of hyperscaler capital toward grid-ready merchant power producers.",
+        "expected_move_pct": 2.1,
+        "stated_entry": 140.85,
+        "price_at_call": 140.85
+      },
+      {
+        "ticker": "AMAT",
+        "direction": "Buy",
+        "raw": "2. AMAT - Buy at $329.12 - expected move +2.8% by close (target $338.34, stop $319.90) - Micron's formal commitment to its $100 billion mega-fab in New York secures immediate tool procurement for wafer fabrication equipment, while Commerce Secretary Lutnick's Senate testimony eliminates risks of arbitrary blanket export bans. Trading at just 16% of its 52-week range with an unreacted +0.3% pre-market gap, AMAT significantly discounts this fresh surge in multi-year equipment order visibility.",
+        "expected_move_pct": 2.8,
+        "stated_entry": 329.12,
+        "price_at_call": 329.12
+      },
+      {
+        "ticker": "TTWO",
+        "direction": "Short",
+        "raw": "3. TTWO - Short at $210.89 - expected move -2.3% by close (target $206.04, stop $215.74) - Hacker groups have achieved AI-assisted real-time PC emulation of Grand Theft Auto VI within two weeks of release, threatening to bypass Take-Two's critical 12-to-18-month console exclusivity window. With shares floating up +0.4% pre-market, equity pricing has completely ignored the imminent cannibalization of future full-price PC launch sales and long-term online microtransaction cash flows.",
+        "expected_move_pct": -2.3,
+        "stated_entry": 210.89,
+        "price_at_call": 210.89
+      },
+      {
+        "ticker": "MFG",
+        "direction": "Buy",
+        "raw": "4. MFG - Buy at $9.25 - expected move +1.6% by close (target $9.40, stop $9.11) - The Bank of Japan's decisive 7\u20132 vote to raise its policy rate to a 31-year high of 1.50% provides immediate, structural expansion to Japanese mega-banks' net interest margins. Trading at only 44% of its 52-week range and 3.3% below its 20-day moving average, MFG has ample room to run as domestic capital repatriates into Japanese financials.",
+        "expected_move_pct": 1.6,
+        "stated_entry": 9.25,
+        "price_at_call": 9.25
+      },
+      {
+        "ticker": "CRWD",
+        "direction": "Watch",
+        "raw": "5. CRWD - Watch at $258.49 - expected move +0.0% by close (target $258.49, stop $250.22) - Following two consecutive missed calls on CRWD and an extended +10.3% five-day run into 84% of its 52-week range, we downgrade the ticker to Watch to calibrate our discipline rather than chase momentum. While cybersecurity trading volume is elevated, the intraday risk-reward is currently balanced without a clear mispriced catalyst to exploit.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 258.49,
+        "price_at_call": 258.49
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Technology",
+        "etf": "XLK",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "direction": "Bullish"
+      }
+    ],
+    "reviewed_by": "gemini-3.8-flash",
+    "vetoed_sector_calls": [
+      {
+        "sector": "Healthcare",
+        "etf": "XLV",
+        "direction": "Bearish",
+        "review_note": "Healthcare has no catalyst in today's intelligence brief, violating the requirement for a specific, fresh negative catalyst on bearish calls."
+      }
+    ],
+    "date": "2026-12-19"
   }
 }
