@@ -6232,7 +6232,8 @@
         "review_note": "Healthcare has no catalyst in today's intelligence brief, violating the requirement for a specific, fresh negative catalyst on bearish calls."
       }
     ],
-    "date": "2026-12-19"
+    "date": "2026-12-19",
+    "graded": true
   },
   "2026-12-20": {
     "trade_ideas": [
@@ -6298,6 +6299,71 @@
         "review_note": "Lacks a fresh sector-wide negative catalyst, relying on narrow footwear cannibalization data and vague macro rate worries while XLY is trading up +2.0% pre-market."
       }
     ],
-    "date": "2026-12-20"
+    "date": "2026-12-20",
+    "graded": true
+  },
+  "2026-12-23": {
+    "trade_ideas": [
+      {
+        "ticker": "SMFG",
+        "direction": "Buy",
+        "raw": "1. SMFG - Buy at $21.96 - expected move +1.0% by close (target $22.18, stop $21.74) - The Bank of Japan\u2019s overnight rate hike to a 31-year high of 1.5% structurally widens net interest margins and profitability for Japanese megabanks. This monetary catalyst is completely unpriced in the US ADR, which sits flat (+0.0% pre-market gap) and offers an immediate opening mispricing to exploit.",
+        "expected_move_pct": 1.0,
+        "stated_entry": 21.96,
+        "price_at_call": 21.96
+      },
+      {
+        "ticker": "MSTR",
+        "direction": "Short",
+        "raw": "2. MSTR - Short at $60.50 - expected move -4.5% by close (target $57.78, stop $63.22) - MicroStrategy has gapped up +4.3% pre-market in direct defiance of Bitcoin falling -2.3% below $47,000 amid structural 4-year cycle fatigue. The market has temporarily detached the proxy from its underlying NAV, setting up an aggressive mean-reversion short once regular cash volume asserts reality.",
+        "expected_move_pct": -4.5,
+        "stated_entry": 60.5,
+        "price_at_call": 60.5
+      },
+      {
+        "ticker": "DE",
+        "direction": "Buy",
+        "raw": "3. DE - Buy at $637.00 - expected move +1.4% by close (target $645.92, stop $628.08) - President Trump is set to sign the comprehensive Farm Bill today, bolstering agricultural safety nets and locking in producer liquidity ahead of planting season. This direct fiscal catalyst is underpriced, as guaranteed farm liquidity reliably unfreezes deferred capital expenditures for premier agricultural machinery manufacturers.",
+        "expected_move_pct": 1.4,
+        "stated_entry": 637.0,
+        "price_at_call": 637.0
+      },
+      {
+        "ticker": "TLT",
+        "direction": "Short",
+        "raw": "4. TLT - Short at $79.68 - expected move -0.4% by close (target $79.36, stop $80.00) - Core PCE accelerated to a multi-year high of 3.8% YoY while the BOJ rate hike triggers Japanese institutional capital repatriation away from US debt, pushing the 10-year Treasury yield firmly above 5.02%. Long-duration paper has only modestly repriced in pre-market (-0.4%), leaving room for mechanical liquidation as terminal rate cut bets are erased.",
+        "expected_move_pct": -0.4,
+        "stated_entry": 79.68,
+        "price_at_call": 79.68
+      },
+      {
+        "ticker": "AMD",
+        "direction": "Watch",
+        "raw": "5. AMD - Watch at $477.48 - expected move +0.0% by close (target $477.48, stop $477.48) - Calibrating for recent losses in technology and semiconductors (AMAT, XLK), we downgrade AMD to Watch following President Trump\u2019s refusal to commit to signing AI export control legislation. While the -5.4% pre-market gap absorbs initial headline panic, binary regulatory risk removes any directional edge until concrete policy details emerge.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 477.48,
+        "price_at_call": 477.48
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Consumer Staples",
+        "etf": "XLP",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Healthcare",
+        "etf": "XLV",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Consumer Discretionary",
+        "etf": "XLY",
+        "direction": "Bearish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [],
+    "date": "2026-12-23"
   }
 }

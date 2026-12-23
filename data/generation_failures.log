@@ -24,3 +24,5 @@
 2026-12-21T14:23:28.958012  [analyze_news]  Error code: 503
 2026-12-21T14:30:12.965319  [generate_ai_watchlist]  Error code: 503
 2026-12-21T14:30:58.874441  [generate_ai_watchlist:fallback]  Error code: 503
+2026-12-23T12:07:50.664864  [analyze_news]  Error code: 503
+2026-12-23T12:14:17.789777  [score_sentiment]  Error code: 503
