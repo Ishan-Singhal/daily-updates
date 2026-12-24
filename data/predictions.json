@@ -6364,6 +6364,71 @@
     ],
     "reviewed_by": "gemini-3.6-flash",
     "vetoed_sector_calls": [],
-    "date": "2026-12-23"
+    "date": "2026-12-23",
+    "graded": true
+  },
+  "2026-12-24": {
+    "trade_ideas": [
+      {
+        "ticker": "BABA",
+        "direction": "Buy",
+        "raw": "1. BABA - Buy at $85.30 - expected move +1.3% by close (target $86.41, stop $84.19) - The official six-month U.S.-China trade truce extension through July 2027 completely removes the imminent tariff cliff tail-risk that has depressed Chinese ADR valuations. This is not yet priced in as BABA is lingering near its 52-week low (4th percentile) and barely budged in pre-market (+0.2%), providing an asymmetric entry for risk-premium compression.",
+        "expected_move_pct": 1.3,
+        "stated_entry": 85.3,
+        "price_at_call": 85.3
+      },
+      {
+        "ticker": "WFC",
+        "direction": "Buy",
+        "raw": "2. WFC - Buy at $79.75 - expected move +1.2% by close (target $80.71, stop $78.79) - Core PCE accelerating to a three-year peak of 3.8% YoY has forced the SOFR curve to price out 2027 rate cuts, cementing asset-sensitive net interest margins for large commercial banks. With WFC gapping just +0.4% and trading at a modest 27% 52-week position, the market has yet to reflect prolonged higher-for-longer asset yields on its balance sheet.",
+        "expected_move_pct": 1.2,
+        "stated_entry": 79.75,
+        "price_at_call": 79.75
+      },
+      {
+        "ticker": "TLT",
+        "direction": "Short",
+        "raw": "3. TLT - Short at $79.71 - expected move -0.4% by close (target $79.39, stop $80.03) - The hotter-than-expected Core PCE print (3.8% vs. 3.7% consensus) shatters soft-landing terminal rate expectations and anchors the 10-Year Treasury yield above 5.03%. TLT is down only -0.2% in pre-market, under-pricing the magnitude of systematic duration de-grossing required as rates desks adjust to multi-quarter services inflation stickiness.",
+        "expected_move_pct": -0.4,
+        "stated_entry": 79.71,
+        "price_at_call": 79.71
+      },
+      {
+        "ticker": "MSTR",
+        "direction": "Watch",
+        "raw": "4. MSTR - Watch at $65.79 - expected move +0.0% by close (target $65.79, stop $65.79) - Although Bitcoin has rallied +5.7% toward $50k, MSTR has already gapped up +7.1% pre-market, consuming nearly all of its typical 7.6% daily ATR. Adjusting for our recent wrong call shorting this name, we refuse to chase an overextended open or fade momentum into a high-beta crypto move.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 65.79,
+        "price_at_call": 65.79
+      },
+      {
+        "ticker": "CRWD",
+        "direction": "Watch",
+        "raw": "5. CRWD - Watch at $259.49 - expected move +0.0% by close (target $259.49, stop $259.49) - While weaponized AI exploits are elevating cybersecurity to mandatory defensive infrastructure, high-multiple growth software faces immediate multiple compression from today's Core PCE inflation shock. Having been burned twice recently on CRWD, disciplined capital preservation dictates standing aside until intraday multiple digestion stabilizes against higher yields.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 259.49,
+        "price_at_call": 259.49
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Healthcare",
+        "etf": "XLV",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Technology",
+        "etf": "XLK",
+        "direction": "Bearish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [],
+    "date": "2026-12-24"
   }
 }

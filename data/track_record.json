@@ -8284,5 +8284,68 @@
       }
     ],
     "accuracy": 100.0
+  },
+  "2026-12-23": {
+    "prediction_date": "2026-12-23",
+    "graded_date": "2026-12-24",
+    "trade_grades": [
+      {
+        "ticker": "SMFG",
+        "predicted": "buy",
+        "expected_move": "+1.00%",
+        "actual_move": "+0.45%",
+        "correct": true,
+        "graded_against": "2026-12-23",
+        "vs_spy": "-0.36%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "MSTR",
+        "predicted": "short",
+        "expected_move": "-4.50%",
+        "actual_move": "+0.84%",
+        "correct": false,
+        "graded_against": "2026-12-23",
+        "vs_spy": "+0.02%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "DE",
+        "predicted": "buy",
+        "expected_move": "+1.40%",
+        "actual_move": "+1.04%",
+        "correct": true,
+        "graded_against": "2026-12-23",
+        "vs_spy": "+0.23%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "TLT",
+        "predicted": "short",
+        "expected_move": "-0.40%",
+        "actual_move": "-0.11%",
+        "correct": true,
+        "graded_against": "2026-12-23",
+        "vs_spy": "-0.93%",
+        "beat_spy": true
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Healthcare",
+        "etf": "XLV",
+        "predicted": "bullish",
+        "actual_move": "+0.13%",
+        "correct": true,
+        "graded_against": "2026-12-23",
+        "vs_spy": "-0.68%",
+        "beat_spy": false
+      }
+    ],
+    "total_correct": 4,
+    "total_calls": 5,
+    "pushes": 2,
+    "vetoed_grades": [],
+    "accuracy": 80.0
   }
 }
