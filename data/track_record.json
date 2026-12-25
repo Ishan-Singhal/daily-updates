@@ -8347,5 +8347,68 @@
     "pushes": 2,
     "vetoed_grades": [],
     "accuracy": 80.0
+  },
+  "2026-12-24": {
+    "prediction_date": "2026-12-24",
+    "graded_date": "2026-12-25",
+    "trade_grades": [
+      {
+        "ticker": "BABA",
+        "predicted": "buy",
+        "expected_move": "+1.30%",
+        "actual_move": "-0.51%",
+        "correct": false,
+        "graded_against": "2026-12-24",
+        "vs_spy": "-1.00%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "TLT",
+        "predicted": "short",
+        "expected_move": "-0.40%",
+        "actual_move": "-0.24%",
+        "correct": true,
+        "graded_against": "2026-12-24",
+        "vs_spy": "-0.73%",
+        "beat_spy": true
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "predicted": "bullish",
+        "actual_move": "+0.57%",
+        "correct": true,
+        "graded_against": "2026-12-24",
+        "vs_spy": "+0.08%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Healthcare",
+        "etf": "XLV",
+        "predicted": "bullish",
+        "actual_move": "+0.54%",
+        "correct": true,
+        "graded_against": "2026-12-24",
+        "vs_spy": "+0.05%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Technology",
+        "etf": "XLK",
+        "predicted": "bearish",
+        "actual_move": "+0.34%",
+        "correct": false,
+        "graded_against": "2026-12-24",
+        "vs_spy": "-0.15%",
+        "beat_spy": true
+      }
+    ],
+    "total_correct": 3,
+    "total_calls": 5,
+    "pushes": 1,
+    "vetoed_grades": [],
+    "accuracy": 60.0
   }
 }

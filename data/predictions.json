@@ -6429,6 +6429,73 @@
     ],
     "reviewed_by": "gemini-3.6-flash",
     "vetoed_sector_calls": [],
-    "date": "2026-12-24"
+    "date": "2026-12-24",
+    "graded": true
+  },
+  "2026-12-25": {
+    "trade_ideas": [
+      {
+        "ticker": "SLB",
+        "direction": "Watch",
+        "raw": "1. SLB - Buy at $47.55 - expected move +1.4% by close (target $48.22, stop $46.88) - Four Saudi energy consortia signed binding agreements in Damascus to reconstruct Syrian oil and gas infrastructure, opening an immediate, lucrative contract pipeline for premier Middle East service providers. SLB\u2019s dominant operational footprint in regional energy services positions it to capture these multi-year awards directly, an expansion not yet factored into its current valuation.",
+        "expected_move_pct": 1.4,
+        "stated_entry": 47.55,
+        "price_at_call": 47.55,
+        "review_note": "The Saudi infrastructure catalyst was already public overnight and SLB has already gapped up +1.1% pre-market, pricing in the immediate news before the open.",
+        "original_direction": "Buy"
+      },
+      {
+        "ticker": "CRWD",
+        "direction": "Buy",
+        "raw": "2. CRWD - Buy at $259.50 - expected move +2.4% by close (target $265.73, stop $253.27) - The severe 12-day infrastructure outage at Principal Financial caused by weaponized agentic AI attacks is triggering emergency CISO budget reallocations across enterprise balance sheets. With the shares flat pre-market, investors are mispricing this development as an isolated IT disruption rather than an immediate catalyst for mandated AI-native cyber defense spending.",
+        "expected_move_pct": 2.4,
+        "stated_entry": 259.5,
+        "price_at_call": 259.5
+      },
+      {
+        "ticker": "LNG",
+        "direction": "Buy",
+        "raw": "3. LNG - Buy at $314.60 - expected move +1.2% by close (target $318.38, stop $310.82) - Regulatory bottlenecks and local safety opposition are stalling Japan's nuclear fleet restart schedule under its new clean energy mandate, forcing regional utilities back into the spot market for North American baseload LNG. Cheniere is positioned to capture immediate Pacific cargo premiums as domestic export capacity runs at full utilization to fill the Asian power generation gap.",
+        "expected_move_pct": 1.2,
+        "stated_entry": 314.6,
+        "price_at_call": 314.6
+      },
+      {
+        "ticker": "COPX",
+        "direction": "Short",
+        "raw": "4. COPX - Short at $61.00 - expected move -1.3% by close (target $60.21, stop $61.79) - Benchmark Chinese 10-year sovereign bond yields collapsing to an all-time low of 1.50% confirms deepening domestic balance-sheet deflation and frozen industrial credit demand. Western markets have not yet priced in the severe drag this structural Chinese industrial contraction exerts on physical copper consumption and mining margins today.",
+        "expected_move_pct": -1.3,
+        "stated_entry": 61.0,
+        "price_at_call": 61.0
+      },
+      {
+        "ticker": "MSTR",
+        "direction": "Watch",
+        "raw": "5. MSTR - Watch at $64.98 - expected move +0.0% by close (target $64.98, stop $64.98) - Following our recent unprofitable short call, we downgrade MSTR to Watch as UAE sovereign wealth divestment from political crypto platforms collides with Bitcoin's underlying price stability. Conflicting liquidity currents between elevated short interest and sovereign capital withdrawal offer no clear, asymmetric directional edge at today's open.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 64.98,
+        "price_at_call": 64.98
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Materials",
+        "etf": "XLB",
+        "direction": "Bearish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [],
+    "date": "2026-12-25"
   }
 }
