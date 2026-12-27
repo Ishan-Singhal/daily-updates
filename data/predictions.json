@@ -6537,5 +6537,69 @@
     "reviewed_by": "gemini-3.6-flash",
     "vetoed_sector_calls": [],
     "date": "2026-12-26"
+  },
+  "2026-12-27": {
+    "trade_ideas": [
+      {
+        "ticker": "XOM",
+        "direction": "Buy",
+        "raw": "1. XOM - Buy at $160.03 - expected move +1.0% by close (target $161.63, stop $158.43) - ExxonMobil's execution of landmark Iraqi megafield contracts (Majnoon field) secures low-cost reserve production under $10/bbl. The market is currently distracted by minor overnight crude fluctuations and has not yet priced in this major structural cash flow catalyst.",
+        "expected_move_pct": 1.0,
+        "stated_entry": 160.03,
+        "price_at_call": 160.03
+      },
+      {
+        "ticker": "TGT",
+        "direction": "Short",
+        "raw": "2. TGT - Short at $157.88 - expected move -1.5% by close (target $155.51, stop $160.25) - Weak late-holiday retail sales volume forces aggressive Q1 inventory markdowns that will severely compress gross margins. Discretionary consumer spending fatigue is deteriorating faster than sell-side consensus currently models.",
+        "expected_move_pct": -1.5,
+        "stated_entry": 157.88,
+        "price_at_call": 157.88
+      },
+      {
+        "ticker": "RTX",
+        "direction": "Buy",
+        "raw": "3. RTX - Buy at $211.38 - expected move +0.9% by close (target $213.28, stop $209.48) - Naval warship deployment near Cuba alongside accelerating Iranian nuclear enrichment triggers immediate defense procurement and risk-hedging demand. Expanding multi-front geopolitical friction creates a catalyst for defense hardware outperformance that is not fully reflected in index futures.",
+        "expected_move_pct": 0.9,
+        "stated_entry": 211.38,
+        "price_at_call": 211.38
+      },
+      {
+        "ticker": "CRWD",
+        "direction": "Buy",
+        "raw": "4. CRWD - Buy at $259.50 - expected move +2.0% by close (target $264.69, stop $254.31) - Heightened threat reports of agentic AI cyberattacks on payment settlement networks are driving urgent enterprise cybersecurity budget prioritization. Calibrating for our recent broad tech misses, pure-play cybersecurity remains uniquely insulated from general corporate software spend cuts.",
+        "expected_move_pct": 2.0,
+        "stated_entry": 259.5,
+        "price_at_call": 259.5
+      },
+      {
+        "ticker": "MSTR",
+        "direction": "Watch",
+        "raw": "5. MSTR - Watch at $64.98 - expected move +0.0% by close (target $64.98, stop $64.98) - Adjusting after our recent unsuccessful short recommendation, we move MSTR to watch status as pre-market profit-taking (-1.4%) conflicts with Bitcoin rising above $49.9k. We require opening institutional volume confirmation before taking another directional stance on high-beta crypto proxies.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 64.98,
+        "price_at_call": 64.98
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Consumer Discretionary",
+        "etf": "XLY",
+        "direction": "Bearish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [],
+    "date": "2026-12-27"
   }
 }
