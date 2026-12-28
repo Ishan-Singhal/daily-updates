@@ -6601,5 +6601,71 @@
     "reviewed_by": "gemini-3.6-flash",
     "vetoed_sector_calls": [],
     "date": "2026-12-27"
+  },
+  "2026-12-28": {
+    "trade_ideas": [
+      {
+        "ticker": "FRO",
+        "direction": "Buy",
+        "raw": "1. FRO - Buy at $52.09 - expected move +2.2% by close (target $53.24, stop $50.94) - The November U.S. goods trade deficit blew out to a record $162.7B due to a severe tanker bottleneck that is trapping Gulf Coast crude and driving VLCC day-rates to extreme highs. Despite a modest +1.5% pre-market gap, the market has not yet priced in the immense spot fixture cash-flow windfall that Frontline will capture as cross-basin spreads widen today.",
+        "expected_move_pct": 2.2,
+        "stated_entry": 52.09,
+        "price_at_call": 52.09
+      },
+      {
+        "ticker": "YPF",
+        "direction": "Buy",
+        "raw": "2. YPF - Buy at $37.75 - expected move +1.8% by close (target $38.43, stop $37.07) - YPF, Eni, and XRG officially reached a Final Investment Decision on the landmark $51B Argentina LNG megaproject, securing foreign balance-sheet backing to monetize the Vaca Muerta basin under the RIGI framework. With the stock gapping down -0.1% pre-market, institutional order flow has not yet reflected this multi-billion-dollar de-risking event.",
+        "expected_move_pct": 1.8,
+        "stated_entry": 37.75,
+        "price_at_call": 37.75
+      },
+      {
+        "ticker": "LMT",
+        "direction": "Buy",
+        "raw": "3. LMT - Buy at $623.61 - expected move +1.0% by close (target $629.85, stop $617.37) - Overnight U.S. precision strikes against Cuban missile and drone installations inject an immediate geopolitical bid into premier missile defense and surveillance defense contractors. Down -0.2% pre-market alongside equity index futures, Lockheed has not yet absorbed the immediate operational replenishment and readiness premium triggered by direct military action 90 miles off the U.S. coast.",
+        "expected_move_pct": 1.0,
+        "stated_entry": 623.61,
+        "price_at_call": 623.61
+      },
+      {
+        "ticker": "TLT",
+        "direction": "Short",
+        "raw": "4. TLT - Short at $79.77 - expected move -0.4% by close (target $79.45, stop $80.09) - November Core PCE reaccelerated to a three-year high of 3.8% annualized, completely invalidating early 2027 Fed rate-cut expectations while Trump's attacks on Fed independence inject institutional risk premium into long-term yields. Trading up +0.1% pre-market, Treasury pricing has not yet adjusted to the benchmark yield spike that will unfold during regular cash market trading.",
+        "expected_move_pct": -0.4,
+        "stated_entry": 79.77,
+        "price_at_call": 79.77
+      },
+      {
+        "ticker": "JBLU",
+        "direction": "Watch",
+        "raw": "5. JBLU - Watch at $3.31 - expected move 0.0% by close (target $3.31, stop $3.10) - The FAA's immediate closure of Cuban airspace forces fuel-inefficient rerouting on Caribbean corridors, driving acute operational disruption for regional carriers during peak travel season. However, JBLU's -5.3% pre-market plunge already discounts over 80% of its 6.4% daily ATR, rendering fresh short exposure asymmetric to the downside and warranting a sidelines Watch stance.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 3.31,
+        "price_at_call": 3.31
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Industrials",
+        "etf": "XLI",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "direction": "Bullish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [
+      {
+        "sector": "Consumer Discretionary",
+        "etf": "XLY",
+        "direction": "Bearish",
+        "review_note": "Bearish sector call relies on broad macro rate concerns rather than a specific sector-level negative catalyst, risking underperformance given a 40% historical bearish accuracy."
+      }
+    ],
+    "date": "2026-12-28"
   }
 }
