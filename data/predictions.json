@@ -6496,7 +6496,8 @@
     ],
     "reviewed_by": "gemini-3.6-flash",
     "vetoed_sector_calls": [],
-    "date": "2026-12-25"
+    "date": "2026-12-25",
+    "graded": true
   },
   "2026-12-26": {
     "trade_ideas": [
@@ -6536,7 +6537,8 @@
     "sector_calls": [],
     "reviewed_by": "gemini-3.6-flash",
     "vetoed_sector_calls": [],
-    "date": "2026-12-26"
+    "date": "2026-12-26",
+    "graded": true
   },
   "2026-12-27": {
     "trade_ideas": [
@@ -6600,7 +6602,8 @@
     ],
     "reviewed_by": "gemini-3.6-flash",
     "vetoed_sector_calls": [],
-    "date": "2026-12-27"
+    "date": "2026-12-27",
+    "graded": true
   },
   "2026-12-28": {
     "trade_ideas": [
@@ -6666,6 +6669,73 @@
         "review_note": "Bearish sector call relies on broad macro rate concerns rather than a specific sector-level negative catalyst, risking underperformance given a 40% historical bearish accuracy."
       }
     ],
-    "date": "2026-12-28"
+    "date": "2026-12-28",
+    "graded": true
+  },
+  "2026-12-29": {
+    "trade_ideas": [
+      {
+        "ticker": "CRWD",
+        "direction": "Buy",
+        "raw": "1. CRWD - Buy at $262.62 - expected move +2.2% by close (target $268.40, stop $256.58) - The overnight disclosure of Google's Gemini source code exfiltration is a forced-buying catalyst for enterprise cybersecurity as CISOs urgently reallocate capital to Identity Threat Detection and Response (ITDR). Gapping up just +1.3%, the market has not yet priced in the non-discretionary software spend pipeline shifting directly toward pure-play platform leaders today.",
+        "expected_move_pct": 2.2,
+        "stated_entry": 262.62,
+        "price_at_call": 262.62
+      },
+      {
+        "ticker": "ZIM",
+        "direction": "Buy",
+        "raw": "2. ZIM - Buy at $33.96 - expected move +1.0% by close (target $34.30, stop $33.65) - Overnight U.S. strikes on Cuban military facilities and naval enforcement of the Strait of Hormuz create an immediate spike in war-risk insurance premiums and maritime freight charter rates. With the stock opening up only +1.1%, spot container pricing power is not fully reflected in early trading.",
+        "expected_move_pct": 1.0,
+        "stated_entry": 33.96,
+        "price_at_call": 33.96
+      },
+      {
+        "ticker": "SBUX",
+        "direction": "Buy",
+        "raw": "3. SBUX - Buy at $108.06 - expected move +1.1% by close (target $109.25, stop $106.98) - The rollout of high-margin breakfast items beginning Jan 4 directly tackles store-level margin recovery by expanding food attach rates by an estimated 40\u201360 bps. Sitting virtually flat in pre-market (+0.2%), the market is treating Brian Niccol\u2019s menu execution as a non-event rather than pricing in immediate ticket accretion.",
+        "expected_move_pct": 1.1,
+        "stated_entry": 108.06,
+        "price_at_call": 108.06
+      },
+      {
+        "ticker": "XOM",
+        "direction": "Buy",
+        "raw": "4. XOM - Buy at $163.12 - expected move +1.0% by close (target $164.75, stop $161.49) - Escalating geopolitical confrontation in critical Middle Eastern waterways provides strong structural tailwinds and defensive rotation into liquid, mega-cap energy producers. With only a +1.1% gap, institutional capital seeking cash-flow safety amid surging Treasury yields will continue accumulating upstream supermajors throughout the day.",
+        "expected_move_pct": 1.0,
+        "stated_entry": 163.12,
+        "price_at_call": 163.12
+      },
+      {
+        "ticker": "GOOGL",
+        "direction": "Watch",
+        "raw": "5. GOOGL - Watch at $285.58 - expected move -1.4% by close (target $281.58, stop $289.58) - While the Gemini 4 model code theft and the announced February 9 Congressional AI testimony are negative headlines, the -1.6% gap down already prices in the initial shock. Given our track record of underperforming on bearish tech calls, we downgrade GOOGL to Watch to observe whether institutional buyers defend key moving average support rather than shorting into the open.",
+        "expected_move_pct": -1.4,
+        "stated_entry": 285.58,
+        "price_at_call": 285.58
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Healthcare",
+        "etf": "XLV",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "direction": "Bullish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [
+      {
+        "sector": "Real Estate",
+        "etf": "XLRE",
+        "direction": "Bearish",
+        "review_note": "Real Estate is a top losing sector on our track record and this bearish call relies on general macro yield pressure rather than a fresh sector-specific catalyst."
+      }
+    ],
+    "date": "2026-12-29"
   }
 }
