@@ -8624,5 +8624,80 @@
       }
     ],
     "accuracy": 66.7
+  },
+  "2026-12-29": {
+    "prediction_date": "2026-12-29",
+    "graded_date": "2026-12-30",
+    "trade_grades": [
+      {
+        "ticker": "CRWD",
+        "predicted": "buy",
+        "expected_move": "+2.20%",
+        "actual_move": "-0.30%",
+        "correct": false,
+        "graded_against": "2026-12-29",
+        "vs_spy": "-0.11%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "ZIM",
+        "predicted": "buy",
+        "expected_move": "+1.00%",
+        "actual_move": "+0.50%",
+        "correct": true,
+        "graded_against": "2026-12-29",
+        "vs_spy": "+0.69%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "XOM",
+        "predicted": "buy",
+        "expected_move": "+1.00%",
+        "actual_move": "+0.51%",
+        "correct": true,
+        "graded_against": "2026-12-29",
+        "vs_spy": "+0.70%",
+        "beat_spy": true
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Healthcare",
+        "etf": "XLV",
+        "predicted": "bullish",
+        "actual_move": "+0.29%",
+        "correct": true,
+        "graded_against": "2026-12-29",
+        "vs_spy": "+0.48%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "predicted": "bullish",
+        "actual_move": "+0.85%",
+        "correct": true,
+        "graded_against": "2026-12-29",
+        "vs_spy": "+1.04%",
+        "beat_spy": true
+      }
+    ],
+    "total_correct": 4,
+    "total_calls": 5,
+    "pushes": 1,
+    "vetoed_grades": [
+      {
+        "sector": "Real Estate",
+        "etf": "XLRE",
+        "predicted": "bearish",
+        "veto_reason": "Real Estate is a top losing sector on our track record and this bearish call relies on general macro yield pressure rather than a fresh sector-specific catalyst.",
+        "actual_move": "-0.60%",
+        "correct": true,
+        "graded_against": "2026-12-29",
+        "vs_spy": "-0.41%",
+        "beat_spy": true
+      }
+    ],
+    "accuracy": 80.0
   }
 }

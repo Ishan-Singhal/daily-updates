@@ -1,0 +1,183 @@
+==================================================
+  DAILY MARKET BRIEF - Wednesday, December 30, 2026 05:20 PM
+  Powered by Gemini 3.8 Flash
+==================================================
+
+📊 SCORECARD
+
+  Grading 2026-12-29's calls:
+  ✅ Accuracy: 80.0% (4/5 correct)
+  ❌ CRWD: called BUY, moved -0.30% (vs SPY -0.11%)
+  ✅ ZIM: called BUY, moved +0.50% (vs SPY +0.69%)
+  ✅ XOM: called BUY, moved +0.51% (vs SPY +0.70%)
+  ✅ Healthcare (XLV): called BULLISH, moved +0.29%
+  ✅ Energy (XLE): called BULLISH, moved +0.85%
+  💸 missed winner: Real Estate (XLRE) BEARISH (vetoed), moved -0.60%
+
+  Supervisor, last 23 reviewed days: kept calls 56.0% (61/109) vs vetoed calls 66.7% (14/21)
+  (the supervisor is helping if vetoed calls score LOWER than kept calls)
+
+🌍 FUTURES & OVERNIGHT
+  S&P Futures: unavailable
+  Nasdaq Futures: unavailable
+  Dow Futures: unavailable
+  Crude Oil: unavailable
+  Gold: unavailable
+  Bitcoin: 49,762 (+3.61%)
+  10Y Treasury: 5.056% (-0.008)
+
+🔄 SECTOR ROTATION
+  ⬆ Industrials: -0.46%
+  ⬆ Tech: -0.55%
+  ⬆ Consumer Disc: -0.62%
+  ⬇ Utilities: -1.29%
+  ⬇ Real Estate: -1.35%
+  ⬇ Consumer Staples: -1.39%
+
+🔥 BIGGEST MOVERS
+  ⬆ PLTR: $212.92 (+2.64%)
+  ⬇ NVDA: $136.67 (-2.18%)
+  ⬇ META: $705.19 (-1.98%)
+  ⬆ TSLA: $387.54 (+1.15%)
+  ⬇ AAPL: $339.98 (-0.81%)
+
+📈 MARKETS
+  S&P 500: 7,331.44 (-0.84%)
+  Dow: 49,962.51 (-0.97%)
+  Nasdaq: 24,729.82 (-0.83%)
+  VIX: 16.82 (+8.17%)
+
+Market Headlines:
+  - Stock Market Today: Nasdaq Edges Up Ahead of Fed Minutes - WSJ
+  - Meta AI chief Alexandr Wang’s provocative remarks set off an online firestorm - Business Insider
+  - Kering CEO apologizes for saying Gucci’s biggest spenders were milked ‘like cows’ - ABC News - Breaking News, Latest News and Videos
+
+🎯 TODAY'S STOCK WATCHLIST
+Unusual Activity:
+  *** NET $417.01 - +4.9% up | 2.0x avg vol | +5.5% over 5d
+  *** DDOG $202.44 - +3.8% up | 1.9x avg vol
+  *** COIN $93.30 - -3.2% down | -5.0% over 5d
+  *** CRWD $272.10 - +3.4% up | +5.8% over 5d
+  *** LCID $2.69 - -4.6% down | -5.9% over 5d
+  *** MARA $4.47 - -5.7% down | -6.3% over 5d
+
+Key Levels:
+  PLTR $212.92 - near 52w HIGH (-1.5%)
+  NET $417.01 - near 52w HIGH (-2.6%)
+  PANW $522.92 - near 52w HIGH (-2.4%)
+  GS $803.22 - near 52w LOW (+4.6%)
+  V $443.11 - near 52w HIGH (-1.2%)
+
+🪙 CRYPTO
+  BTC: $49,758 (+3.60%)
+  ETH: $1,583 (+3.06%)
+  SOL: $60.0100 (+1.21%)
+  XRP: $0.7536 (+0.53%)
+  DOGE: $0.0467 (+1.06%)
+
+Crypto Movers:
+  *** NEAR $2.5601 - +12.4% up | +13.8% over 5d
+  *** AAVE $96.0000 - +6.0% up
+  ** ARB $0.0006 - 5.0x avg vol
+
+==================================================
+  🧠 AI MARKET ANALYSIS (Gemini 3.8 Flash)
+==================================================
+  Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show
+    Signal: Bullish | Sectors: tech, finance, defense
+
+  Restaurant bankruptcies hit record high in 2026
+    Signal: Bullish | Sectors: tech, finance
+
+  This tiny Asian country is set to be the first to fly tourists in air taxis
+    Signal: Bearish | Sectors: tech, defense
+
+  Google says the Gemini hack was material. It hasn’t said why
+    Signal: Neutral | Sectors: tech, finance, defense
+
+  Prediction market traders are split on rate outlook for 2027
+    Signal: Neutral | Sectors: tech, finance
+
+  2026 was a pivotal year for prediction markets. What awaits them in 2027
+    Signal: Bullish | Sectors: tech
+
+  From AI bets to oil shocks: Turbulent 2026 in six charts
+    Signal: Bullish | Sectors: tech, energy
+
+  From a Kospi boom to K-pop AI: How the technology reshaped South Korea in 2026
+    Signal: Bullish | Sectors: tech, finance, defense
+
+  Core inflation accelerated to a three-year high, Fed’s preferred measure shows
+    Signal: Bullish | Sectors: tech, finance, energy, defense
+
+  Japan’s megabanks are betting billions on India’s credit boom
+    Signal: Bullish | Sectors: tech, finance
+
+  China's record-low bond yields are stoking worries of a Japan-style stagnation
+    Signal: Bullish | Sectors: tech, finance
+
+  How Trump is wielding Venezuela's oil to push for regime change in Cuba
+    Signal: Bearish | Sectors: tech, finance, energy, defense
+
+  China’s Diesel Exports Set for 40% Jump in January
+    Signal: Bearish | Sectors: tech, energy
+
+  China Challenges U.S. AI Dominance With New Global Organization
+    Signal: Neutral | Sectors: tech, finance
+
+  Russia's Biggest Arctic LNG Plant Slows Before EU Ban
+    Signal: Neutral | Sectors: tech, finance, energy
+
+
+==================================================
+  🎯 AI ACTION PLAN (Gemini 3.8 Flash)
+==================================================
+TOP PLAYS TODAY:
+1. XOM - Buy at $161.81 - expected move +1.0% by close (target $163.43, stop $160.19) - Today's acceleration in core inflation to a three-year high, combined with European sanctions triggering an Arctic LNG plant slowdown, provides an immediate catalyst for capital rotation into integrated energy. With XOM dipping 0.6% pre-market alongside broad equity index weakness, the market has not yet priced in the sector's cash-flow resilience under a higher-for-longer rate regime.
+2. MSTR - Buy at $64.21 - expected move +3.2% by close (target $66.26, stop $61.96) - Bitcoin's overnight 3.6% rally toward the pivotal $50,000 threshold provides a high-beta intraday tailwind for corporate digital asset treasuries. Sitting deep in its 52-week range (8th percentile), the stock's +2.6% pre-market gap leaves substantial runway relative to its typical 7.1% ATR.
+3. MSFT - Buy at $461.83 - expected move +1.2% by close (target $467.37, stop $455.83) - Google's disclosure this morning of a material security breach in Gemini creates an immediate competitive flight to safety for enterprise AI workflows toward Azure and Microsoft's commercial stack. Trading flat pre-market (-0.0% gap), MSFT has not priced in this enterprise AI vendor reallocation while the broader tape obsesses over macro rates.
+4. CRWD - Watch at $275.36 - expected move +0.0% by close (target $275.36, stop $269.58) - While Google's Gemini breach reinforces the structural necessity of enterprise endpoint protection, CRWD's +4.6% pre-market gap already exceeds its typical 4.2% daily ATR near 52-week highs. Having taken two consecutive losses on CRWD, we respect our risk calibration and downgrade to Watch to avoid buying into opening gap exhaustion.
+5. TGT - Watch at $158.60 - expected move +0.0% by close (target $158.60, stop $153.84) - Today's report of record consumer bankruptcies in dining highlights selective wallet spending, but discounters frequently benefit from middle-class trade-down volume. After two recent wrong calls attempting to short TGT into resilient bounces, we downgrade to Watch rather than chasing a -2.1% pre-market gap that already prices in consumer headwinds.
+
+SECTOR ROTATION PLAYS:
+  OVERWEIGHT: Energy (XLE), Healthcare (XLV) - Accelerating core inflation prints and EU bans curbing Russian Arctic LNG output favor capital reallocation to cash-generative energy producers, while healthcare offers non-cyclical balance sheet safety as 10-year yields hold stubbornly above 5.05%.
+  UNDERWEIGHT: Utilities (XLU) - Bond-proxy utilities face direct multiple compression and debt-refinancing friction following hawkish Fed minutes and a 10-year Treasury yield anchored north of 5.05%.
+
+RISK LEVEL TODAY: High
+KEY RISK: The 10-Year Treasury yield breaking decisively above 5.10% following the 3-year high core inflation print, triggering indiscriminate cross-asset liquidations and multiple compression that overpower equity-specific catalysts.
+
+CONTRARIAN TAKE: The market is treating Google's material Gemini hack as an industry-wide headwind for AI sentiment, but enterprise demand is inelastic; this event will accelerate corporate cybersecurity spending and drive enterprise contract migration toward closed, secure ecosystems rather than stalling AI adoption.
+
+🛡️ SUPERVISOR REVIEW (gemini-3.6-flash)
+  ❌ VETOED MSFT Buy: Extrapolating Google's unexplained Gemini hack into an immediate enterprise migration to Azure invents an unverified catalyst in a historically loss-prone sector (Tech).
+  ❌ VETOED Utilities Bearish: Bearish stance on Utilities relies on general macro rate worries rather than a specific, fresh negative catalyst.
+  Note: The plan's main weakness is using unverified narrative leaps (claiming Google's hack forces Azure migration) to force a long Tech trade despite recent sector losses, alongside taking a macro-based short call on Utilities without a stock- or sector-specific catalyst.
+
+📐 QUANT MODEL: market-neutral ranking of ~110 large caps
+  Expected return vs the market, today (open to close):
+    Strongest: LCID +0.19%, MU +0.16%, LRCX +0.14%, MARA +0.12%, NVDA +0.12%, INTC +0.11%
+    Weakest:   MRNA -0.15%, NET -0.08%, NOW -0.07%, CRWD -0.07%, SNOW -0.06%, MSTR -0.06%
+
+  Track record, out of sample (each day predicted only from earlier data):
+    all 540 days         IC +0.017 (t=+2.0, >0 on 53% of days) | top-vs-bottom 20%: +0.027%/day gross, -0.093%/day after costs, Sharpe -1.3
+    last 60 days         IC +0.028 (t=+1.2, >0 on 50% of days) | top-vs-bottom 20%: +0.090%/day gross, -0.030%/day after costs, Sharpe -0.5
+    1-day reversal only  IC -0.007 (t=-0.9, >0 on 48% of days) | top-vs-bottom 20%: -0.023%/day gross, -0.143%/day after costs, Sharpe -2.1
+    (IC = how well the ranking matches reality; around +0.02 with t > 2.5 is a real, tradable edge. Costs assume 3bp per trade.)
+  News-sentiment add-on: collecting data (15/20 trading days).
+  What's driving it now: intraday trend (20d) +, overnight trend (20d) -, overnight gap -, 1-week return -, 3-month return +
+  Status: SHADOW: not used by the AI plan until IC t-stat >= 2.5, recent IC > 0 and positive after-cost returns.
+
+📅 EARNINGS & EVENTS
+  No major earnings today
+
+Economic Calendar:
+  - How to Read US Payrolls, CPI and GDP
+  - Steady US Job Growth Set to Keep the Fed’s Focus on Inflation
+  - Economic calendar: US Manufacturing ISM and JOLTS data in focus
+  - AUD/USD Bears Tighten Their Grip Into AU Jobs, RBA Minutes
+
+☀️ WEATHER - Round Rock
+  Clear sky, 63F (feels 61F)
+  High 65F / Low 61F | Humidity 56%
+
+==================================================

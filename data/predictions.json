@@ -6736,6 +6736,75 @@
         "review_note": "Real Estate is a top losing sector on our track record and this bearish call relies on general macro yield pressure rather than a fresh sector-specific catalyst."
       }
     ],
-    "date": "2026-12-29"
+    "date": "2026-12-29",
+    "graded": true
+  },
+  "2026-12-30": {
+    "trade_ideas": [
+      {
+        "ticker": "XOM",
+        "direction": "Buy",
+        "raw": "1. XOM - Buy at $161.81 - expected move +1.0% by close (target $163.43, stop $160.19) - Today's acceleration in core inflation to a three-year high, combined with European sanctions triggering an Arctic LNG plant slowdown, provides an immediate catalyst for capital rotation into integrated energy. With XOM dipping 0.6% pre-market alongside broad equity index weakness, the market has not yet priced in the sector's cash-flow resilience under a higher-for-longer rate regime.",
+        "expected_move_pct": 1.0,
+        "stated_entry": 161.81,
+        "price_at_call": 161.81
+      },
+      {
+        "ticker": "MSTR",
+        "direction": "Buy",
+        "raw": "2. MSTR - Buy at $64.21 - expected move +3.2% by close (target $66.26, stop $61.96) - Bitcoin's overnight 3.6% rally toward the pivotal $50,000 threshold provides a high-beta intraday tailwind for corporate digital asset treasuries. Sitting deep in its 52-week range (8th percentile), the stock's +2.6% pre-market gap leaves substantial runway relative to its typical 7.1% ATR.",
+        "expected_move_pct": 3.2,
+        "stated_entry": 64.21,
+        "price_at_call": 64.21
+      },
+      {
+        "ticker": "MSFT",
+        "direction": "Watch",
+        "raw": "3. MSFT - Buy at $461.83 - expected move +1.2% by close (target $467.37, stop $455.83) - Google's disclosure this morning of a material security breach in Gemini creates an immediate competitive flight to safety for enterprise AI workflows toward Azure and Microsoft's commercial stack. Trading flat pre-market (-0.0% gap), MSFT has not priced in this enterprise AI vendor reallocation while the broader tape obsesses over macro rates.",
+        "expected_move_pct": 1.2,
+        "stated_entry": 461.83,
+        "price_at_call": 461.83,
+        "review_note": "Extrapolating Google's unexplained Gemini hack into an immediate enterprise migration to Azure invents an unverified catalyst in a historically loss-prone sector (Tech).",
+        "original_direction": "Buy"
+      },
+      {
+        "ticker": "CRWD",
+        "direction": "Watch",
+        "raw": "4. CRWD - Watch at $275.36 - expected move +0.0% by close (target $275.36, stop $269.58) - While Google's Gemini breach reinforces the structural necessity of enterprise endpoint protection, CRWD's +4.6% pre-market gap already exceeds its typical 4.2% daily ATR near 52-week highs. Having taken two consecutive losses on CRWD, we respect our risk calibration and downgrade to Watch to avoid buying into opening gap exhaustion.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 275.36,
+        "price_at_call": 275.36
+      },
+      {
+        "ticker": "TGT",
+        "direction": "Watch",
+        "raw": "5. TGT - Watch at $158.60 - expected move +0.0% by close (target $158.60, stop $153.84) - Today's report of record consumer bankruptcies in dining highlights selective wallet spending, but discounters frequently benefit from middle-class trade-down volume. After two recent wrong calls attempting to short TGT into resilient bounces, we downgrade to Watch rather than chasing a -2.1% pre-market gap that already prices in consumer headwinds.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 158.6,
+        "price_at_call": 158.6
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Healthcare",
+        "etf": "XLV",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "direction": "Bullish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [
+      {
+        "sector": "Utilities",
+        "etf": "XLU",
+        "direction": "Bearish",
+        "review_note": "Bearish stance on Utilities relies on general macro rate worries rather than a specific, fresh negative catalyst."
+      }
+    ],
+    "date": "2026-12-30"
   }
 }
