@@ -6805,6 +6805,71 @@
         "review_note": "Bearish stance on Utilities relies on general macro rate worries rather than a specific, fresh negative catalyst."
       }
     ],
-    "date": "2026-12-30"
+    "date": "2026-12-30",
+    "graded": true
+  },
+  "2026-12-31": {
+    "trade_ideas": [
+      {
+        "ticker": "OXY",
+        "direction": "Buy",
+        "raw": "1. OXY - Buy at $53.12 - expected move +1.2% by close (target $53.76, stop $52.51) - Brent crude surged 6.7% toward $90 on reports of imminent U.S. strikes on Iranian facilities, yet upstream pure-play OXY has lagged with only a +0.5% pre-market gap. With heavy unhedged Permian leverage, institutional volume will drive an intraday catch-up move as physical crude risk premia are priced in.",
+        "expected_move_pct": 1.2,
+        "stated_entry": 53.12,
+        "price_at_call": 53.12
+      },
+      {
+        "ticker": "FRO",
+        "direction": "Buy",
+        "raw": "2. FRO - Buy at $54.86 - expected move +2.0% by close (target $55.96, stop $53.79) - Imminent Middle East kinetic escalation threatens Strait of Hormuz transit, triggering an immediate spike in tanker spot charter rates and extended routing. Frontline's modest +1.5% pre-market gap leaves substantial upside relative to its 3.9% ATR as shipping desks repricing war-risk premiums enter the tape.",
+        "expected_move_pct": 2.0,
+        "stated_entry": 54.86,
+        "price_at_call": 54.86
+      },
+      {
+        "ticker": "COP",
+        "direction": "Buy",
+        "raw": "3. COP - Buy at $138.77 - expected move +1.1% by close (target $140.30, stop $137.24) - Front-month crude breaking violently past $81 WTI generates immediate day-one free cash flow expansion for premier exploration and production balance sheets. ConocoPhillips is essentially flat pre-market (+0.3% gap), offering an asymmetric entry before generalist equity allocators rotate into energy to hedge inflation.",
+        "expected_move_pct": 1.1,
+        "stated_entry": 138.77,
+        "price_at_call": 138.77
+      },
+      {
+        "ticker": "FCX",
+        "direction": "Watch",
+        "raw": "4. FCX - Watch at $56.33 - expected move +0.0% by close (target $56.33, stop $54.53) - The newly announced 15% tariff on refined copper imports is fundamentally constructive for domestic smelters, but FCX's massive +12.6% pre-market gap is four times its daily ATR and presents extreme opening gap-fade risk. Calibrating for recent poor performance in Materials and copper proxies (COPX), we downgrade this setup to Watch to avoid buying exhausted opening momentum.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 56.33,
+        "price_at_call": 56.33
+      },
+      {
+        "ticker": "MSTR",
+        "direction": "Watch",
+        "raw": "5. MSTR - Watch at $63.50 - expected move +0.0% by close (target $63.50, stop $61.34) - MSTR is indicating +1.7% higher pre-market despite underlying Bitcoin retreating -1.7% to $49,094 and the 10Y yield spiking 15 bps to 5.208%. After two consecutive wrong calls on this ticker, we downgrade to Watch rather than fighting the divergence between equity momentum and falling underlying spot crypto.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 63.5,
+        "price_at_call": 63.5
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Consumer Staples",
+        "etf": "XLP",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Real Estate",
+        "etf": "XLRE",
+        "direction": "Bearish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [],
+    "date": "2026-12-31"
   }
 }

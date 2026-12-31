@@ -8699,5 +8699,80 @@
       }
     ],
     "accuracy": 80.0
+  },
+  "2026-12-30": {
+    "prediction_date": "2026-12-30",
+    "graded_date": "2026-12-31",
+    "trade_grades": [
+      {
+        "ticker": "XOM",
+        "predicted": "buy",
+        "expected_move": "+1.00%",
+        "actual_move": "-0.36%",
+        "correct": false,
+        "graded_against": "2026-12-30",
+        "vs_spy": "+0.56%",
+        "beat_spy": true
+      },
+      {
+        "ticker": "MSTR",
+        "predicted": "buy",
+        "expected_move": "+3.20%",
+        "actual_move": "-2.94%",
+        "correct": false,
+        "graded_against": "2026-12-30",
+        "vs_spy": "-2.01%",
+        "beat_spy": false
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Healthcare",
+        "etf": "XLV",
+        "predicted": "bullish",
+        "actual_move": "-0.54%",
+        "correct": false,
+        "graded_against": "2026-12-30",
+        "vs_spy": "+0.39%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "predicted": "bullish",
+        "actual_move": "-0.16%",
+        "correct": false,
+        "graded_against": "2026-12-30",
+        "vs_spy": "+0.77%",
+        "beat_spy": true
+      }
+    ],
+    "total_correct": 0,
+    "total_calls": 4,
+    "pushes": 0,
+    "vetoed_grades": [
+      {
+        "ticker": "MSFT",
+        "predicted": "buy",
+        "veto_reason": "Extrapolating Google's unexplained Gemini hack into an immediate enterprise migration to Azure invents an unverified catalyst in a historically loss-prone sector (Tech).",
+        "actual_move": "+0.38%",
+        "correct": true,
+        "graded_against": "2026-12-30",
+        "vs_spy": "+1.30%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Utilities",
+        "etf": "XLU",
+        "predicted": "bearish",
+        "veto_reason": "Bearish stance on Utilities relies on general macro rate worries rather than a specific, fresh negative catalyst.",
+        "actual_move": "-1.17%",
+        "correct": true,
+        "graded_against": "2026-12-30",
+        "vs_spy": "-0.25%",
+        "beat_spy": true
+      }
+    ],
+    "accuracy": 0.0
   }
 }
