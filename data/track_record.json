@@ -8774,5 +8774,78 @@
       }
     ],
     "accuracy": 0.0
+  },
+  "2026-12-31": {
+    "prediction_date": "2026-12-31",
+    "graded_date": "2027-01-01",
+    "trade_grades": [
+      {
+        "ticker": "OXY",
+        "predicted": "buy",
+        "expected_move": "+1.20%",
+        "actual_move": "-1.43%",
+        "correct": false,
+        "graded_against": "2026-12-31",
+        "vs_spy": "-0.76%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "FRO",
+        "predicted": "buy",
+        "expected_move": "+2.00%",
+        "actual_move": "-0.83%",
+        "correct": false,
+        "graded_against": "2026-12-31",
+        "vs_spy": "-0.16%",
+        "beat_spy": false
+      },
+      {
+        "ticker": "COP",
+        "predicted": "buy",
+        "expected_move": "+1.10%",
+        "actual_move": "-0.50%",
+        "correct": false,
+        "graded_against": "2026-12-31",
+        "vs_spy": "+0.17%",
+        "beat_spy": true
+      }
+    ],
+    "sector_grades": [
+      {
+        "sector": "Consumer Staples",
+        "etf": "XLP",
+        "predicted": "bullish",
+        "actual_move": "-0.14%",
+        "correct": false,
+        "graded_against": "2026-12-31",
+        "vs_spy": "+0.54%",
+        "beat_spy": true
+      },
+      {
+        "sector": "Energy",
+        "etf": "XLE",
+        "predicted": "bullish",
+        "actual_move": "-0.92%",
+        "correct": false,
+        "graded_against": "2026-12-31",
+        "vs_spy": "-0.24%",
+        "beat_spy": false
+      },
+      {
+        "sector": "Real Estate",
+        "etf": "XLRE",
+        "predicted": "bearish",
+        "actual_move": "-0.88%",
+        "correct": true,
+        "graded_against": "2026-12-31",
+        "vs_spy": "-0.21%",
+        "beat_spy": true
+      }
+    ],
+    "total_correct": 1,
+    "total_calls": 6,
+    "pushes": 0,
+    "vetoed_grades": [],
+    "accuracy": 16.7
   }
 }

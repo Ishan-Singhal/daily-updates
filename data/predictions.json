@@ -6870,6 +6870,78 @@
     ],
     "reviewed_by": "gemini-3.6-flash",
     "vetoed_sector_calls": [],
-    "date": "2026-12-31"
+    "date": "2026-12-31",
+    "graded": true
+  },
+  "2027-01-01": {
+    "trade_ideas": [
+      {
+        "ticker": "ADM",
+        "direction": "Buy",
+        "raw": "1. ADM - Buy at $62.78 - expected move +0.8% by close (target $63.28, stop $62.25) - Severe El Ni\u00f1o weather disruption and dropping Panama Canal draft limits are driving ag commodity inflation and expanding processing margins across grain merchandisers today. Sitting near 52-week lows at $62.78 with an unreacted -0.1% pre-market print, ADM has not yet priced in this immediate multi-month margin expansion.",
+        "expected_move_pct": 0.8,
+        "stated_entry": 62.78,
+        "price_at_call": 62.78
+      },
+      {
+        "ticker": "MGA",
+        "direction": "Short",
+        "raw": "2. MGA - Short at $59.80 - expected move -1.3% by close (target $59.02, stop $60.61) - President Trump signed a proclamation hiking tariffs on Canadian auto parts to 35%, directly impairing Magna's deeply integrated cross-border supply chain. The initial pre-market relief bounce from avoiding the 50% worst-case tariff creates a prime shorting opportunity before the structural reality of unrecoverable margin compression is priced in.",
+        "expected_move_pct": -1.3,
+        "stated_entry": 59.8,
+        "price_at_call": 59.8
+      },
+      {
+        "ticker": "EH",
+        "direction": "Buy",
+        "raw": "3. EH - Buy at $2.95 - expected move +6.0% by close (target $3.13, stop $2.77) - EHang was granted its first overseas Air Operator Certificate by Sri Lanka's aviation authority today, achieving pivotal cross-border regulatory validation outside China. With shares pinned near 52-week lows, this de-risking milestone is not priced in and will trigger an aggressive momentum squeeze as prospective international municipal pipelines re-rate.",
+        "expected_move_pct": 6.0,
+        "stated_entry": 2.95,
+        "price_at_call": 2.95
+      },
+      {
+        "ticker": "COPX",
+        "direction": "Watch",
+        "raw": "4. COPX - Watch at $62.75 - expected move +0.0% by close (target $62.75, stop $62.75) - China's December manufacturing PMI contracted for the third straight month at 49.5 today, confirming persistent industrial capex headwinds that cap global copper demand. Following two consecutive losses on this ticker and given high chop from stimulus expectations, we downgrade COPX to Watch until physical spot demand tangibly rebounds.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 62.75,
+        "price_at_call": 62.75
+      },
+      {
+        "ticker": "XOM",
+        "direction": "Watch",
+        "raw": "5. XOM - Watch at $163.88 - expected move +0.0% by close (target $163.88, stop $163.88) - Crude remains rangebound as active U.S. naval escort operations through the Strait of Hormuz effectively neutralize geopolitical supply blockade risks despite headlines. After multiple recent track record losses across the energy complex, we step aside to Watch as geopolitical risk premia are already fully reflected in futures.",
+        "expected_move_pct": 0.0,
+        "stated_entry": 163.88,
+        "price_at_call": 163.88
+      }
+    ],
+    "sector_calls": [
+      {
+        "sector": "Financials",
+        "etf": "XLF",
+        "direction": "Bullish"
+      },
+      {
+        "sector": "Industrials",
+        "etf": "XLI",
+        "direction": "Bearish"
+      },
+      {
+        "sector": "Real Estate",
+        "etf": "XLRE",
+        "direction": "Bearish"
+      }
+    ],
+    "reviewed_by": "gemini-3.6-flash",
+    "vetoed_sector_calls": [
+      {
+        "sector": "Communication",
+        "etf": "XLC",
+        "direction": "Bullish",
+        "review_note": "The NY RAISE Act implementation was fully scheduled and market intelligence explicitly flags it as fundamentally un-actionable for valuations."
+      }
+    ],
+    "date": "2027-01-01"
   }
 }
